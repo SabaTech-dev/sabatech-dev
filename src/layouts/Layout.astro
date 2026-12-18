@@ -53,7 +53,7 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0F172A" />
+    <meta name="theme-color" content="#0a1220" />
     <meta name="color-scheme" content="dark" />
     <meta name="description" content={description} />
     <meta name="author" content="SabaTech" />
@@ -73,21 +73,11 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <!-- Fonts — preconnect + async load to avoid render-blocking. font-display:swap is in the query string. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" />
-    </noscript>
+    <!-- Fonts are self-hosted via @fontsource-variable (declared in src/styles/global.css,
+         latin + latin-ext subsets only, font-display: swap). No external font requests. -->
 
-    <!-- CSP: preload-src is not a valid directive and was removed. prefetch-src is also deprecated, so it is intentionally omitted. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self';" />
+    <!-- CSP: fonts load from 'self' only; no third-party origins are needed. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self';" />
 
     <title>{title}</title>
 
