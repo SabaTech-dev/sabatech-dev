@@ -1,17 +1,21 @@
 #!/usr/bin/env bash
 # publish-daily-radar.sh — Convierte el Tech Radar diario en post del blog sabatech.dev
-# y lo publica (commit + push → Cloudflare Pages deploy automático).
+# y lo publica.
+#
+# Comportamiento POR DEFECTO (PUBLISH_MODE=pr): genera y valida el post, crea la
+# rama radar/<fecha> en un worktree efímero, la sube y abre un pull request con gh
+# (el job automerge-radar del CI la fusiona sola si cumple las condiciones).
+# PUBLISH_MODE=direct — comportamiento anterior (commit y push directos a main)
+# para quien lo pida expresamente.
 #
 # Uso: publish-daily-radar.sh [YYYY-MM-DD]
-# PUBLISH_MODE=pr  — en vez de publicar en main, crea la rama radar/<fecha> en un
-#                    worktree efímero y abre un pull request con gh (revisión antes
-#                    de publicar).
 # PUBLISH_REPO_DIR / PUBLISH_RADAR_DIR — sobrescriben los directorios por defecto
-#                    (solo para pruebas en seco; el comportamiento por defecto no cambia).
+#                    (solo para pruebas en seco).
 # Exit codes: 0 publicado/ya existía · 1 sin reporte · 2 error de git ·
 #             3 post inválido (validación) · 5 rebase en conflicto
 set -euo pipefail
 
+PUBLISH_MODE="${PUBLISH_MODE:-pr}"
 REPO_DIR="${PUBLISH_REPO_DIR:-/srv/repos/sabatech.dev}"
 RADAR_DIR="${PUBLISH_RADAR_DIR:-/home/joker/.openclaw/workspace/reports/cron/tech-radar}"
 DATE="${1:-$(date +%F)}"
@@ -120,7 +124,7 @@ echo "POST_WRITTEN: $DEST"
 
 cd "$REPO_DIR"
 
-if [ "${PUBLISH_MODE:-direct}" = "pr" ]; then
+if [ "$PUBLISH_MODE" = "pr" ]; then
   # Modo revisión (audit L8): el post vive en una rama radar/<fecha> creada en un
   # WORKTREE EFÍMERO, sin cambiar la rama del checkout principal.
   BRANCH="radar/$DATE"
