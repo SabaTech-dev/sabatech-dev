@@ -51,8 +51,8 @@ case $mon in
 esac
 FECHA_ES="$day de $mes de $year"
 
-# Título: primera línea H2 significativa tras el resumen o fallback genérico
-H2="$(awk '/^## /{sub(/^## /,""); print; exit}' "$SRC")"
+# Título: primera línea H2 significativa (excluye TL;DR de la plantilla editorial) tras el resumen o fallback genérico
+H2="$(awk '/^## /{sub(/^## /,""); if ($0 !~ /^TL;DR/) { print; exit } }' "$SRC")"
 if [ -n "$H2" ]; then
   TITLE="Radar Tecnológico — $FECHA_ES: $H2"
 else
