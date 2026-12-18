@@ -1,63 +1,198 @@
 @import "tailwindcss";
+@import "./tokens.css";
+
+/* ==========================================================================
+   Self-hosted fonts — @fontsource-variable packages (devDependencies).
+   Only the latin and latin-ext subsets are declared; the browser fetches
+   a file only when the page actually uses its unicode range.
+   Fontsource ships font-display: swap by default; declared explicitly here.
+   OFL licenses ship inside each @fontsource-variable package.
+   ========================================================================== */
+@font-face {
+	font-family: 'Inter Variable';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'Inter Variable';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url('@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2') format('woff2-variations');
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: 'Space Grotesk Variable';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 300 700;
+	src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2-variations');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'Space Grotesk Variable';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 300 700;
+	src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-ext-wght-normal.woff2') format('woff2-variations');
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: 'JetBrains Mono Variable';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 800;
+	src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2-variations');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'JetBrains Mono Variable';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 100 800;
+	src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-ext-wght-normal.woff2') format('woff2-variations');
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
 @theme {
-  /* Colors - Brand Primary */
-  --color-midnight: #0F172A;
-  --color-midnight-deep: #1E3A5F;
-  --color-saba-teal: #06B6D4;
-  --color-saba-teal-hover: #0891B2;
-  --color-saba-teal-light: rgba(6, 182, 212, 0.1);
-  --color-saba-teal-muted: rgba(6, 182, 212, 0.2);
-  --color-saba-teal-glow: rgba(6, 182, 212, 0.25);
-  --color-white: #F8FAFC;
+	/* Colors - P1 core (canonical names, mirrored from tokens.css) */
+	--color-bg: #0a1220;
+	--color-surface: #101c2e;
+	--color-surface-2: #16273d;
+	--color-border: #263450;
+	--color-input-border: #5b6f92;
+	--color-text: #e6edf7;
+	--color-text-secondary: #9ba3ae;
+	--color-primary: #00d4ff;
+	--color-primary-hover: #00b4dd;
+	--color-text-on-primary: #0a1220;
+	--color-success: #34d399;
+	--color-warning: #f59e0b;
+	--color-danger: #ef4444;
+	--color-ai: #7c3aed;
+	--color-ai-text: #a78bfa;
 
-  /* Colors - Brand Secondary */
-  --color-ai-lime: #84CC16;
-  --color-ai-lime-light: rgba(132, 204, 22, 0.1);
-  --color-alert-amber: #F59E0B;
-  --color-sec-red: #EF4444;
-  --color-code-green: #22C55E;
+	/* Colors - Brand primary aliases (names kept stable, values from P1) */
+	--color-midnight: #0a1220;
+	--color-midnight-deep: #112640;
+	--color-saba-teal: #00d4ff;
+	--color-saba-teal-hover: #00b4dd;
+	--color-saba-teal-light: rgba(0, 212, 255, 0.1);
+	--color-saba-teal-muted: rgba(0, 212, 255, 0.2);
+	--color-saba-teal-glow: rgba(0, 212, 255, 0.25);
+	--color-white: #e6edf7;
 
-  /* Brand color aliases for Tailwind utility classes */
-  --color-teal-brand: #06B6D4;
-  --color-teal-hover: #0891B2;
-  --color-teal-light: rgba(6, 182, 212, 0.1);
-  --color-teal-muted: rgba(6, 182, 212, 0.2);
-  --color-teal-glow: rgba(6, 182, 212, 0.25);
-  --color-lime-ai: #84CC16;
-  --color-lime-light: rgba(132, 204, 22, 0.1);
+	/* Colors - Brand secondary */
+	--color-ai-lime: #34d399; /* legacy name, now the P1 success green */
+	--color-ai-lime-light: rgba(52, 211, 153, 0.1);
+	--color-ai-violet: #7c3aed;
+	--color-ai-violet-text: #a78bfa;
+	--color-ai-violet-light: rgba(124, 58, 237, 0.12);
+	--color-alert-amber: #f59e0b;
+	--color-sec-red: #ef4444;
+	--color-code-green: #34d399;
 
-  /* Font families */
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+	/* Brand alias utilities */
+	--color-teal-brand: #00d4ff;
+	--color-teal-hover: #00b4dd;
+	--color-teal-light: rgba(0, 212, 255, 0.1);
+	--color-teal-muted: rgba(0, 212, 255, 0.2);
+	--color-teal-glow: rgba(0, 212, 255, 0.25);
+	--color-lime-ai: #34d399;
+	--color-lime-light: rgba(52, 211, 153, 0.1);
 
-  /* Shadows */
-  --shadow-teal: 0 4px 20px rgba(6, 182, 212, 0.3);
-  --shadow-teal-lg: 0 8px 40px rgba(6, 182, 212, 0.2);
+	/* Colors - Default scale repainted with the P1 ramp.
+	   Overriding these @theme variables is how every existing utility
+	   (text-slate-400, bg-slate-800, text-cyan-400, from-blue-400, ...)
+	   adopts the new palette without touching the markup. */
+	--color-slate-50: #e6edf7;
+	--color-slate-100: #dbe5f2;
+	--color-slate-200: #c5d1e2;
+	--color-slate-300: #adbacc;
+	--color-slate-400: #9ba3ae;
+	--color-slate-500: #7d8794;
+	--color-slate-600: #5c6674;
+	--color-slate-700: #263450;
+	--color-slate-800: #101c2e;
+	--color-slate-900: #0a1220;
+	--color-slate-950: #060c16;
 
-  /* Background images */
-  --bg-saba-gradient: linear-gradient(135deg, #06B6D4, #3B82F6);
-  --bg-dark-depth: linear-gradient(180deg, #0F172A, #1E3A5F);
-  --bg-ai-glow: radial-gradient(circle, rgba(6, 182, 212, 0.25), transparent);
+	--color-gray-200: #c5d1e2;
+	--color-gray-300: #adbacc;
+	--color-gray-400: #9ba3ae;
+	--color-gray-500: #7d8794;
+
+	--color-cyan-300: #55e3ff;
+	--color-cyan-400: #00d4ff;
+	--color-cyan-500: #00b4dd;
+	--color-cyan-600: #0091b8;
+	--color-cyan-700: #0b7396;
+
+	--color-blue-300: #7cc6f6;
+	--color-blue-400: #45b6f2;
+	--color-blue-500: #2b93dd;
+	--color-blue-600: #1f76bd;
+	--color-blue-900: #14345a;
+
+	--color-teal-400: #19c8d8;
+	--color-teal-500: #0aa3b8;
+
+	--color-purple-400: #a78bfa;
+	--color-purple-500: #7c3aed;
+
+	--color-indigo-400: #9a8cf8;
+	--color-indigo-500: #7c3aed;
+
+	--color-green-400: #34d399;
+	--color-green-500: #2bbf8d;
+
+	/* Font families */
+	--font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-display: 'Space Grotesk Variable', 'Space Grotesk', 'Inter Variable', system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+	/* Shadows */
+	--shadow-teal: 0 4px 20px rgba(0, 212, 255, 0.3);
+	--shadow-teal-lg: 0 8px 40px rgba(0, 212, 255, 0.2);
+
+	/* Background images */
+	--bg-saba-gradient: linear-gradient(135deg, #00d4ff, #2b93dd);
+	--bg-dark-depth: linear-gradient(180deg, #0a1220, #112640);
+	--bg-ai-glow: radial-gradient(circle, rgba(0, 212, 255, 0.25), transparent);
+}
+
+/* Headings use the display face (Space Grotesk); Tailwind v4 preflight
+   already wires code/pre/kbd to --font-mono. */
+@layer base {
+	h1, h2, h3, h4, h5, h6 {
+		font-family: var(--font-display);
+	}
 }
 
 /* Design token CSS variables for non-Tailwind usage */
 :root {
-  --gradient-saba: linear-gradient(135deg, #06B6D4, #3B82F6);
-  --gradient-dark-depth: linear-gradient(180deg, #0F172A, #1E3A5F);
-  --gradient-ai-glow: radial-gradient(circle, rgba(6, 182, 212, 0.25), transparent);
+	--gradient-saba: linear-gradient(135deg, #00d4ff, #2b93dd);
+	--gradient-dark-depth: linear-gradient(180deg, #0a1220, #112640);
+	--gradient-ai-glow: radial-gradient(circle, rgba(0, 212, 255, 0.25), transparent);
 }
 
 /* Tailwind v4 custom utilities — v4 does NOT read tailwind.config.js backgroundImage */
 @utility bg-saba-gradient {
-  background-image: linear-gradient(135deg, #06B6D4, #3B82F6);
+	background-image: linear-gradient(135deg, #00d4ff, #2b93dd);
 }
 
 @utility bg-dark-depth {
-  background-image: linear-gradient(180deg, #0F172A, #1E3A5F);
+	background-image: linear-gradient(180deg, #0a1220, #112640);
 }
 
 @utility bg-ai-glow {
-  background-image: radial-gradient(circle, rgba(6, 182, 212, 0.25), transparent);
+	background-image: radial-gradient(circle, rgba(0, 212, 255, 0.25), transparent);
 }

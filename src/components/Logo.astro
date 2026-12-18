@@ -18,21 +18,26 @@ const wrapperClass = variant === "stacked"
 const isLink = href !== undefined;
 const Tag = isLink ? "a" : "div";
 const linkProps = isLink ? { href, "aria-label": "SabaTech - Home" } : {};
+
+// Brand mark "L1 shield-circuit": an S routed as a PCB trace inside a shield.
+// Same geometry as scripts/brand/generate-brand.mjs (single source of truth).
+const shieldPath = "M32 5 L52 12 V30 C52 44.5 43.5 53.5 32 59 C20.5 53.5 12 44.5 12 30 V12 Z";
+const tracePath = "M43 24 H27 V33 H37 V42 H21";
 ---
 
 <Tag
 	class:list={[wrapperClass, "hover:opacity-90 transition-opacity", className]}
 	{...linkProps}
 >
-	<svg class={svgClass} viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-		<rect x="2" y="2" width="36" height="36" rx="8" fill="#0F172A" stroke="#06B6D4" stroke-width="2.5"/>
-		<path d="M14 14.5C14 12.5 15.5 11 17.5 11H22.5C23.3 11 24 11.7 24 12.5V15L18 18C16.5 18.8 15.5 20.3 15.5 22V25.5C15.5 27.5 17 29 19 29H24C25.5 29 26.5 28 26.5 26.5V21L20.5 17.5C19.5 16.8 19 15.8 19 14.5V13.5C19.5 12.7 20 12 20.5 12H24" stroke="#06B6D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-		<circle cx="14" cy="14.5" r="1.5" fill="#06B6D4"/>
-		<circle cx="26.5" cy="26.5" r="1.5" fill="#06B6D4"/>
+	<svg class={svgClass} viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+		<path d={shieldPath} fill="var(--color-saba-teal-light)" stroke="var(--color-saba-teal-muted)" stroke-width="2.5" stroke-linejoin="round" />
+		<path d={tracePath} stroke="var(--color-saba-teal)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+		<circle cx="43" cy="24" r="3.2" fill="var(--color-saba-teal)" />
+		<circle cx="21" cy="42" r="3.2" fill="var(--color-saba-teal)" />
 	</svg>
 	{variant !== "icon-only" && (
-		<span class="text-2xl font-bold text-slate-50">
-			Saba<span class="bg-gradient-to-r from-teal-400 to-blue-500 bg-clip-text text-transparent">Tech</span>
+		<span class="text-2xl font-bold font-display text-slate-50 tracking-tight">
+			Saba<span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Tech</span>
 		</span>
 	)}
 </Tag>

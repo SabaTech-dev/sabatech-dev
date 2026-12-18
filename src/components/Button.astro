@@ -5,6 +5,8 @@ interface Props {
 	href?: string;
 	type?: "button" | "submit" | "reset";
 	disabled?: boolean;
+	target?: string;
+	rel?: string;
 	class?: string;
 }
 
@@ -14,6 +16,8 @@ const {
 	href,
 	type = "button",
 	disabled = false,
+	target,
+	rel,
 	class: className,
 } = Astro.props;
 
@@ -40,6 +44,8 @@ const combinedClasses = `${baseClasses} ${variantClasses[variant]} ${sizeClasses
 	<a
 		href={href}
 		class={combinedClasses}
+		target={target}
+		rel={rel}
 		aria-disabled={disabled ? "true" : undefined}
 		tabindex={disabled ? "-1" : undefined}
 	>

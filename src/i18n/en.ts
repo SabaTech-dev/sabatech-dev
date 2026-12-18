@@ -235,8 +235,8 @@ export default {
   "contact.desc": "Got a project in mind? Start with a free security audit — our AI agents will scan your codebase and deliver a prioritized report.",
   "contact.email.title": "Email",
   "contact.email.cta": "Send Email",
-  "contact.twitter.title": "X / Twitter",
-  "contact.twitter.cta": "Send DM",
+  "contact.linkedin.title": "LinkedIn",
+  "contact.linkedin.cta": "Connect on LinkedIn",
 
   // Footer
   "footer.desc": "Agentic QA Automation & Security for the AI Era. AI-powered security audits, automated testing, and multi-agent orchestration — protected by our AI agents.",
