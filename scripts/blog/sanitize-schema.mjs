@@ -23,5 +23,14 @@ export const sanitizeSchema = {
     h4: [...(defaultSchema.attributes.h4 ?? []), 'id'],
     h5: [...(defaultSchema.attributes.h5 ?? []), 'id'],
     h6: [...(defaultSchema.attributes.h6 ?? []), 'id'],
+    // Shiki (syntax highlighting) ships its token colors as inline `style`
+    // attributes on span/code/pre. Without them, technical code blocks render
+    // monochrome. Allowing `style` ONLY here scopes the risk to presentation:
+    // hostile content could at most restyle a code block (visual overlay inside
+    // the article), and cannot execute anything nor escape the sanitizer's
+    // tag/attribute allowlists.
+    pre: [...(defaultSchema.attributes.pre ?? []), 'style'],
+    code: [...(defaultSchema.attributes.code ?? []), 'style'],
+    span: [...(defaultSchema.attributes.span ?? []), 'style'],
   },
 };

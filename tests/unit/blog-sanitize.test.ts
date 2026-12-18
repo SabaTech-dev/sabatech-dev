@@ -46,6 +46,10 @@ const HOSTILE = `## TL;DR
 
 [click me](javascript:alert(1))
 
+[download](data:text/html;base64,PHNjcmlwdD4)
+
+<span style="color:#ff0000" onclick="alert(1)">span hostil sin handlers</span>
+
 > **Por qué importa:** el destaque legítimo debe sobrevivir.
 
 | Señal | Lectura |
@@ -57,8 +61,32 @@ test('hostile markdown renders without scripts, handlers, js links or frames', a
   const html = String(await renderPipeline().process(HOSTILE));
   assert.ok(!/<script/i.test(html), `script tag survived: ${html}`);
   assert.ok(!/onerror/i.test(html), `onerror handler survived: ${html}`);
+  assert.ok(!/onclick/i.test(html), `onclick handler survived: ${html}`);
   assert.ok(!/javascript:/i.test(html), `javascript: link survived: ${html}`);
+  assert.ok(!/data:text\/html/i.test(html), `data: link survived: ${html}`);
   assert.ok(!/<iframe/i.test(html), `iframe survived: ${html}`);
+  assert.ok(!/position:\s*fixed/i.test(html), `hostile style survived outside code: ${html}`);
+});
+
+test('hostile markdown renders without scripts, handlers, js links or frames', async () => {
+  const html = String(await renderPipeline().process(HOSTILE));
+  assert.ok(!/<script/i.test(html), `script tag survived: ${html}`);
+  assert.ok(!/onerror/i.test(html), `onerror handler survived: ${html}`);
+  assert.ok(!/onclick/i.test(html), `onclick handler survived: ${html}`);
+  assert.ok(!/javascript:/i.test(html), `javascript: link survived: ${html}`);
+  assert.ok(!/data:text\/html/i.test(html), `data: link survived: ${html}`);
+  assert.ok(!/<iframe/i.test(html), `iframe survived: ${html}`);
+});
+
+test('shiki-style inline colors survive on span, code and pre (and only there)', async () => {
+  const style = 'color:#c678dd';
+  const html = String(await renderPipeline().process(
+    `<span style="${style}">token</span> <code style="${style}">x</code> <pre style="background-color:#282c34">y</pre> <div style="${style}">div</div>`,
+  ));
+  assert.match(html, /<span style="color:#c678dd">token<\/span>/, `span style stripped: ${html}`);
+  assert.match(html, /<code style="color:#c678dd">x<\/code>/, `code style stripped: ${html}`);
+  assert.match(html, /<pre[^>]*style="background-color:#282c34">y<\/pre>/, `pre style stripped: ${html}`);
+  assert.ok(!/<div style=/i.test(html), `style allowed outside span/code/pre: ${html}`);
 });
 
 test('benign blog structures survive sanitization', async () => {
