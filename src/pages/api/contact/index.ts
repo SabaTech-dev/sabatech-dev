@@ -8,7 +8,7 @@ import {
 	handleContactPost,
 	handleContactOptions,
 	type ContactEnv,
-} from '../../../lib/contact';
+} from '../../../lib/contact.ts';
 
 export const POST: APIRoute = async ({ request }) => {
 	return handleContactPost(request, process.env as ContactEnv);

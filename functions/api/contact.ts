@@ -2,7 +2,7 @@ import {
 	handleContactPost,
 	handleContactOptions,
 	type ContactEnv,
-} from '../src/lib/contact';
+} from '../../src/lib/contact.ts';
 
 export interface Env extends ContactEnv {}
 
