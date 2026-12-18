@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import Container from "../components/Container.astro";
 import Logo from "../components/Logo.astro";
+import { serializeJsonLd } from "../lib/jsonld";
 
 interface Props {
   title?: string;
@@ -84,7 +85,7 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
 
     <!-- JSON-LD Structured Data -->
     {jsonLdGraph && (
-      <script type="application/ld+json" set:html={JSON.stringify(jsonLdGraph)} />
+      <script type="application/ld+json" set:html={serializeJsonLd(jsonLdGraph)} />
     )}
   </head>
   <body class="bg-midnight text-slate-50 antialiased">
