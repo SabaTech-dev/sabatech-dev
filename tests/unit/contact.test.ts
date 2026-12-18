@@ -112,6 +112,7 @@ test("responds 503 with email_not_configured code when RESEND_API_KEY is missing
 	const { calls, impl } = fakeFetch(200, {});
 	const res = await handleContactPost(postRequest(VALID_BODY), {}, impl);
 	assert.equal(res.status, 503);
+	assert.equal(res.headers.get("x-content-type-options"), "nosniff");
 	const json = await res.json();
 	assert.equal(json.code, "email_not_configured");
 	assert.ok(json.error);

@@ -60,9 +60,15 @@ function jsonResponse(
 	status: number,
 	request: Request,
 ): Response {
+	// Pages Function responses do not go through public/_headers, so the
+	// security headers must be set here explicitly.
 	return new Response(JSON.stringify(body), {
 		status,
-		headers: { 'Content-Type': 'application/json', ...sameOriginHeaders(request) },
+		headers: {
+			'Content-Type': 'application/json',
+			'X-Content-Type-Options': 'nosniff',
+			...sameOriginHeaders(request),
+		},
 	});
 }
 
