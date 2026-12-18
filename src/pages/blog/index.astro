@@ -14,15 +14,15 @@ const blogGraphJsonLd = {
   "@context": "https://schema.org",
   "@type": "Blog",
   name: "SabaTech Blog",
-  url: "https://sabatech.dev/blog",
+  url: "https://www.sabatech.dev/blog",
   inLanguage: "es",
-  publisher: { "@type": "Organization", name: "SabaTech", url: "https://sabatech.dev" },
+  publisher: { "@type": "Organization", name: "SabaTech", url: "https://www.sabatech.dev" },
   blogPost: posts.slice(0, 30).map((p) => ({
     "@type": "BlogPosting",
     headline: p.data.title,
     description: p.data.description,
     datePublished: p.data.pubDate.toISOString(),
-    url: `https://sabatech.dev/blog/${p.id}`,
+    url: `https://www.sabatech.dev/blog/${p.id}`,
   })),
 };
 

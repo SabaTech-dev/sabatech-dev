@@ -235,8 +235,8 @@ export default {
   "contact.desc": "¿Tienes un proyecto en mente? Empieza con una auditoría de seguridad gratuita — nuestros agentes de IA escanearán tu codebase y entregarán un informe priorizado.",
   "contact.email.title": "Correo Electrónico",
   "contact.email.cta": "Enviar Correo",
-  "contact.twitter.title": "X / Twitter",
-  "contact.twitter.cta": "Enviar DM",
+  "contact.linkedin.title": "LinkedIn",
+  "contact.linkedin.cta": "Conectar en LinkedIn",
 
   // Footer
   "footer.desc": "Automatización QA Agenética y Seguridad para la Era de la IA. Auditorías de seguridad con IA, testing automatizado y orquestación multiagente — protegidos por nuestros agentes de IA.",

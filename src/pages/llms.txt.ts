@@ -1,6 +1,7 @@
 import { getCollection } from "astro:content";
+import type { APIContext } from "astro";
 
-const SITE = "https://sabatech.dev";
+const SITE = "https://www.sabatech.dev";
 
 const pages = [
   ["QA Framework", "/qa-framework", "The first QA framework built for AI-assisted development: automated E2E testing, quality gates and agentic test generation."],
@@ -14,7 +15,7 @@ const pages = [
   ["Team", "/team", "El equipo de SabaTech."],
 ];
 
-export async function GET({ site }) {
+export async function GET({ site }: APIContext) {
   const posts = (await getCollection("blog", ({ data }) => !data.draft))
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 

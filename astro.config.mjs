@@ -6,16 +6,16 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://sabatech.dev',
+  site: 'https://www.sabatech.dev',
   integrations: [
     mdx(),
     sitemap(),
   ],
   vite: {
     plugins: [tailwindcss()],
-  },
-  build: {
-    assetsInlineLimit: 0,
+    build: {
+      assetsInlineLimit: 0,
+    },
   },
   outDir: 'dist',
 });
