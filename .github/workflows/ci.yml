@@ -2,7 +2,10 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+      # Worker branches of the web-refresh campaign run CI per push.
+      - 'web-refresh/**'
   pull_request:
   schedule:
     # Weekly SAST + CodeQL sweep (Monday 05:17 UTC); the other jobs skip it.
