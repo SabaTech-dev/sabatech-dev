@@ -11,9 +11,10 @@ const ENDPOINT = "https://www.sabatech.dev/api/contact";
 const ORIGIN = "https://www.sabatech.dev";
 
 const VALID_BODY = {
-	name: "Ada Lovelace",
-	email: "ada@example.com",
-	message: "Hello, I would like to discuss a project with you.",
+	name: "Ada O'Brien",
+	email: "ada.o'brien+test@example.com",
+	message:
+		'Hello! Can we discuss "quotes" & slashes? See http://example.com/a/b — I\'d like to proceed.',
 };
 
 function postRequest(
@@ -122,9 +123,15 @@ test("sends email via Resend API when RESEND_API_KEY is set", async () => {
 	assert.equal(payload.from, "SabaTech <noreply@sabatech.dev>");
 	assert.deepEqual(payload.to, ["owner@sabatech.dev"]);
 	assert.equal(payload.subject, "Custom subject");
-	assert.ok(payload.text.includes("ada@example.com"));
-	assert.ok(payload.text.includes(VALID_BODY.message));
-	assert.deepEqual(payload.reply_to, ["ada@example.com"]);
+	// Plain-text email: content must arrive intact (trimmed only), with
+	// quotes, slashes and apostrophes unescaped.
+	const text = String(payload.text);
+	assert.ok(text.includes(VALID_BODY.message));
+	assert.ok(text.includes(VALID_BODY.name));
+	assert.ok(!text.includes("&#x27;"));
+	assert.ok(!text.includes("&#x2F;"));
+	assert.ok(!text.includes("&quot;"));
+	assert.deepEqual(payload.reply_to, [VALID_BODY.email]);
 });
 
 test("uses default recipient jmsabaris@sabatech.dev when CONTACT_TO is unset", async () => {

@@ -30,16 +30,6 @@ function isValidEmail(email: string): boolean {
 	return emailRegex.test(email);
 }
 
-// Sanitización básica para prevenir XSS
-function sanitizeInput(input: string): string {
-	return input
-		.replace(/</g, '&lt;')
-		.replace(/>/g, '&gt;')
-		.replace(/"/g, '&quot;')
-		.replace(/'/g, '&#x27;')
-		.replace(/\//g, '&#x2F;');
-}
-
 /**
  * CORS restricted to the site's own origin: the origin header is echoed back
  * only when its host matches the host that served the request. Cross-origin
@@ -158,9 +148,11 @@ export async function handleContactPost(
 			return jsonResponse({ error: validationError }, 400, request);
 		}
 
-		const name = sanitizeInput(data.name.trim());
-		const email = sanitizeInput(data.email.trim().toLowerCase());
-		const message = sanitizeInput(data.message.trim());
+		// Plain-text email: values are only trimmed, never HTML-escaped —
+		// escaping would corrupt apostrophes, quotes and URLs, and reply_to.
+		const name = data.name.trim();
+		const email = data.email.trim().toLowerCase();
+		const message = data.message.trim();
 
 		if (!env.RESEND_API_KEY) {
 			// Do NOT simulate success: the owner's messages must not be lost.
