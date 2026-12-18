@@ -1,6 +1,5 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-// @ts-expect-error - plain .mjs module without type declarations
 import { validatePost, parseFrontmatter } from '../../scripts/blog/validate-post.mjs';
 
 interface Issue { rule: string; line: number; message: string }

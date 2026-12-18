@@ -2,7 +2,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-// @ts-expect-error - plain .mjs module without type declarations
 import {
   transformPost,
   transformBody,

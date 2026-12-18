@@ -121,29 +121,41 @@ echo "POST_WRITTEN: $DEST"
 cd "$REPO_DIR"
 
 if [ "${PUBLISH_MODE:-direct}" = "pr" ]; then
-  # Modo revisión: el post vive en una rama radar/<fecha> y se abre un PR con gh.
+  # Modo revisión (audit L8): el post vive en una rama radar/<fecha> creada en un
+  # WORKTREE EFÍMERO, sin cambiar la rama del checkout principal.
   BRANCH="radar/$DATE"
-  CURRENT_BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+  WT="${REPO_DIR}-worktrees/radar-${DATE}"
+  if [ -e "$WT" ]; then
+    echo "ERROR: el worktree $WT ya existe; elimínalo antes de relanzar"
+    exit 2
+  fi
   git fetch origin main >>/dev/null 2>&1 || true
-  git switch --create "$BRANCH" "origin/main" 2>/dev/null || git switch "$BRANCH"
-  git add "src/content/blog/$SLUG.md"
-  if git diff --cached --quiet; then
+  git worktree add "$WT" -b "$BRANCH" origin/main >/dev/null 2>&1 \
+    || git worktree add "$WT" "$BRANCH" >/dev/null 2>&1 \
+    || { echo "ERROR: no se pudo crear el worktree para $BRANCH"; exit 2; }
+  mkdir -p "$WT/src/content/blog"
+  mv "$DEST" "$WT/src/content/blog/$SLUG.md"
+  git -C "$WT" add "src/content/blog/$SLUG.md"
+  if git -C "$WT" diff --cached --quiet; then
     echo "SKIP: sin cambios que commitear"
-    git switch "$CURRENT_BRANCH"
+    git worktree remove "$WT"
+    WT=""
     exit 0
   fi
-  git -c user.name="Alfred (SabaTech)" -c user.email="alfred@sabatech.dev" \
+  git -C "$WT" -c user.name="Alfred (SabaTech)" -c user.email="alfred@sabatech.dev" \
     commit -m "blog: radar tecnológico $DATE" >>/dev/null
-  git push -u origin "$BRANCH"
-  PR_URL="$(gh pr create --base main --head "$BRANCH" \
-    --title "blog: radar tecnológico $DATE" \
-    --body "Post diario del Radar Tecnológico, validado con \`scripts/blog/validate-post.mjs --new\`. Plantilla: \`docs/blog/radar-post-template.md\`." 2>/dev/null || true)"
-  if [ -n "$PR_URL" ]; then
-    echo "PR_CREATED: $PR_URL"
+  git -C "$WT" push -u origin "$BRANCH" >>/dev/null 2>&1
+  # audit L7: comprobar antes si el PR existe; cualquier otro fallo de gh sale no-cero
+  if gh pr view "$BRANCH" --json url >/dev/null 2>&1; then
+    echo "PR_EXISTS: $(gh pr view "$BRANCH" --json url -q .url)"
   else
-    echo "PUSHED: $BRANCH (el PR ya existía o gh no pudo crearlo)"
+    PR_URL="$(gh pr create --base main --head "$BRANCH" \
+      --title "blog: radar tecnológico $DATE" \
+      --body "Post diario del Radar Tecnológico, validado con \`scripts/blog/validate-post.mjs --new\`. Plantilla: \`docs/blog/radar-post-template.md\`.")"
+    echo "PR_CREATED: $PR_URL"
   fi
-  git switch "$CURRENT_BRANCH" >>/dev/null 2>&1 || true
+  git worktree remove "$WT"
+  WT=""
   echo "PR_MODE_DONE: revisa el pull request antes de publicar"
   exit 0
 fi

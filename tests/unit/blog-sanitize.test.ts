@@ -6,7 +6,6 @@ import remarkGfm from 'remark-gfm';
 import remarkRehype from 'remark-rehype';
 import rehypeRaw from 'rehype-raw';
 import rehypeStringify from 'rehype-stringify';
-// @ts-expect-error - ESM config without types
 import astroConfig from '../../astro.config.mjs';
 
 /**
@@ -15,10 +14,16 @@ import astroConfig from '../../astro.config.mjs';
  * schema itself is what gets tested.
  */
 function renderPipeline() {
-  const markdown = astroConfig.markdown ?? {};
+  const config = astroConfig as {
+    markdown?: {
+      processor?: { options?: { rehypePlugins?: unknown[] } };
+      rehypePlugins?: unknown[];
+    };
+  };
+  const markdown = config.markdown ?? {};
   const options = markdown.processor?.options ?? markdown;
   const rehypePlugins = options.rehypePlugins ?? [];
-  let processor = unified()
+  let processor: any = unified()
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkRehype, { allowDangerousHtml: true })
