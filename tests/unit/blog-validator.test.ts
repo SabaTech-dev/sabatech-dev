@@ -241,3 +241,44 @@ test('parseFrontmatter: returns title, description and pubDate', () => {
   assert.equal(fm.pubDate, '2026-12-18');
   assert.ok(fm.description.length > 10);
 });
+
+test('raw-html rule: script tags, on* attributes and js schemes fail in the body', () => {
+  const cases: [string, string][] = [
+    ['script tag', 'Texto con <script>alert(1)</script> incrustado.'],
+    ['img onerror', 'Texto con <img src=x onerror="alert(1)"> incrustado.'],
+    ['iframe', 'Texto con <iframe src="https://evil.example"></iframe> incrustado.'],
+    ['js scheme', 'Enlace [click](javascript:alert(1)) incrustado.'],
+    ['data scheme', 'Enlace [click](data:text/html;base64,PHNjcmlwdD4) incrustado.'],
+  ];
+  for (const [name, line] of cases) {
+    const post = VALID_STRICT.replace('Detalle técnico con números y versiones concretas.', line);
+    const r = validatePost(post, { mode: 'new' }) as Result;
+    assert.ok(errorsFor(r, 'raw-html').length >= 1, `expected ${name} to be flagged`);
+    const ra = validatePost(post, { mode: 'archive' }) as Result;
+    assert.ok(errorsFor(ra, 'raw-html').length >= 1, `expected ${name} to be flagged in archive too`);
+  }
+});
+
+test('raw-html rule: html inside code spans and fences is exempt', () => {
+  const post = VALID_STRICT.replace(
+    'Detalle técnico con números y versiones concretas.',
+    'Uso \`<dialog closedby="any">\` y \`<install>\` en el texto.',
+  );
+  const r = validatePost(post, { mode: 'new' }) as Result;
+  assert.equal(errorsFor(r, 'raw-html').length, 0, JSON.stringify(errorsFor(r, 'raw-html')));
+});
+
+test('raw-html rule: raw html in title or description fails', () => {
+  const withTitleTag = VALID_STRICT.replace(
+    'title: "Radar Tecnológico: OpenCode 2.6 mata Electron"',
+    'title: "Radar <script>alert(1)</script>"',
+  );
+  const r1 = validatePost(withTitleTag, { mode: 'new' }) as Result;
+  assert.ok(errorsFor(r1, 'raw-html').some((e: Issue) => e.message.includes('title')));
+  const withDescHandler = VALID_STRICT.replace(
+    'description: "Los movimientos del día en lenguajes, IA y seguridad, con fuentes verificadas. Edición del 18 de diciembre de 2026."',
+    'description: "Resumen con <img src=x onerror=\\"alert(1)\\"> dentro."',
+  );
+  const r2 = validatePost(withDescHandler, { mode: 'archive' }) as Result;
+  assert.ok(errorsFor(r2, 'raw-html').some((e: Issue) => e.message.includes('description')));
+});

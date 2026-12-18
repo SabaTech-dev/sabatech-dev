@@ -95,6 +95,19 @@ function isQuoteLine(line) {
   return /^\s*>/.test(line);
 }
 
+// Raw HTML that must never reach the blog (security audit C1): tags, on* handlers
+// and non-http(s) link schemes. Inline code and fenced code are exempt (the
+// corpus legitimately mentions HTML elements like `<install>` as text).
+const RAW_TAG_RE = /<\/?[a-zA-Z][^>]*>/;
+const ON_ATTR_RE = /\son[a-z]+\s*=/i;
+const BAD_SCHEME_MD_RE = /\]\(\s*(?:javascript|data|vbscript|file|ftp)\s*:/i;
+const FRONT_SCHEME_RE = /\b(?:javascript|data|vbscript|file|ftp)\s*:/i;
+
+function hasRawHtml(line) {
+  if (RAW_TAG_RE.test(line) || ON_ATTR_RE.test(line) || BAD_SCHEME_MD_RE.test(line)) return true;
+  return false;
+}
+
 /** Splits body into TL;DR heading line + its list items (list ends at next heading or prose paragraph). */
 function extractTldr(body) {
   const lines = body.split(/\r?\n/);
@@ -177,6 +190,28 @@ export function validatePost(text, { mode }) {
     const m = /https?:\/\/\S*/.exec(prose);
     if (m) add('raw-url', globalLineOf(i, offset), `URL cruda visible: "${m[0].slice(0, 60)}" (usa [texto](url))`);
   });
+
+  // R6b raw html (security audit): tags, on* handlers, dangerous schemes.
+  // Body: outside fences, outside inline code. Frontmatter: title/description.
+  inFence = false;
+  lines.forEach((line, i) => {
+    if (/^\s*```/.test(line)) {
+      inFence = !inFence;
+      return;
+    }
+    if (inFence) return;
+    const prose = line.replace(/`[^`]*`/g, ' ');
+    if (hasRawHtml(prose)) {
+      add('raw-html', globalLineOf(i, offset), 'HTML crudo, atributo on* o esquema de enlace no permitido en el cuerpo');
+    }
+  });
+  for (const key of ['title', 'description']) {
+    const value = String(fm[key] ?? '');
+    if (!value) continue;
+    if (RAW_TAG_RE.test(value) || ON_ATTR_RE.test(value) || FRONT_SCHEME_RE.test(value)) {
+      add('raw-html', fmLineOf(key), `HTML crudo o esquema peligroso en "${key}" del frontmatter`);
+    }
+  }
 
   // R7 TL;DR (strict only)
   if (strict) {
