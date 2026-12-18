@@ -3,7 +3,9 @@
 # y lo publica (commit + push → Cloudflare Pages deploy automático).
 #
 # Uso: publish-daily-radar.sh [YYYY-MM-DD]
-# Exit codes: 0 publicado/ya existía · 1 sin reporte · 2 error de git
+# PUBLISH_MODE=pr  — en vez de publicar en main, crea la rama radar/<fecha> y
+#                    abre un pull request con gh (revisión antes de publicar).
+# Exit codes: 0 publicado/ya existía · 1 sin reporte · 2 error de git · 3 post inválido (validación)
 set -euo pipefail
 
 REPO_DIR="/srv/repos/sabatech.dev"
@@ -82,7 +84,50 @@ printf '%s\n' "$BODY" >> "$DEST"
 
 echo "POST_WRITTEN: $DEST"
 
+# Validación estricta (docs/blog/radar-post-template.md): si el post no cumple,
+# no se commitea nada y se sale con código 3 mostrando los fallos.
+VALIDATOR="$REPO_DIR/scripts/blog/validate-post.mjs"
+if [ -f "$VALIDATOR" ]; then
+  if ! VALIDATION="$(node "$VALIDATOR" --new "$DEST")"; then
+    echo "VALIDATION_FAILED: el post no cumple la plantilla (docs/blog/radar-post-template.md):"
+    printf '%s\n' "$VALIDATION"
+    exit 3
+  fi
+  echo "$VALIDATION"
+else
+  echo "WARNING: validador no encontrado en $VALIDATOR (¿aún sin fusionar?); se continúa sin validar"
+fi
+
 cd "$REPO_DIR"
+
+if [ "${PUBLISH_MODE:-direct}" = "pr" ]; then
+  # Modo revisión: el post vive en una rama radar/<fecha> y se abre un PR con gh.
+  BRANCH="radar/$DATE"
+  CURRENT_BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+  git fetch origin main >>/dev/null 2>&1 || true
+  git switch --create "$BRANCH" "origin/main" 2>/dev/null || git switch "$BRANCH"
+  git add "src/content/blog/$SLUG.md"
+  if git diff --cached --quiet; then
+    echo "SKIP: sin cambios que commitear"
+    git switch "$CURRENT_BRANCH"
+    exit 0
+  fi
+  git -c user.name="Alfred (SabaTech)" -c user.email="alfred@sabatech.dev" \
+    commit -m "blog: radar tecnológico $DATE" >>/dev/null
+  git push -u origin "$BRANCH"
+  PR_URL="$(gh pr create --base main --head "$BRANCH" \
+    --title "blog: radar tecnológico $DATE" \
+    --body "Post diario del Radar Tecnológico, validado con \`scripts/blog/validate-post.mjs --new\`. Plantilla: \`docs/blog/radar-post-template.md\`." 2>/dev/null || true)"
+  if [ -n "$PR_URL" ]; then
+    echo "PR_CREATED: $PR_URL"
+  else
+    echo "PUSHED: $BRANCH (el PR ya existía o gh no pudo crearlo)"
+  fi
+  git switch "$CURRENT_BRANCH" >>/dev/null 2>&1 || true
+  echo "PR_MODE_DONE: revisa el pull request antes de publicar"
+  exit 0
+fi
+
 git pull --rebase origin main >>/dev/null 2>&1 || true
 git add "src/content/blog/$SLUG.md"
 if git diff --cached --quiet; then
