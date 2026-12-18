@@ -77,6 +77,8 @@ Automatización (`job automerge-radar` en `.github/workflows/ci.yml`): cuando el
 
 Qué necesita el repositorio para que la fusión automática espere al CI: un ruleset de rama sobre `main` que exija como checks obligatorios los seis nombres exactos de los jobs — `codeql`, `e2e`, `integration`, `quality`, `sast`, `unit` — y que bloquee la fusión mientras no estén en verde. Con `--auto`, GitHub confirma el pull request y lo fusiona automáticamente cuando esos checks pasan.
 
+Además tiene que estar activado «Allow auto-merge» en los ajustes del repositorio (ya lo está desde el 18-dic-2026) y, para no dejar ramas sueltas, «Automatically delete head branches». El publicador pide la fusión automática al abrir el pull request, y el job `automerge-radar` repite la petición como respaldo.
+
 Flujo detallado:
 
 1. El script genera el post del día en un temporal, lo valida en modo estricto y crea la rama `radar/<fecha>` desde `origin/main` en un worktree efímero.

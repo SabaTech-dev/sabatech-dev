@@ -188,3 +188,10 @@ Pendiente tras la integración:
 - Del dueño: API key de Resend en Cloudflare Pages; autorizar `jose-sabaris-portfolio` en la GitHub App de Cloudflare Pages; baja o redirección de la URL de Vercel; estados reales de las cuatro fases de QA-FRAMEWORK; NIF y dirección si quiere completar la política de privacidad.
 - Fuera de alcance acordado: aislar huawei-api por completo, precios en dos monedas, identidad visual de qa.sabatech.dev, CSP efectiva en qa.sabatech.dev, versión de la API en api-qa.
 - Deuda de mantenimiento: seis vulnerabilidades moderadas en dependencias de desarrollo vía Astro; CSP con `script-src 'unsafe-inline'`; un `git stash` antiguo («WIP on main: b4444e7») que no es de este trabajo.
+
+### 2026-12-18, 19:40 UTC: primera edición publicada por pull request
+
+- El cron de las 19:15 usó el flujo nuevo por primera vez: rama `radar/2026-12-18`, pull request 15 con un solo archivo y las nueve comprobaciones en verde.
+- Defecto encontrado: el trabajo `automerge-radar` recibía el nombre de la rama vacío (`github.event.pull_request.head_ref` no existe en ese evento; es `head.ref`), así que nunca habría activado la fusión; y el repositorio no tenía permitida la fusión automática. Por eso la edición se quedó parada hasta que se corrigió a mano a las 19:33.
+- Corregido: campo `head.ref` en el workflow; `Allow auto-merge` activado en el repositorio; el publicador pide la fusión automática al abrir el pull request; y «Automatically delete head branches» para no dejar ramas `radar/*` sueltas.
+- Lección: un automatismo no probado de extremo a extremo no cuenta como terminado; el primer pull request real era la prueba y falló.

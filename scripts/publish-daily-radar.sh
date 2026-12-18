@@ -146,9 +146,15 @@ if [ "$PUBLISH_MODE" = "pr" ]; then
     WT=""
     exit 0
   fi
-  git -C "$WT" -c user.name="Alfred (SabaTech)" -c user.email="alfred@sabatech.dev" \
-    commit -m "blog: radar tecnológico $DATE" >>/dev/null
-  git -C "$WT" push -u origin "$BRANCH" >>/dev/null 2>&1
+  # A failed commit or push must not die silently: with `set -e` and discarded
+  # output the post would vanish with the ephemeral worktree and no diagnosis.
+  if ! git -C "$WT" -c user.name="Alfred (SabaTech)" -c user.email="alfred@sabatech.dev" \
+      commit -m "blog: radar tecnológico $DATE" >/dev/null; then
+    echo "ERROR: no se pudo hacer el commit del post en $BRANCH"; exit 4
+  fi
+  if ! git -C "$WT" push -u origin "$BRANCH"; then
+    echo "ERROR: no se pudo subir la rama $BRANCH"; exit 4
+  fi
   # audit L7: comprobar antes si el PR existe; cualquier otro fallo de gh sale no-cero
   if gh pr view "$BRANCH" --json url >/dev/null 2>&1; then
     echo "PR_EXISTS: $(gh pr view "$BRANCH" --json url -q .url)"
@@ -158,9 +164,16 @@ if [ "$PUBLISH_MODE" = "pr" ]; then
       --body "Post diario del Radar Tecnológico, validado con \`scripts/blog/validate-post.mjs --new\`. Plantilla: \`docs/blog/radar-post-template.md\`.")"
     echo "PR_CREATED: $PR_URL"
   fi
+  # The branch is born from origin/main with a single validated post, so ask for
+  # the merge now: GitHub completes it once the required checks on `main` are green.
+  if gh pr merge "$BRANCH" --auto --merge >/dev/null 2>&1; then
+    echo "AUTOMERGE_ON: el pull request se fusionará cuando el CI esté en verde"
+  else
+    echo "AVISO: no se pudo activar la fusión automática de $BRANCH (revisa «Allow auto-merge» en el repositorio); hay que fusionarlo a mano"
+  fi
   git worktree remove "$WT"
   WT=""
-  echo "PR_MODE_DONE: revisa el pull request antes de publicar"
+  echo "PR_MODE_DONE: pull request abierto; se publica solo cuando el CI esté en verde"
   exit 0
 fi
 
