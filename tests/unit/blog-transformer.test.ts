@@ -320,6 +320,40 @@ test('cron id and variant metadata lines are removed', () => {
   assert.ok(out.includes('contenido'));
 });
 
+test('trends sections with internal implications keep the editorial table (round 3)', () => {
+  const body = [
+    '## Contenido',
+    '',
+    'noticia [x](https://example.com)',
+    '',
+    '## 6. Tendencias del día → implicaciones para la flota',
+    '',
+    '| Tendencia | Evidencia hoy | Implicación |',
+    '|---|---|---|',
+    '| IA ofensiva automatizada se industrializa | ARTEX + forks, FBI PSA, Allstate | La higiene de credenciales de jokerserver y VPS es la defensa #1 |',
+    '| Modelos eficientes comen el benchmark | DeepSeek V4.1 Flash 1214 top-5 a $0.13/tarea | Refuerza el patrón que ya usamos; re-eval solo si Joker lo pide |',
+    '| Infra IA genera fricción local | Moratoria data centres Toronto, presión memoria | El coste seguirá volátil; nada accionable hoy |',
+    '',
+    '**Relevancia directa para nuestros proyectos:** DeepSeek confirma la apuesta por modelos flash baratos.',
+    '',
+    '## Fuentes',
+    '',
+    'fin',
+  ].join('\n');
+  const out = transformBody(body);
+  assert.ok(out.includes('## Tendencias del día'), out);
+  assert.ok(!out.includes('Implicación'));
+  assert.ok(!out.includes('jokerserver'));
+  assert.ok(!out.includes('Joker'));
+  assert.ok(!out.includes('Relevancia directa'));
+  assert.ok(out.includes('| IA ofensiva automatizada se industrializa | ARTEX + forks, FBI PSA, Allstate |'));
+  assert.ok(out.includes('| Modelos eficientes comen el benchmark | DeepSeek V4.1 Flash 1214 top-5 a $0.13/tarea |'));
+  assert.ok(out.includes('| Infra IA genera fricción local | Moratoria data centres Toronto, presión memoria |'));
+  assert.ok(out.includes('|---|---|'));
+  assert.ok(out.includes('## Fuentes'));
+  assert.ok(out.includes('noticia'));
+});
+
 test('nested links are rewritten so the real url becomes the href (audit QA-2)', () => {
   const out = transformBody('1. [Levent Alpöge claims proof [pdf]]([alpo.ge](https://alpo.ge/remark.pdf)) — 1762 pts');
   assert.ok(out.includes('[Levent Alpöge claims proof [pdf]](https://alpo.ge/remark.pdf)'), out);

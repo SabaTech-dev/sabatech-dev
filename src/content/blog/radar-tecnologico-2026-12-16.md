@@ -122,6 +122,18 @@ Jornada dominada por **IA ofensiva vs. defensiva**: Google lanza **Gemini Titani
 
 ---
 
+## Tendencias del día
+
+| Tendencia | Evidencia hoy |
+|---|---|---|
+| IA ofensiva automatizada se industrializa | ARTEX + forks, FBI PSA, Allstate |
+| Ciberdefensa con modelos frontera | Gemini Titanium + Fairwind Beacon |
+| Modelos eficientes comen el benchmark | DeepSeek V4.1 Flash 1214 top-5 a $0.13/tarea |
+| UI de agentes más allá del chat | MCP Apps con HTML interactivo |
+| Infra IA genera fricción local | Moratoria data centres Toronto, presión memoria (Micron/Apple) |
+| Security-by-default en orgs técnicas | MNT Research AI Policy |
+---
+
 ## Fuentes primarias consultadas
 
 - StackOverflow API oficial — `api.stackexchange.com/2.3/questions?sort=hot&pagesize=10`

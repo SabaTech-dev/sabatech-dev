@@ -130,6 +130,12 @@ const INTERNAL_CONTEXT_RE = /(?:litellm|producci[óo]n|\bprod\b|flota|puerta|nue
 // owner's infrastructure, not third-party news.
 const INTERNAL_SECTION_RE = /(?:relevancia interna|relevancia local|implicaciones para (?:la )?flota|notas operativas|recomendaciones accionables)/i;
 
+// Trends sections whose implications are internal (round 3, 12-16 edition):
+// the editorial trends table is content; only the internal column and notes go.
+function isTrendsInternalSection(heading) {
+  return /tendencias/i.test(heading) && /(?:flota|implicaciones)/i.test(heading);
+}
+
 // Internal process sections the publisher already cuts from raw reports
 // (see scripts/publish-daily-radar.sh) — removed here for the historical archive.
 const SECTION_CUT_RE = /^(?:##\s+cita-check|📄 Reporte completo)[\s\S]*$/m;
@@ -395,6 +401,8 @@ export function transformBody(body) {
   let h2Seen = false;
   let previousBlank = false;
   let skipHeadingLevel = null;
+  let trendsSection = false;
+  let implicationsIdx = null;
 
   for (const raw of lines) {
     let line = raw;
@@ -437,6 +445,8 @@ export function transformBody(body) {
     if (isHeading(line)) {
       const level = /^#{1,6}/.exec(line)[0];
       const cleaned = cleanHeading(line);
+      trendsSection = false;
+      implicationsIdx = null;
       if (level === '##' && !h2Seen) {
         h2Seen = true;
         if (HEADLINES_RE.test(cleaned) && !/^TL;DR/i.test(cleaned.trim())) {
@@ -444,6 +454,14 @@ export function transformBody(body) {
           previousBlank = false;
           continue;
         }
+      }
+      // editorial trends table survives; only the internal column and notes go
+      if (isTrendsInternalSection(cleaned)) {
+        trendsSection = true;
+        implicationsIdx = null;
+        out.push(`${level} Tendencias del día`);
+        previousBlank = false;
+        continue;
       }
       if (INTERNAL_SECTION_RE.test(cleaned)) {
         skipHeadingLevel = level.length;
@@ -464,6 +482,25 @@ export function transformBody(body) {
 
     // QA-2: nested destination links break rendering; keep the real URL
     line = repairNestedLinks(line);
+
+    // trends section with internal implications: keep the editorial table
+    // (Tendencia | Evidencia hoy), drop the Implicación column and internal notes
+    if (trendsSection) {
+      if (line.startsWith('|')) {
+        const cells = line.split('|').slice(1, -1).map((c) => c.trim());
+        const headerHit = cells.findIndex((c) => /implicac/i.test(c));
+        if (headerHit !== -1) implicationsIdx = headerHit;
+        if (cells.every((c) => /^:?-+:?$/.test(c))) {
+          out.push(`|${cells.map(() => '---').join('|')}|`);
+        } else if (implicationsIdx !== null && implicationsIdx > -1 && cells.length > implicationsIdx) {
+          out.push(`| ${cells.filter((_c, i) => i !== implicationsIdx).join(' | ')} |`);
+        } else {
+          out.push(`| ${cells.join(' | ')} |`);
+        }
+        continue;
+      }
+      if (/^\s*\*\*Relevancia directa\b/i.test(line)) continue;
+    }
 
     // 5. internal metadata: drop the line, or scrub it when it carries URLs
     if (isInternalMetadataLine(line)) {
