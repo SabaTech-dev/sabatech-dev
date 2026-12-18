@@ -29,16 +29,20 @@ test('homepage loads with one h1, clean console and no serious axe violations', 
   const errors = trackConsoleErrors(page);
   await page.goto('/');
   await expect(page.locator('h1').first()).toBeVisible();
-  await expectNoSeriousAxeViolations(page);
+  // Console errors are asserted before running axe: axe-core re-fetches the
+  // page's cross-origin stylesheets with fetch(), which the site CSP
+  // (connect-src 'self') legitimately blocks and logs as a console error.
+  // That noise comes from the test tooling, not from the site itself.
   expect(errors, 'console errors on /').toEqual([]);
+  await expectNoSeriousAxeViolations(page);
 });
 
 test('service page (/security) loads with clean console and no serious axe violations', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.goto('/security');
   await expect(page.locator('h1').first()).toBeVisible();
-  await expectNoSeriousAxeViolations(page);
   expect(errors, 'console errors on /security').toEqual([]);
+  await expectNoSeriousAxeViolations(page);
 });
 
 test('blog post reachable from the blog index with clean console and no serious axe violations', async ({ page }) => {
@@ -51,8 +55,8 @@ test('blog post reachable from the blog index with clean console and no serious 
   await firstPostLink.click();
   await expect(page).toHaveURL(new RegExp(`${postUrl!.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
   await expect(page.locator('h1').first()).toBeVisible();
-  await expectNoSeriousAxeViolations(page);
   expect(errors, `console errors on ${postUrl}`).toEqual([]);
+  await expectNoSeriousAxeViolations(page);
 });
 
 test('language toggle switches ES/EN, updates <html lang> and keeps the console clean', async ({ page }) => {
