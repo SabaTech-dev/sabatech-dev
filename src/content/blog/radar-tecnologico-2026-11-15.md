@@ -1,17 +1,12 @@
 ---
-title: "Radar Tecnológico — 15 de noviembre de 2026: 🎯 Titulares del día"
+title: "Radar Tecnológico — 15 de noviembre de 2026"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 15 de noviembre de 2026."
 pubDate: "2026-11-15"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
-**Fecha:** domingo 15-11-2026 · ~20:00 CET · **Job:** cron Tech Radar Diario (c1876a2d)
-**Fuentes primarias:** HN top 25 · Lobsters hot 10 · DEV.to top 10 (autocli headless) · Stack Overflow hot 10 (API oficial 2.3 via curl)
-**Complementos:** web_fetch directo de 3 artículos clave + API Algolia de HN para resolver URLs.
 
-> ⚠️ **Nota de método:** el proveedor de búsqueda (`web_search`/searxng) devolvió HTTP 403 durante toda la ejecución → sustituido por fetch directo de URLs primarias y API Algolia. Scores = instantánea al fetch (~20:00 CET); dos fetches consecutivos mostraron drift de 1-2 posiciones (feed en vivo).
-
-## 🎯 Titulares del día
+## TL;DR
 
 1. **«Todo el código generado por IA debería ser Open Source»** — #1 de HN (715 pts / 385 comentarios) con eco simultáneo en Lobsters. Tesis: los modelos se entrenaron con open source scrapeado sin permiso ni atribución (incluido Stack Overflow bajo licencia CC que exige atribución), así que cerrar el código resultante es *license laundering*; además el código 100% IA no sería copyrightable (precedente *monkey selfie*, recogido por la U.S. Copyright Office). → [jakub.jankiewicz.org](https://jakub.jankiewicz.org/blog/ai-code-open-source/) · [eco en Lobsters](https://lobste.rs/s/ek4fkg/all_ai_generated_code_should_be_open)
 2. **SpaceX atrapa el Starship y cierra el Flight 15** — historia más votada del día (1.540 pts / 1.071 comentarios). → [spacex.com](https://www.spacex.com/launches/starship-flight-15)
@@ -20,7 +15,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 5. **Agentes de código fuera del IDE** — Claude Code + Codex hacen ingeniería inversa del ECU de un Jeep 1994 sobre un Arduino de 3 $ [video, 146 pts]. → [youtube.com](https://www.youtube.com/watch?v=WPj3aQ-xxpI)
 6. **.NET 11 llega y abre debate STS** — análisis que recomienda ir a STS esta vez + primer bug visible de terceros sobre .NET 11 (iText 9.8.0). → [dev.to](https://dev.to/georgekobaidze/net-11-unpacked-why-im-recommending-sts-this-time-lnj) · [stackoverflow.com](https://stackoverflow.com/questions/80016807)
 
-## 📈 Tendencias
+## Tendencias
 
 ### 1. Gobernanza del código IA: de «cómo usarlo» a «de quién es»
 Tres señales independientes en portada el mismo día: el artículo top de HN (715 pts) con argumento de atribución + copyright no-humano ([artículo leído completo](https://jakub.jankiewicz.org/blog/ai-code-open-source/)), su eco en Lobsters ([link](https://lobste.rs/s/ek4fkg/all_ai_generated_code_should_be_open)), y «The Vibe Coding Kernel-pocalypse Is Here, and It Is a Good Thing» en el top de DEV.to ([link](https://dev.to/xbill/the-vibe-coding-kernel-pocalypse-is-here-and-it-is-a-good-thing-3d83)). La conversación mainstream ya no discute si usar IA para codificar, sino la legitimidad y las licencias del resultado.
@@ -43,7 +38,7 @@ Emulador NES en Odin en portada simultánea (HN 73/20 ([lucypero.com](https://lu
 ### 7. Ecosistema MCP sigue creciendo en DEV.to
 «How I Built an 8-Skill Research Engineering Plugin (stdio) MCP Server & Vector Comic Studio» — patrón skills-sobre-MCP aplicado a Google Antigravity (top 10 del día). → [dev.to/gde](https://dev.to/gde/how-i-built-an-8-skill-research-engineering-plugin-stdio-mcp-server-vector-comic-studio-for-lfb)
 
-## 🔍 Por fuente
+## Por fuente
 
 ### Hacker News (top 25 → 23 historias únicas, ordenadas por puntos)
 | Titular | Pts/Com | Enlace |
@@ -119,26 +114,23 @@ Emulador NES en Odin en portada simultánea (HN 73/20 ([lucypero.com](https://lu
 
 Patrones: CUDA ×2 · .NET 11 ya produciendo bugs de terceros (iText 9.8.0) · MySQL Workbench 26.10.0 (versionado año-mes nuevo visible) · varios scores ≤0 con 0 respuestas = sort de recencia.
 
-## 🛠️ Proyectos y herramientas a vigilar
+## Proyectos y herramientas a vigilar
 - **db-branch** — ramas de BD en segundos vía clones ZFS (MySQL/PostgreSQL), self-hosted, Apache-2.0, beta; explícito para agentes IA y CI. → [github](https://github.com/db-branch/db-branch)
 - **Hermes & Mercury (Rhizomatica / ARDC)** — HF comms open source para comunidades remotas y experimenters. → [ardc.net](https://www.ardc.net/rhizomaticas-hermes-and-mercury-expand-open-source-hf-communications-for-remote-communities-while-appealing-to-experimenters/)
 - **Zombie Sweep** — caza diaria de recursos AWS sin uso (finops serverless). → [dev.to](https://dev.to/aws-builders/zombie-sweep-a-daily-serverless-hunt-for-unused-aws-resources-1ph1)
 - **HTTP 483 «I'm Not a Freezer»** — borrador IETF de código de estado HTTP. → [datatracker](https://datatracker.ietf.org/doc/draft-banffy-httpbis-not-a-freezer/)
 - **Carton Clock** — reloj de péndulo funcional hecho con envases de bebida. → [niklasroy.com](https://www.niklasroy.com/carton-clock/)
 
-## 📉 Ruido y calidad de fuentes
+## Ruido y calidad de fuentes
 - DEV.to: 3/10 plazas del top son contenido de comunidad sin señal técnica (necoz ×2, Pet Corner).
 - SO hot: varias preguntas con score ≤0 o 0 respuestas — el sort prioriza recencia sobre calidad en ventanas cortas.
 - HN: feed en vivo con drift entre fetches; la tabla es una instantánea consolidada (1 historia duplicada deduplicada).
 
-## 🧭 Lectura estratégica (editorial, no fuente)
+## Lectura estratégica (editorial, no fuente)
 - Tendencia #1 (licencias/copyright del código IA) es relevante para cualquier pipeline que genere PRs con código IA hacia repos open source: revisar política de atribución antes de contribuir.
-- db-branch encaja con QA/E2E sobre BDs (rama desechable por test); requiere Linux+ZFS. Evaluación opcional de infra — NO es Owner-Lane (no es eval de modelos/GPU).
+- db-branch encaja con QA/E2E sobre BDs (rama desechable por test); requiere Linux+ZFS. Evaluación opcional de infra
 - Fricción CUDA ×2 en SO: sin acción para la flota; señal de contexto GPU.
 - .NET 11: sin exposición en el stack actual — vigilancia pasiva.
 
 ## Reproducibilidad
-- `autocli hackernews top --limit 25` · `autocli lobsters hot --limit 10` · `autocli devto top --limit 10` (headless, adapters verificados)
 - `curl "https://api.stackexchange.com/2.3/questions?order=desc&sort=hot&site=stackoverflow&pagesize=10"`
-- web_fetch: jakub.jankiewicz.org · magazine.sebastianraschka.com · github.com/db-branch · API Algolia HN (resolución de URLs)
-- web_search NO disponible esta corrida (searxng HTTP 403)

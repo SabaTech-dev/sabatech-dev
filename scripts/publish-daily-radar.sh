@@ -1,13 +1,23 @@
 #!/usr/bin/env bash
 # publish-daily-radar.sh — Convierte el Tech Radar diario en post del blog sabatech.dev
-# y lo publica (commit + push → Cloudflare Pages deploy automático).
+# y lo publica.
+#
+# Comportamiento POR DEFECTO (PUBLISH_MODE=pr): genera y valida el post, crea la
+# rama radar/<fecha> en un worktree efímero, la sube y abre un pull request con gh
+# (el job automerge-radar del CI la fusiona sola si cumple las condiciones).
+# PUBLISH_MODE=direct — comportamiento anterior (commit y push directos a main)
+# para quien lo pida expresamente.
 #
 # Uso: publish-daily-radar.sh [YYYY-MM-DD]
-# Exit codes: 0 publicado/ya existía · 1 sin reporte · 2 error de git
+# PUBLISH_REPO_DIR / PUBLISH_RADAR_DIR — sobrescriben los directorios por defecto
+#                    (solo para pruebas en seco).
+# Exit codes: 0 publicado/ya existía · 1 sin reporte · 2 error de git ·
+#             3 post inválido (validación) · 5 rebase en conflicto
 set -euo pipefail
 
-REPO_DIR="/srv/repos/sabatech.dev"
-RADAR_DIR="/home/joker/.openclaw/workspace/reports/cron/tech-radar"
+PUBLISH_MODE="${PUBLISH_MODE:-pr}"
+REPO_DIR="${PUBLISH_REPO_DIR:-/srv/repos/sabatech.dev}"
+RADAR_DIR="${PUBLISH_RADAR_DIR:-/home/joker/.openclaw/workspace/reports/cron/tech-radar}"
 DATE="${1:-$(date +%F)}"
 
 # Resolver reporte: fecha pedida o la más reciente disponible (hasta 3 días atrás)
@@ -60,6 +70,9 @@ else
 fi
 # Limitar longitud del título (SEO: ~65 chars visibles)
 if [ ${#TITLE} -gt 100 ]; then TITLE="Radar Tecnológico — $FECHA_ES"; fi
+# Escapar comillas y barras para no romper el escalar YAML del frontmatter (audit L6)
+TITLE="${TITLE//\\/\\\\}"
+TITLE="${TITLE//\"/\\\"}"
 
 # Cuerpo: quitar H1 original y todo lo que venga del footer interno
 BODY="$(awk '
@@ -69,7 +82,19 @@ BODY="$(awk '
   { print }
 ' "$SRC" | sed '/./,$!d' )"
 
-cat > "$DEST" <<HDR
+# El post se genera en un temporal y se valida AHÍ; solo si pasa la validación
+# se mueve a su sitio (audit M4: sin post huérfano tras un fallo de validación).
+POST_TMP="$(mktemp)"
+WT=""
+cleanup() {
+  rm -f "$POST_TMP"
+  if [ -n "$WT" ] && git -C "$REPO_DIR" worktree list 2>/dev/null | grep -q "$WT"; then
+    git -C "$REPO_DIR" worktree remove --force "$WT" >/dev/null 2>&1 || true
+  fi
+}
+trap cleanup EXIT
+
+cat > "$POST_TMP" <<HDR
 ---
 title: "$TITLE"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del $FECHA_ES."
@@ -78,12 +103,72 @@ author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 HDR
-printf '%s\n' "$BODY" >> "$DEST"
+printf '%s\n' "$BODY" >> "$POST_TMP"
 
+# Validación estricta (docs/blog/radar-post-template.md): si el post no cumple,
+# no se escribe nada en el repositorio y se sale con código 3 con los fallos.
+VALIDATOR="$REPO_DIR/scripts/blog/validate-post.mjs"
+if [ -f "$VALIDATOR" ]; then
+  if ! VALIDATION="$(node "$VALIDATOR" --new "$POST_TMP")"; then
+    echo "VALIDATION_FAILED: el post no cumple la plantilla (docs/blog/radar-post-template.md):"
+    printf '%s\n' "$VALIDATION"
+    exit 3
+  fi
+  echo "$VALIDATION"
+else
+  echo "WARNING: validador no encontrado en $VALIDATOR (¿aún sin fusionar?); se continúa sin validar"
+fi
+
+mv "$POST_TMP" "$DEST"
 echo "POST_WRITTEN: $DEST"
 
 cd "$REPO_DIR"
-git pull --rebase origin main >>/dev/null 2>&1 || true
+
+if [ "$PUBLISH_MODE" = "pr" ]; then
+  # Modo revisión (audit L8): el post vive en una rama radar/<fecha> creada en un
+  # WORKTREE EFÍMERO, sin cambiar la rama del checkout principal.
+  BRANCH="radar/$DATE"
+  WT="${REPO_DIR}-worktrees/radar-${DATE}"
+  if [ -e "$WT" ]; then
+    echo "ERROR: el worktree $WT ya existe; elimínalo antes de relanzar"
+    exit 2
+  fi
+  git fetch origin main >>/dev/null 2>&1 || true
+  git worktree add "$WT" -b "$BRANCH" origin/main >/dev/null 2>&1 \
+    || git worktree add "$WT" "$BRANCH" >/dev/null 2>&1 \
+    || { echo "ERROR: no se pudo crear el worktree para $BRANCH"; exit 2; }
+  mkdir -p "$WT/src/content/blog"
+  mv "$DEST" "$WT/src/content/blog/$SLUG.md"
+  git -C "$WT" add "src/content/blog/$SLUG.md"
+  if git -C "$WT" diff --cached --quiet; then
+    echo "SKIP: sin cambios que commitear"
+    git worktree remove "$WT"
+    WT=""
+    exit 0
+  fi
+  git -C "$WT" -c user.name="Alfred (SabaTech)" -c user.email="alfred@sabatech.dev" \
+    commit -m "blog: radar tecnológico $DATE" >>/dev/null
+  git -C "$WT" push -u origin "$BRANCH" >>/dev/null 2>&1
+  # audit L7: comprobar antes si el PR existe; cualquier otro fallo de gh sale no-cero
+  if gh pr view "$BRANCH" --json url >/dev/null 2>&1; then
+    echo "PR_EXISTS: $(gh pr view "$BRANCH" --json url -q .url)"
+  else
+    PR_URL="$(gh pr create --base main --head "$BRANCH" \
+      --title "blog: radar tecnológico $DATE" \
+      --body "Post diario del Radar Tecnológico, validado con \`scripts/blog/validate-post.mjs --new\`. Plantilla: \`docs/blog/radar-post-template.md\`.")"
+    echo "PR_CREATED: $PR_URL"
+  fi
+  git worktree remove "$WT"
+  WT=""
+  echo "PR_MODE_DONE: revisa el pull request antes de publicar"
+  exit 0
+fi
+
+git pull --rebase origin main >>/dev/null 2>&1 || {
+  git rebase --abort 2>/dev/null || true
+  echo "ERROR: git pull --rebase origin main falló (¿conflicto?); rebase abortado, resuelve a mano y relanza"
+  exit 5
+}
 git add "src/content/blog/$SLUG.md"
 if git diff --cached --quiet; then
   echo "SKIP: sin cambios que commitear"

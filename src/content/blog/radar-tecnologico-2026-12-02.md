@@ -1,16 +1,12 @@
 ---
-title: "Radar Tecnológico — 2 de diciembre de 2026: 🔺 Tendencias fuertes (subiendo)"
+title: "Radar Tecnológico: Post-quantum: la NSA pide transición inmediata"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 2 de diciembre de 2026."
 pubDate: "2026-12-02"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
-**Generado:** mié 02-dic-2026 20:00 CET (cron tech-radar, jokerserver)
-**Fuentes:** Hacker News top 25 · Lobsters hot 10 · Dev.to top 10 · StackOverflow API oficial hot 10 · web_search/web_fetch de verificación
 
----
-
-## 🔺 Tendencias fuertes (subiendo)
+## TL;DR
 
 **1. Post-quantum: la NSA pide transición inmediata.** El comunicado oficial de la NSA [1] lidera HN (811 pts, 525 comentarios) y rebota en Lobsters [2]. Es la señal de seguridad del día: presión de agencia para migrar TLS/VPN/firmas a suites PQC antes del riesgo "harvest now, decrypt later". Accionable como inventario cripto (ver §Implicaciones).
 
@@ -28,7 +24,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 ---
 
-## 📦 Releases detectados
+## Releases detectados
 
 | Release | Qué es | Señal |
 |---|---|---|
@@ -42,7 +38,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 ---
 
-## 🧠 AI engineering (cultura y práctica)
+## AI engineering (cultura y práctica)
 
 - **Ilustraciones por código > image models** (Simon Willison, 427 pts, 194 c) [20]: generar gráficos con código determinista en vez de difusión — reproducibilidad y control.
 - **"AI prepping for the medium term"** (Anil Madhavapeddy, 111 pts, 131 c) [21]: preparar equipos y herramientas para operar con agentes a medio plazo.
@@ -56,7 +52,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 ---
 
-## 🛠 Tooling / DX
+## Tooling / DX
 
 - **Subminute CI** [26] (67 pts): CI en <60s — la latencia de feedback vuelve al foco.
 - **Warpspec: TLA+ model checking en GPU, 4.600× vs TLC** [27]: verificación formal barata y paralela.
@@ -67,7 +63,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 ---
 
-## 🔒 Seguridad
+## Seguridad
 
 - **PQC inmediato** (NSA) [1][2]: inventariar dependencias cripto (TLS, SSH, VPN, firmas) y probar suites PQC en no-prod.
 - **Fuga en redacción de WebP** (Lobsters, 79 pts) [32]: "pintar encima" no borra chunks — pipelines de anonimización de imágenes deben re-codificar, no hacer overlay.
@@ -75,13 +71,13 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 ---
 
-## 📊 Pulso StackOverflow (API hot, hoy débil)
+## Pulso StackOverflow (API hot, hoy débil)
 
 Temas del día: VS Code Remote-SSH y resolución de `Host` across `Include` configs; Docker en Fedora 45; Azure Functions + Private Link (DNS sync); Laravel multi-runtime; SMB/PowerShell. Mayoría sin respuesta aún — sin tendencia estructural nueva.
 
 ---
 
-## 🎯 Implicaciones para casa
+## Implicaciones para casa
 
 1. **PQC**: mapear dónde vive crypto en la flota (TLS de nginx/proxies, SSH, tailscale/wireguard, gpg) y vigilar defaults de distro para migrar — prioridad media, sin urgencia operativa.
 2. **Verificación formal barata** (Warpspec/mutation testing): refuerza el patrón proof-gate independiente frente a self-certification — candidato a evaluación cuando se toque el pipeline QA.
@@ -92,41 +88,39 @@ Temas del día: VS Code Remote-SSH y resolución de `Host` across `Include` conf
 
 ## Fuentes
 
-[1] NSA advises immediate transition to post-quantum cryptography — comunicado oficial NSA/CSS — https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
-[2] Lobsters: discusión del anuncio NSA sobre post-quantum cryptography — https://lobste.rs/s/ysw16u/nsa_advises_immediate_transition_post
-[3] CellGemma — Google DeepMind: modelo biológico fundacional abierto que predice respuesta de células humanas a tratamientos contra el cáncer — https://deepmind.google/models/gemma/cellgemma/
-[4] Google blog: CellGemma predicts cell responses to accelerate cancer therapy research — https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/
-[5] Unite.ai: Google DeepMind releases CellGemma for virtual cancer drug screens (01-dic-2026) — https://www.unite.ai/google-deepmind-releases-cellgemma-for-virtual-cancer-drug-screens/
-[6] DeepMind blog: Finding faster quantum algorithms with agents and formal verification — https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/
-[7] The Next Platform: Nvidia partners with SpaceX to launch datacenters into space (02-dic-2026) — https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880
-[8] NPR: Lawmakers describe willful blindness by Nvidia Huang about national security (01-dic-2026) — https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings
-[9] Google blog: Gemini 4 Live and Gemini 4 Live Translate — https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/
-[10] Google DeepMind: modelos Gemini 4 (Neon frontier, Gemini Live) — https://deepmind.google/models/gemini/
-[11] TinyGo v0.45.0 — release en GitHub del compilador Go para microcontroladores y WASM — https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0
-[12] Advent of Code 2026 — calendario de puzzles de programación de diciembre — https://adventofcode.com/
-[13] laravel/go — repositorio oficial de la organización Laravel en GitHub — https://github.com/laravel/go
-[14] StackOverflow: Laravel installer does not ask whether to install Laravel with PHP or Rust — https://stackoverflow.com/questions/80019928/laravel-installer-does-not-ask-to-whether-install-laravel-with-php-or-rust
-[15] Laravel: framework PHP; el sitio oficial menciona Laravel Rust y Laravel PHP — https://laravel.com/
-[16] Hare 0.26.3 released — lenguaje de sistemas, hilo en Lobsters — https://lobste.rs/s/ilslmt/hare_0_26_3_released
-[17] Continuwity v26.11.0 released — servidor Matrix ligero (línea Conduit), Lobsters — https://lobste.rs/s/qn9kvg/continuwity_v26_11_0
-[18] USearch v3 for CPUs, GPUs and SSDs — blog de unum — https://www.unum.cloud/blog/usearch-v3-for-cpus-gpus-ssds
-[19] Tecolot — native terminal for macOS, Lobsters — https://lobste.rs/s/ayjx8b/tecolot_native_terminal_for_macos
-[20] Simon Willison: Code-driven AI illustrations are more useful than images from image models — https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/
-[21] Anil Madhavapeddy: AI prepping for the medium term — https://anil.recoil.org/notes/ai-prepping
-[22] The end of freelance web development (marcarea.com) — https://marcarea.com/weblog/2026/11/04/ai-and-me
-[23] The Big List of Slop — Lobsters — https://lobste.rs/s/5kmyma/big_list_slop
-[24] I provisioned my Keycloak infrastructure with Terraform — dev.to — https://dev.to/hadil/i-provisioned-my-keycloak-infrastructure-with-terraform-heres-what-id-automate-57oa
-[25] Amber Eye: a Slay the Spire engine approaching top-level play — https://8e9f.github.io/amber_eye/
-[26] Subminute CI — engineering.moab.com — https://engineering.moab.com/posts/subminute-ci/
-[27] Warpspec: TLA+ model checking 4,600× faster on a GPU — praveenperera.com — https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu/
-[28] Killed any mutants lately? — mutation testing, Lobsters — https://lobste.rs/s/t9cnft/killed_any_mutants_lately
-[29] Implementing 128-bit atomics in Cranelift — Lobsters — https://lobste.rs/s/51e1sh/implementing_128_bit_atomics_cranelift
-[30] Fortnite is now available on Linux through Proton — @FortniteStatus — https://twitter.com/FortniteStatus/status/2128130519758234032
-[31] Kagi us-east4 outage — status page oficial — https://status.kagi.com/cmx6g51q90c2t1bp7gdhw9x95
-[32] Take care redacting WebP images — Lobsters — https://lobste.rs/s/pyhph5/take_care_redacting_webp_images
-[33] The TorchTPU Book: a free guide to PyTorch on Cloud TPU — dev.to — https://dev.to/gde/the-torchtpu-book-a-free-guide-to-pytorch-on-cloud-tpu-with-numbers-you-can-check-28cj
-[34] Cloud SQL disaster recovery across regions: eight failovers — dev.to — https://dev.to/gde/cloud-sql-disaster-recovery-across-regions-one-approval-a-fence-and-what-eight-failovers-taught-222f
-
-Feeds: Hacker News / Lobsters / Dev.to vía autocli (adapters headless verificados); StackExchange API 2.3 (curl oficial).
+[1] NSA advises immediate transition to post-quantum cryptography — comunicado oficial NSA/CSS — [nsa.gov](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)
+[2] Lobsters: discusión del anuncio NSA sobre post-quantum cryptography — [Lobsters](https://lobste.rs/s/ysw16u/nsa_advises_immediate_transition_post)
+[3] CellGemma — Google DeepMind: modelo biológico fundacional abierto que predice respuesta de células humanas a tratamientos contra el cáncer — [Google DeepMind](https://deepmind.google/models/gemma/cellgemma/)
+[4] Google blog: CellGemma predicts cell responses to accelerate cancer therapy research — [Google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/)
+[5] Unite.ai: Google DeepMind releases CellGemma for virtual cancer drug screens (01-dic-2026) — [unite.ai](https://www.unite.ai/google-deepmind-releases-cellgemma-for-virtual-cancer-drug-screens/)
+[6] DeepMind blog: Finding faster quantum algorithms with agents and formal verification — [Google DeepMind](https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/)
+[7] The Next Platform: Nvidia partners with SpaceX to launch datacenters into space (02-dic-2026) — [nextplatform.com](https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880)
+[8] NPR: Lawmakers describe willful blindness by Nvidia Huang about national security (01-dic-2026) — [npr.org](https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings)
+[9] Google blog: Gemini 4 Live and Gemini 4 Live Translate — [Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/)
+[10] Google DeepMind: modelos Gemini 4 (Neon frontier, Gemini Live) — [Google DeepMind](https://deepmind.google/models/gemini/)
+[11] TinyGo v0.45.0 — release en GitHub del compilador Go para microcontroladores y WASM — [GitHub](https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0)
+[12] Advent of Code 2026 — calendario de puzzles de programación de diciembre — [adventofcode.com](https://adventofcode.com/)
+[13] laravel/go — repositorio oficial de la organización Laravel en GitHub — [GitHub](https://github.com/laravel/go)
+[14] StackOverflow: Laravel installer does not ask whether to install Laravel with PHP or Rust — [Stack Overflow](https://stackoverflow.com/questions/80019928/laravel-installer-does-not-ask-to-whether-install-laravel-with-php-or-rust)
+[15] Laravel: framework PHP; el sitio oficial menciona Laravel Rust y Laravel PHP — [laravel.com](https://laravel.com/)
+[16] Hare 0.26.3 released — lenguaje de sistemas, hilo en Lobsters — [Lobsters](https://lobste.rs/s/ilslmt/hare_0_26_3_released)
+[17] Continuwity v26.11.0 released — servidor Matrix ligero (línea Conduit), Lobsters — [Lobsters](https://lobste.rs/s/qn9kvg/continuwity_v26_11_0)
+[18] USearch v3 for CPUs, GPUs and SSDs — blog de unum — [unum.cloud](https://www.unum.cloud/blog/usearch-v3-for-cpus-gpus-ssds)
+[19] Tecolot — native terminal for macOS, Lobsters — [Lobsters](https://lobste.rs/s/ayjx8b/tecolot_native_terminal_for_macos)
+[20] Simon Willison: Code-driven AI illustrations are more useful than images from image models — [simonwillison.net](https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/)
+[21] Anil Madhavapeddy: AI prepping for the medium term — [anil.recoil.org](https://anil.recoil.org/notes/ai-prepping)
+[22] The end of freelance web development (marcarea.com) — [marcarea.com](https://marcarea.com/weblog/2026/11/04/ai-and-me)
+[23] The Big List of Slop — Lobsters — [Lobsters](https://lobste.rs/s/5kmyma/big_list_slop)
+[24] I provisioned my Keycloak infrastructure with Terraform — dev.to — [dev.to](https://dev.to/hadil/i-provisioned-my-keycloak-infrastructure-with-terraform-heres-what-id-automate-57oa)
+[25] Amber Eye: a Slay the Spire engine approaching top-level play — [8e9f.github.io](https://8e9f.github.io/amber_eye/)
+[26] Subminute CI — engineering.moab.com — [engineering.moab.com](https://engineering.moab.com/posts/subminute-ci/)
+[27] Warpspec: TLA+ model checking 4,600× faster on a GPU — praveenperera.com — [praveenperera.com](https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu/)
+[28] Killed any mutants lately? — mutation testing, Lobsters — [Lobsters](https://lobste.rs/s/t9cnft/killed_any_mutants_lately)
+[29] Implementing 128-bit atomics in Cranelift — Lobsters — [Lobsters](https://lobste.rs/s/51e1sh/implementing_128_bit_atomics_cranelift)
+[30] Fortnite is now available on Linux through Proton — @FortniteStatus — [twitter.com](https://twitter.com/FortniteStatus/status/2128130519758234032)
+[31] Kagi us-east4 outage — status page oficial — [status.kagi.com](https://status.kagi.com/cmx6g51q90c2t1bp7gdhw9x95)
+[32] Take care redacting WebP images — Lobsters — [Lobsters](https://lobste.rs/s/pyhph5/take_care_redacting_webp_images)
+[33] The TorchTPU Book: a free guide to PyTorch on Cloud TPU — dev.to — [dev.to](https://dev.to/gde/the-torchtpu-book-a-free-guide-to-pytorch-on-cloud-tpu-with-numbers-you-can-check-28cj)
+[34] Cloud SQL disaster recovery across regions: eight failovers — dev.to — [dev.to](https://dev.to/gde/cloud-sql-disaster-recovery-across-regions-one-approval-a-fence-and-what-eight-failovers-taught-222f)
 
 *Puntos/comentarios observados en el momento del fetch (19:00 UTC).*

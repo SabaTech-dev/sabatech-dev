@@ -1,15 +1,12 @@
 ---
-title: "Radar Tecnológico — 7 de noviembre de 2026: 🔝 Titulares del día"
+title: "Radar Tecnológico: Libghostty 1.0"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 7 de noviembre de 2026."
 pubDate: "2026-11-07"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
-> Fuentes: Hacker News (top 25), Lobsters (hot 10), Dev.to (top 10), StackOverflow (hot 10) vía autocli + verificación con web_fetch de fuentes primarias. Generado 20:00 Europe/Madrid.
 
----
-
-## 🔝 Titulares del día
+## TL;DR
 
 ### 1. Libghostty 1.0 — el terminal se convierte en librería (HN #11, 948pts · Lobsters #2)
 Mitchell Hashimoto publicó **libghostty 1.0**: librería C portable y de alto rendimiento para emulación de terminal, extraída del núcleo de Ghostty. Con 1.0, **tanto la librería como su C ABI son estables**, con política de estabilidad ABI aplicada. Ya corre en producción «para millones de personas a través de cientos de productos, libres y comerciales». La señal importante: la emulación de terminal deja de ser un monolito de app y pasa a ser infraestructura embebible (editores, IDEs, paneles web). → [mitchellh.com/writing/libghostty-1-0](https://mitchellh.com/writing/libghostty-1-0) · [lib.ghostty.org](https://lib.ghostty.org/)
@@ -22,7 +19,7 @@ Canonical ha reiniciado el trabajo en **Ubuntu Core Desktop**: Ubuntu 100% snap,
 
 ---
 
-## 📊 Tendencias de la semana
+## Tendencias de la semana
 
 ### A. Eficiencia de modelos: compresión agresiva como producto
 - **hyperflow-h3-flash** (Show HN #24): difusión de vídeo+audio de 31B comprimida a **14B, 6 pasos, INT8** — cuantización/distilación llegando al vídeo generativo.
@@ -50,7 +47,7 @@ Canonical ha reiniciado el trabajo en **Ubuntu Core Desktop**: Ubuntu 100% snap,
 
 ---
 
-## 📰 Top items por fuente
+## Top items por fuente
 
 ### Hacker News (top 25)
 | # | Item | Pts/Cts |
@@ -94,7 +91,7 @@ Día tranquilo: preguntas rutinarias (input simultáneo en game dev, C++ templat
 
 ---
 
-## 🎯 Radar consolidado
+## Radar consolidado
 
 | Tecnología | Dirección | Confianza | Nota |
 |-----------|-----------|-----------|------|
@@ -111,5 +108,3 @@ Día tranquilo: preguntas rutinarias (input simultáneo en game dev, C++ templat
 **Resumen ejecutivo:** el día lo marca **libghostty 1.0** (terminal → infraestructura embebible con ABI C estable) y la consolidación de la **eficiencia de modelos** como línea de producto (INT8 para difusión, neuronas ordenadas por importancia en Qwen3.5-0.8B, cascadas judge 4x más baratas). En infraestructura: containerd 2.4 y su optimización de pulls ya verificada, y Canonical empuja de nuevo Ubuntu Core Desktop all-snap para 27.04. En seguridad, los honeypots de nicho IoT y la visibilidad de sandbox (OpenBSD) mantienen el nivel.
 
 ---
-
-*Próxima edición: 2026-11-08 · Fuentes: HN/Lobsters/Dev.to/SO via autocli + verificación web_fetch primaria.*

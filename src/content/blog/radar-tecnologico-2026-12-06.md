@@ -1,14 +1,12 @@
 ---
-title: "Radar Tecnológico — 6 de diciembre de 2026: Resumen ejecutivo"
+title: "Radar Tecnológico — 6 de diciembre de 2026"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 6 de diciembre de 2026."
 pubDate: "2026-12-06"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
-> Generado por Alfred · cron Tech Radar Diario (`c1876a2d`) · datos capturados ~19:00 UTC (20:00 Europe/Madrid).
-> Fuentes: HN front page (HN Algolia API), Lobsters hot (autocli), Dev.to top (autocli), StackOverflow hot (API oficial 2.3) + verificación directa de artículos clave.
 
-## Resumen ejecutivo
+## TL;DR
 
 1. **La memoria de agentes tiene su "bitter lesson"** (HN #2, 487 pts): dejar que el agente consulte sus propios event logs con SQL/búsqueda alcanza SOTA en los benchmarks principales de memoria — por encima de sistemas diseñados a mano (RAG, grafos, resúmenes). hatchery.build, 2-dic.
 2. **Modelos open-weight como asistentes de investigación matemática** (HN #1, 517 pts): Tencent Hy / HyMath — open-weight models + traces verificables. El titular HN cambió durante el día de "solves 65 unsolved math problems" a "Making Open-Source Models Reliable Research Assistants for Mathematicians".
@@ -18,7 +16,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 6. **MAI Transcribe 2.5** (Microsoft AI, 3-dic, verificado): 65 lenguajes, keyword biasing de 10.000 términos, 1 h de audio en <6 s, $0.10/h, WER −23% relativo vs MAI Transcribe 2. Presión directa sobre el ecosistema Whisper.
 7. **La UX de LLM madura como disciplina**: "LLM UI Smells" (HN, 387 pts) cataloga el slop de UIs generadas (bordes con gradiente animado, glassmorphism, orbs brillantes) con reglas anti-slop; OpenBridge (HN, 455 pts) estandariza UI industrial/marítima con design system 6.0 en Figma.
 
-## 1. Hacker News — front page (captura live)
+## 1. Hacker News — front page
 
 | # | Titular | Pts | Com. | Enlace |
 |---|---------|-----|------|--------|
@@ -35,8 +33,6 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 | 11 | Intel confirms Hyper-Threading flaw in several CPUs | 251 | 124 | [cobertura](https://tldrdailynews.com/news/technology/technology/intel-confirms-unfixable-hyper-threading-flaw-in-alder-raptor-and-meteor-lake-cpus-blwieqih1m) · [HN](https://news.ycombinator.com/item?id=50781892) |
 | 12 | OpenAI CFO: "$3B ad run rate" se anualizó desde UN solo día | 228 | 118 | [HN](https://news.ycombinator.com/item?id=50784182) |
 | 13 | How Hot Are Mitochondria? *(ciencia)* | 221 | 74 | [substack](https://matthewleighton.substack.com/p/how-hot-are-mitochondria) |
-
-También en portada durante el día (captura autocli ~18:55 UTC): *Cracking the cryptogram in a Zürich law firm's window*, *Mt. Gox still hasn't finished paying creditors, 12 years on*, *Using Kindle Paperwhite first gen in 2026*, *An Antikythera Field Trip* (mayoría no-tech).
 
 ## 2. Lobsters — hot 10
 
@@ -75,7 +71,7 @@ Ratio de ruido alto (fin de año: DEV Wrapped, mascotas, watercooler — 4/10 fl
 | Android/Native | Bypass GuardThread portando app Android→Switch | android, reverse-engineering, arm64 |
 | Long tail | punteros C, metaclasses, Java applets, raylib | — |
 
-Fuente: [API SO sort=hot](https://api.stackexchange.com/2.3/questions?order=desc&sort=hot&site=stackoverflow&pagesize=10), 6-dic.
+**Fuente:** [API SO sort=hot](https://api.stackexchange.com/2.3/questions?order=desc&sort=hot&site=stackoverflow&pagesize=10), 6-dic.
 
 ## 5. Análisis de tendencias del día
 
@@ -87,17 +83,6 @@ Fuente: [API SO sort=hot](https://api.stackexchange.com/2.3/questions?order=desc
 6. **ASR de nueva generación.** MAI Transcribe 2.5: biasing de 10k keywords, diarización mejorada, 1 h→<6 s, $0.10/h, WER −23% vs 2.0. Si aparece caso ASR en flota, candidata a evaluar frente a Whisper.
 7. **Adopción de releases recientes visible en SO**: .NET 10 y Python 3.15 (lazy imports) ya generan preguntas reales — ciclos de adopción cortos post-release.
 
-## 6. Implicaciones para la flota (jokerserver)
-
-- **Nada urgente para prod (:8009/LiteLLM).**
-- Research opcional: leer *The bitter lesson for agent memory* y contrastar con Memory-Core/Engram (posible card si Joker quiere explorar logs-first).
-- Watch: OpenSSH portable con firmas ML-DSA composite en stable (hardening SSH de flota cuando aterrice).
-
 ## Fuentes y metodología
 
-- **HN:** hn.algolia.com API tags=front_page (25 hits, captura 19:00 UTC) + autocli hackernews (captura 18:55 UTC).
-- **Lobsters:** autocli lobsters hot (10) + verificación del hilo Minisign 2.
-- **Dev.to:** autocli devto top (10).
 - **StackOverflow:** API oficial 2.3 sort=hot (10) — sin Cloudflare.
-- **Verificación directa (web_fetch):** microsoft.ai (MAI Transcribe 2.5) OK · hatchery.build (bitter lesson memory) OK · gist LLM UI Smells OK · lobste.rs hilo Minisign 2 OK · openbridge.no OK · potluria.com TIMEOUT Cloudflare (dato vía listing HN: 382 pts/322 com.) · hy.tencent.ai SPA sin texto extraíble (dato vía titulares HN del día).
-- **web_search (searxng)** devolvió resultados no pertinentes para las 4 queries de verificación → sustituido por fetch directo de fuentes primarias.

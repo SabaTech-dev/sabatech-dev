@@ -1,16 +1,12 @@
 ---
-title: "Radar Tecnológico — 9 de diciembre de 2026: 🔝 Titulares del día"
+title: "Radar Tecnológico: Nano Banana 3 (Google)"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 9 de diciembre de 2026."
 pubDate: "2026-12-09"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
-**Fuentes:** Hacker News (top 25), Lobsters (hot 10), dev.to (top 10), StackOverflow (hot 10, API oficial 2.3), web_search (State of AI 2026 · OpenRouter, Google Anneal, Nano Banana 3).
-**Generado:** 2026-12-09 20:00 Europe/Madrid · cron tech-radar (Alfred).
 
----
-
-## 🔝 Titulares del día
+## TL;DR
 
 | # | Historia | Por qué importa |
 |---|----------|-----------------|
@@ -88,7 +84,7 @@ Tema dominante hoy: **Python** (5 de 10 preguntas): bucles, composición de clas
 
 ---
 
-## 📈 Tendencias del día
+## Tendencias del día
 
 ### 1. La verificación formal entra en el mainstream de sistemas
 Día histórico para PLT/verificación: **Anneal** (Google, OSS) trae verificación formal de Rust *unsafe* a Lean 4 con contratos explícitos (~1.9k estrellas ya); Elm publica “Proofs for Free”; Lobsters verifica el bootstrap de OCaml; y la prueba VP ≠ VNP tiene explicación popular. La narrativa: los proof assistants dejan de ser académicos y se vuelven herramientas de ingeniería de sistemas.
@@ -121,14 +117,5 @@ Chrome firma su configuración con **híbrido MLDSA + P-256**; IETF publica **RF
 - **Neovim 0.13**: multicursor, Remote-SSH nativo y vim.async — release menor pero muy pedido.
 - **NetBSD 11.1** publicado (probado hasta en una Jornada 680).
 - dev.to: consolidación del patrón **agent harness evolutivo** (Gear) y reglas duras para agentes de código — operar agentes ya es contenido mainstream.
-
----
-
-## Lectura para la flota (relevancia interna)
-
-1. State of AI 2026 valida la arquitectura agéntica de OpenClaw (routing multi-modelo, memory stack, harness con reglas — mismo patrón que los posts de dev.to sobre gobernanza de agentes).
-2. La rotación “84% tokens a modelos <3 meses” refuerza la política de ventana de modelos de la flota (fallback chain revisada con cada release).
-3. Chrome MLDSA + RFC 9958: vigilar cuándo la firma PQ toca a las herramientas de la flota (git hooks signing, CLI updates).
-4. Anneal: candidato natural a eval en un repo Rust de la flota si aparece (OSS y self-hosted, sin owner-lane).
 
 ---

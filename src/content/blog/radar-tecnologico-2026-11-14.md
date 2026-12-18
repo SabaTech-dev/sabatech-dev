@@ -1,17 +1,16 @@
 ---
-title: "Radar Tecnológico — 14 de noviembre de 2026: Resumen ejecutivo"
+title: "Radar Tecnológico — 14 de noviembre de 2026"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 14 de noviembre de 2026."
 pubDate: "2026-11-14"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
-*Generado: 2026-11-14 20:00 Europe/Madrid (19:00 UTC) · Alfred · cron Tech Radar*
 
 **Fuentes:** Hacker News top 25 · Lobsters hot 10 · Dev.to top 10 · StackOverflow hot 10 (API oficial 2.3) · investigación complementaria con fetch directo a fuentes primarias.
 
 ---
 
-## Resumen ejecutivo
+## TL;DR
 
 1. **La factura de seguridad del vibe-coding ya se está cobrando.** Una auditoría de 159.041 proyectos de Lovable encontró apps que exponen detalles de pasaportes y más de 200K mensajes privados sin login, mientras un Claude con acceso a ficheros borró el syllabus anual de un profesor. El patrón común: agentes con poder de escritura y builders sin señales de seguridad por defecto.
 2. **Serving local de modelos frontier es ya receta documentada, no hazaña.** NVIDIA publica el playbook de GLM-5.3 NVFP4 (MoE de 753B parámetros, 40B activados) a 607.8 tok/s en dos DGX Stations con vLLM TP=2 sobre RDMA. En paralelo, un Show HN reimplementa DeepSeek V3 en ~200 líneas de Jax para hacerlo abordable.
@@ -21,7 +20,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 ---
 
-## 🔥 Top del día — Hacker News
+## Top del día — Hacker News
 
 | # | Historia | Pts | Com |
 |---|----------|-----|-----|
@@ -40,7 +39,7 @@ Fuera del top-10 pero con señal: [Serving GLM-5.3 at 607.8 tok/s across two DGX
 
 ---
 
-## 🧭 Tendencias del día
+## Tendencias del día
 
 ### T1 · Vibe-coding: la seguridad se cobra pronto
 
@@ -48,7 +47,7 @@ El titular del día en seguridad no es un CVE sino un patrón. Crissy Field audi
 
 La respuesta defensiva viene de la infraestructura: [PyPI completa el rediseño de sus páginas de proyecto con security tab dedicada y señales de procedencia de ficheros de release](https://blog.pypi.org/posts/2026-11-06-ui-updates-complete/), y en el edge [nginx 1.31 demuestra que json_set rechaza un payload de webhook inválido ~13× más rápido que reenviarlo aguas abajo](https://dev.to/alexgeorgiev17/nginx-131s-jsonset-directive-rejects-a-bad-webhook-payload-about-13-times-faster-than-forwarding-it-4of3). Validación temprana y señales visibles: dos caras de la misma moneda.
 
-Lectura para nuestra flota: los agentes con filesystem (OpenCode, ACP) ya son parte del stack — los guards de write-path y el anti-zombi de worktrees dejan de ser paranoia y pasan a ser hygiene básica.
+> **Por qué importa:** los agentes con filesystem (OpenCode, ACP) ya son parte del stack — los guards de write-path y el anti-zombi de worktrees dejan de ser paranoia y pasan a ser hygiene básica.
 
 ### T2 · Serving self-hosted de frontier models: receta pública
 
@@ -78,7 +77,7 @@ La historia más votada del día: [¿para qué una Raspberry Pi caro si tengo un
 
 ---
 
-## 🛠️ Novedades de frameworks y herramientas
+## Novedades de frameworks y herramientas
 
 - **PyPI — security tab y release files rediseñados.** Las señales de seguridad (procedencia, firmas) pasan a ser visibles en la página del proyecto. [Post oficial](https://blog.pypi.org/posts/2026-11-06-ui-updates-complete/).
 - **C3 0.8.6** — [fetching de librerías con versiones/checksums, source-lib, −30% binarios safe-mode](https://c3-lang.org/blog/c3_0_8_6_fetching_libraries/).
@@ -93,7 +92,7 @@ La historia más votada del día: [¿para qué una Raspberry Pi caro si tengo un
 
 ---
 
-## 📊 Pulso por fuente
+## Pulso por fuente
 
 | Fuente | n | Tema dominante | Ítem más señal |
 |--------|---|----------------|----------------|
@@ -104,7 +103,7 @@ La historia más votada del día: [¿para qué una Raspberry Pi caro si tengo un
 
 StackOverflow hoy es ruido de fondo (preguntas de soporte: [cámara SDL3 con green screen en Linux](https://stackoverflow.com/questions/80016665/sdl3-camera-api-unable-to-access-window-shows-green-screen-on-linux), [medición de tiempo de funciones con decoradores Python](https://stackoverflow.com/questions/80016637/problem-with-decorators-and-how-to-measure-the-execution-time-a-function), [calidad de luces en Godot 4](https://stackoverflow.com/questions/80016629/godot-4-light-quality)) — sin tendencias emergentes, pero SDL3 y Godot 4 confirman adopción activa de versiones recientes.
 
-## 🔭 Señales débiles / curiosidades
+## Señales débiles / curiosidades
 
 - [Auditoría forense de un chip DTL vintage Signetics](https://www.righto.com/2026/11/signetics-st680a-dtl-nand.html) — el reverse-engineering clásico de Ken Shirriff sigue vivo.
 - [Jaula de Faraday con un cubo de basura, medida con datos](https://www.jefftk.com/p/testing-a-trash-can-faraday-cage) (49/30) — hardware paranoia empírica.
@@ -116,7 +115,6 @@ StackOverflow hoy es ruido de fondo (preguntas de soporte: [cámara SDL3 con gre
 
 ## Metodología
 
-- **Recolección (19:00-20:00 UTC):** autocli headless (hackernews/lobsters/devto) + StackOverflow via API oficial (los adapters stackoverflow/reddit/arxiv de autocli siguen bloqueados por Cloudflare/Chrome en cron headless). Salidas JSON normalizadas y persistidas en sesión.
 - **Verificación:** las 6 afirmaciones principales se contrastaron con fetch directo a fuente primaria (Crissy Field, NVIDIA, PyPI, C3, Google Research, Futurity/TechXplore) antes de redactar.
 - **Cifras clave verificadas:** 159.041 proyectos auditados (Lovable); 753B/40B MoE, ~464 GB checkpoint, TP=2, 607.8 tok/s (NVIDIA); 1,4×-180×, Hindi 7,9×, Bengali 15,3×, EMNLP (UMich); −30% safe-mode, versiones+checksums (C3); 887M$ (Reuters).
 - **Sesgo conocido:** HN domina la agenda del radar; Lobsters aporta contrapunto FOSS; Dev.to es más tutorial-práctico; SO es señal débil por diseño.

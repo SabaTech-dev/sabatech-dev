@@ -1,16 +1,12 @@
 ---
-title: "Radar Tecnológico — 19 de noviembre de 2026: Resumen ejecutivo"
+title: "Radar Tecnológico — 19 de noviembre de 2026"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 19 de noviembre de 2026."
 pubDate: "2026-11-19"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
-> **Fuentes:** Hacker News (top 25) · Lobsters (hot 10) · DEV.to (top 10) · StackOverflow API oficial (hot 10) · web_search complementario.
-> **Generado:** 2026-11-19 20:00 Europe/Madrid · por Alfred (cron Tech Radar Diario)
 
----
-
-## Resumen ejecutivo
+## TL;DR
 
 1. **🔐 Ola "X2Shell/X2Root": 3 RCEs por corrupción de memoria en 72h.** Java4Shell (OpenJDK, CVE-2026-114938), ruby2ßhell (Ruby/Rails, GHSA-34m4-m9fh-gqp5) y nginx2root (nginx, CVE-2026-123007 + 4 más). El naming hereda de Log4Shell y la mecánica es común: bugs de memoria en código de runtime "seguro" (decodificador Base64, conversión de casing de strings, parser HTTP) explotables pre-autenticación.
 2. **🚀 Doble release mayor el mismo día:** PostgreSQL 19 y PHP 8.6, ambos publicados hoy 19-nov.
@@ -20,7 +16,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 ---
 
-## 🔐 Seguridad — la familia "2Shell/2Root"
+## Seguridad — la familia "2Shell/2Root"
 
 ### Java4Shell (CVE-2026-114938) — OpenJDK
 - Corrupción de memoria en el **decodificador Base64 de OpenJDK** (HotSpot), disparada en CPUs con **AVX-512**. Divulgado el 17-nov; el bug se reportó en privado vía PR del JDK en septiembre ([OpenJDK PR #32781](https://github.com/openjdk/jdk/pull/32781)).
@@ -42,7 +38,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 ---
 
-## 🚀 Releases del día
+## Releases del día
 
 ### PostgreSQL 19 ([anuncio oficial](https://www.postgresql.org/about/news/postgresql-19-released-3449/), [notas 19.0](https://www.postgresql.org/docs/release/19.0/))
 - **REPACK (CONCURRENTLY):** optimizar tablas para la carga actual sin disruptar operaciones en curso.
@@ -59,7 +55,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 ---
 
-## 🤖 IA
+## IA
 
 - **Anthropic debuta en Nasdaq con $2T de capitalización** — el mayor debut de la era IA, poniendo "la promesa y el riesgo de la IA" a prueba de Wall Street ([Reuters](https://www.reuters.com/business/finance/anthropics-historic-debut-put-ais-promise-peril-wall-st-test-2026-11-19/), [CNBC live](https://www.cnbc.com/2026/11/19/anthropic-ipo-ant-live-updates.html)).
 - **Claude resuelve 2 problemas abiertos de física de agujeros negros** ([Anthropic Research](https://www.anthropic.com/research/claude-black-hole-physics)) — completó un cálculo abierto desde hace más de 20 años y halló el límite exacto de una técnica para testear teorías de gravedad cuántica; hallazgos documentados en preprint.
@@ -72,7 +68,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 ---
 
-## ⚡ Infra & Performance
+## Infra & Performance
 
 - **15M servidores web en 1 VM** con smoltcp (userspace TCP), DPDK y AF_XDP: kernel-bypass total para serving extremo ([Kapteko](https://kapteko.com/15-million-webservers/)) — trending simultáneo en HN y Lobsters.
 - **Blob storage distribuido de alto rendimiento sobre SQLite** (Zerodha tech blog): SQLite sigue siendo el motor comodín de infra minimalista ([Zerodha Tech](https://zerodha.tech/blog/high-performance-distributed-blob-storage/)).
@@ -81,7 +77,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 ---
 
-## 🌐 Plataforma y gobernanza
+## Plataforma y gobernanza
 
 - **Matrix en la Comisión Europea:** rollout a **+40.000 empleados** ([Element blog](https://element.io/blog/how-the-european-commission-rolled-out-matrix-to-more-than-40-000-staff/)) — el protocolo federado gana institucionalidad pública a gran escala.
 - **Codeberg sin dominio:** el registro les eliminó el dominio de la cuenta; sitio caído ([Lobsters](https://lobste.rs/s/spmgsd/codeberg_s_domain_suddenly_disappeared)) — recordatorio de riesgo de dependencia de registradores para infra crítica.
@@ -90,7 +86,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 ---
 
-## 💬 Pulso StackOverflow (hot hoy, API oficial)
+## Pulso StackOverflow (hot hoy, API oficial)
 
 | # | Tema | Tags |
 |---|------|------|
@@ -102,8 +98,8 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 | 6 | Zapier+NetSuite: trigger de polling devuelve valores stale y re-dispara cada minuto | caching, polling |
 | 7 | Extensiones SQLSRV para PHP 8.1 | php, sqlsrv |
 
-Fuente: [api.stackexchange.com 2.3 — questions?sort=hot](https://api.stackexchange.com/2.3/questions?order=desc&sort=hot&site=stackoverflow&pagesize=10)
-Lectura: sigue el patrón mixto habitual — integración de APIs de IA, installs legacy PHP, y debugging de compiladores; nada emergente nuevo desde SO hoy.
+**Fuente:** [api.stackexchange.com 2.3 — questions?sort=hot](https://api.stackexchange.com/2.3/questions?order=desc&sort=hot&site=stackoverflow&pagesize=10)
+> **Por qué importa:** sigue el patrón mixto habitual — integración de APIs de IA, installs legacy PHP, y debugging de compiladores; nada emergente nuevo desde SO hoy.
 
 ---
 
@@ -135,5 +131,3 @@ Lectura: sigue el patrón mixto habitual — integración de APIs de IA, install
 5. **Federación institucional** (Matrix en la CE) como señal de adopción pública de protocolos abiertos.
 
 ---
-
-*Próxima revisión: 2026-11-20 · Cron c1876a2d (Tech Radar Diario) · Alfred*

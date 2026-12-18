@@ -1,28 +1,27 @@
 ---
-title: "Radar Tecnológico — 10 de noviembre de 2026: 🔝 Titulares del día"
+title: "Radar Tecnológico — 10 de noviembre de 2026"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 10 de noviembre de 2026."
 pubDate: "2026-11-10"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
-**Generado:** 10-nov-2026 20:00 CET (cron tech-radar diario) · **Host:** jokerserver
-**Fuentes primarias:** Hacker News top 25, Lobsters hot 10, DevTo top 10 (autocli, adapters headless), StackExchange API oficial (hot 10). **Verificación web:** DeepMind blog, Strands Agents blog, Microsoft Learn, blender.org, Linuxiac, PCMag, Val Town blog, LWN.
+
 Las puntuaciones se capturaron al momento de la lectura (drift normal de HN entre fetches).
 
 ---
 
-## 🔝 Titulares del día
+## TL;DR
 
 ### 1. Amazon ahorra millones reemplazando Claude Sonnet 4.6 por Strands Decider
 - **634 pts / 221 comentarios en HN** — la historia técnica #1 del día ([Strands Agents blog](https://strandsagents.com/blog/amazon-saves-millions-replacing-sonnet-with-strands-decider/)).
 - Dos ingenieros de Amazon sustituyeron Claude Sonnet 4.6 por **Strands Decider E4B** (modelo de decisión pequeño) en uno de los mayores sistemas internos de ticketing de la compañía.
 - Coste de etiquetado: **~$500 vs ~$22.200 por millón de tickets** (~98% más barato, orden de magnitud ~44x).
-- Lectura: el routing por coste/calidad ya no es teoría — las tareas de clasificación/decisión no necesitan un frontier model.
+> **Por qué importa:** el routing por coste/calidad ya no es teoría — las tareas de clasificación/decisión no necesitan un frontier model.
 
 ### 2. AlphaProof Code: DeepMind verifica formalmente el protocolo de Signal
 - **483 pts / 158 comentarios en HN** ([DeepMind blog](https://deepmind.google/blog/introducing-alphaproof-code/), anunciado hoy 10-nov).
 - Los agentes de AlphaProof Code escribieron **+3 millones de líneas de pruebas verificadas por máquina en Lean**, verificando las protecciones criptográficas core de Signal hasta nivel de instrucciones de máquina, en **~4 semanas**.
-- Lectura: la verificación formal asistida por agentes cruza a producción en seguridad crítica; Lean gana tracción como objetivo de verificación.
+> **Por qué importa:** la verificación formal asistida por agentes cruza a producción en seguridad crítica; Lean gana tracción como objetivo de verificación.
 
 ### 3. .NET 11 llega (LTS anual de noviembre)
 - HN: 154 pts / 105 comentarios ([What's new in the .NET 11 runtime — Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/runtime)) + [Lobsters: Announcing .NET 11](https://lobste.rs/s/zingk1/announcing_net_11).
@@ -32,12 +31,12 @@ Las puntuaciones se capturaron al momento de la lectura (drift normal de HN entr
 ### 4. Blender 5.3: Gaussian Splatting nativo y Vulkan por defecto
 - HN: 276 pts / 37 comentarios ([blender.org/release/5-3](https://www.blender.org/releases/blender-5-3/) · [Linuxiac](https://linuxiac.com/blender-5-3-released-with-gaussian-splatting-vulkan-by-default/)).
 - Novedades verificadas: **Gaussian Splatting nativo**, **Vulkan por defecto en Linux**, NVIDIA RTX Spark-ready con DLSS denoising, Blender Projects, EEVEE Material Lighting nodes, Cycles dispersion, OpenTimelineIO, Video Sequencer mejorado, Grease Pencil.
-- Lectura: el pipeline photogrammetry/gaussian-splat entra en DCC mainstream; Vulkan default reduce fricción en Linux.
+> **Por qué importa:** el pipeline photogrammetry/gaussian-splat entra en DCC mainstream; Vulkan default reduce fricción en Linux.
 
 ### 5. Val Town cierra: "no pudimos competir en cloud computing"
 - HN: 91 pts / 21 comentarios ([blog.val.town/winding-down](https://blog.val.town/winding-down)).
 - Billing pausado hoy; suscripciones existentes siguen funcionando gratis, reembolsos parciales en planes anuales; la plataforma se abre como open source para migrar.
-- Lectura: otro SDK-as-a-cloud indie sucumbe frente a hyperscalers; lección de platform risk — exportabilidad y plan B para todo lo desplegado en servicios small-co.
+> **Por qué importa:** otro SDK-as-a-cloud indie sucumbe frente a hyperscalers; lección de platform risk — exportabilidad y plan B para todo lo desplegado en servicios small-co.
 
 ### 6. AMD Zen 6 al detalle
 - HN: 67 pts / 25 comentarios ([Chips and Cheese: Zen 6 Family — Feeding the Beast](https://chipsandcheese.com/p/amds-zen-6-family-feeding-the-beast)) · complemento: [PCMag](https://www.pcmag.com/news/amd-zen-6-architecture-details-epyc-venice-cpus-future-ryzens).
@@ -45,9 +44,9 @@ Las puntuaciones se capturaron al momento de la lectura (drift normal de HN entr
 
 ---
 
-## 📊 Por fuente
+## Por fuente
 
-### Hacker News (top 25, captura 20:00 CET)
+### Hacker News
 | Titular | Pts/Com. | Enlace |
 |---|---|---|
 | Amazon saves millions by replacing Sonnet 4.6 with Strands Decider | 634/221 | [strandsagents.com](https://strandsagents.com/blog/amazon-saves-millions-replacing-sonnet-with-strands-decider/) |
@@ -106,9 +105,9 @@ Las puntuaciones se capturaron al momento de la lectura (drift normal de HN entr
 
 ---
 
-## 🧭 Tendencias del día
+## Tendencias del día
 
-1. **Fin del "un modelo para todo"** — el caso Strands Decider confirma la consolidación del model routing: modelos de decisión pequeños (~98% más baratos) para clasificación, frontier solo donde aporta. Directamente aplicable a nuestra flota (LiteLLM routing ya hace esto entre :8009/:8002).
+1. **Fin del "un modelo para todo"** — el caso Strands Decider confirma la consolidación del model routing: modelos de decisión pequeños (~98% más baratos) para clasificación, frontier solo donde aporta
 2. **Verificación formal asistida por IA llega a seguridad real** — AlphaProof Code (Signal, Lean, 3M líneas, 4 semanas). La criptografía verificada por máquina deja de ser tarea de décadas.
 3. **Debate de calidad del código IA** — "AI usage generates a fragile codebase" (180/232 HN) + OpenAI report sobre freelancing: la conversación madura de hype a gestión de deuda técnica.
 4. **Platform risk de small-cloud** — Val Town cierra y abre su código; recordatorio para self-hosted (nuestra postura 100% self-hosted gana otro argumento).
@@ -125,5 +124,3 @@ Las puntuaciones se capturaron al momento de la lectura (drift normal de HN entr
 - **Starlink Mini 2**: conectividad satelital compacta, seguimiento passive.
 
 ---
-
-*Radar generado automáticamente por Alfred (cron diario). Puntuaciones drift-prone; enlaces verificados con cita-check al pie.*

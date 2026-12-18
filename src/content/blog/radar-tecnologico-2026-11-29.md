@@ -1,12 +1,11 @@
 ---
-title: "Radar Tecnológico — 29 de noviembre de 2026: TL;DR — Tendencias del día"
+title: "Radar Tecnológico — 29 de noviembre de 2026"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 29 de noviembre de 2026."
 pubDate: "2026-11-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
-**Fuentes:** Hacker News (top 25) · Lobsters (hot 10) · DEV.to (top 10) · StackOverflow API (hot 10) · verificación directa de fuentes primarias vía web_fetch
-**Filtros aplicados:** solo adapters headless verificados (HN/Lobsters/DEV) + StackExchange API oficial. Autocli reddit/arxiv/hf/etc. excluidos (requieren Chrome).
+
 **Fecha de ejecución:** domingo 2026-11-29 20:00 Europe/Madrid
 
 ---
@@ -41,7 +40,8 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 ### 1. Agentic coding y tooling IA
 - **Antigravity CLI 1.5.17 — regresión de cuota 4x (500 pts, 247 comentarios).** El caso relevante para cualquier flota con agentes ACP: el camino `acp --agent custom-agent` multiplica por 4 el consumo por token desde la 1.5.17. Lección operativa: **monitorizar consumo por token tras cada upgrade de CLI de agentes** y mantener pins con auditoría funcional (ya lo hacemos con acpx).
 - **Agentes que mantienen documentación de arquitectura** (DEV, 19 comentarios): debate abierto sobre si los agentes pueden mantener docs vivo de arquitectura — señal de que el mercado pasa de "agentes que escriben código" a "agentes que mantienen el sistema de conocimiento".
-- **Terraform + LLMs locales para revisión de IaC** (DEV): plantar bugs en Terraform y que un LLM local los encuentre; el hallazgo no plantado superó a los plantados. Señal: LLMs locales ya útiles como revisores secundarios de infra-as-code.
+- **Terraform + LLMs locales para revisión de IaC** (DEV): plantar bugs en Terraform y que un LLM local los encuentre; el hallazgo no plantado superó a los plantados.
+> **Por qué importa:** LLMs locales ya útiles como revisores secundarios de infra-as-code.
 - **Rule engines para agentes** (DEV): escribir reglas para agentes guiándose por logs de violaciones — mismo patrón que nuestro detector de self-certify.
 
 ### 2. Precisión numérica y hardware IA
@@ -57,7 +57,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 - HN: **"So You Want to Build a Mainstream Formally Verifiable Language"** (41 comentarios) — propuesta de lenguaje mainstream verificable.
 - Lobsters: **"Verified Garbage"**, librería criptográfica experimental formalmente verificada en assembly (14 comentarios) + historia de paper con **Leslie Lamport** (formalmethods/plt).
 - DEV: **verificación formal aplicada a Pac-Man** (overflow de enteros: 1+1=2 hasta que es 255).
-- Lectura: la verificación formal salió del nicho académico y está encontrando formatos de divulgación mainstream. Para flota: candidatos a adoptar en el pipeline de QA (property-based testing como puerta de entrada).
+> **Por qué importa:** la verificación formal salió del nicho académico y está encontrando formatos de divulgación mainstream. Para flota: candidatos a adoptar en el pipeline de QA (property-based testing como puerta de entrada).
 
 ### 5. Compiladores, lenguajes y runtimes
 - **Marmot** (HN Show): Go sobre MLIR+LLVM; binarios nativos pequeños/rápidos, errores accionables. Experimental. Señal de la segunda ola de compiladores "drop-in" (mantener API de go.mod).
@@ -111,8 +111,6 @@ Día de señal baja: las 10 questions hot son mayoritariamente recién publicada
 
 ## Metodología y limitaciones
 
-- Autocli adapters headless verificados (hackernews/lobsters/devto) + StackExchange API vía curl. El resto de adapters autocli excluidos por diseño (requieren Chrome; fallan en cron headless).
-- web_search (searxng) devolvió resultados irrelevantes para las queries técnicas de hoy; la verificación se hizo con **fetch directo de las URLs primarias** de los agregadores (8/8 OK).
 - StackOverflow hot: señal baja por domingo; puntuaciones y métricas pueden estar incompletas por la API (filtered).
 - Este radar es un resumen de señales públicas del día, no asesoría de adopción.
 

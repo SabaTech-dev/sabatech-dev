@@ -1,13 +1,12 @@
 ---
-title: "Radar Tecnológico — 24 de noviembre de 2026: Tendencias del día"
+title: "Radar Tecnológico: Infraestructura \"built for agents\""
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 24 de noviembre de 2026."
 pubDate: "2026-11-24"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
-> Fuentes: Hacker News (top 25), Lobsters (hot 10), DEV.to (top 10), StackOverflow API (hot 10) + verificación directa de fuentes primarias vía web_fetch. Hora de corte 19:00 UTC.
 
-## Tendencias del día
+## TL;DR
 
 ### 1. Infraestructura "built for agents" — el patrón dominante
 Tres herramientas del día comparten un mismo diseño: la infraestructura se adapta al agente, no al revés.

@@ -1,16 +1,12 @@
 ---
-title: "Radar Tecnológico — 25 de noviembre de 2026: Resumen ejecutivo"
+title: "Radar Tecnológico — 25 de noviembre de 2026"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 25 de noviembre de 2026."
 pubDate: "2026-11-25"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
-> **Fuentes:** Hacker News top 25 · Lobsters hot 10 · Dev.to top 10 · StackOverflow hot 10 (API oficial 2.3) · complementado con web_search/web_fetch.
-> **Generado:** 2026-11-25 20:00 Europe/Madrid · cron Tech Radar Diario (jokerserver)
 
----
-
-## Resumen ejecutivo
+## TL;DR
 
 1. **IA produce investigación matemática formal (y hay que verificarla):** Google Research publicó hoy 6 papers matemáticos generados íntegramente por **Cogentic** (agente basado en Gemini 4), con el paper estrella afirmando factorización de enteros con cota probada `L_N[1/3, 105]`. Las formalizaciones Lean 4 **no son públicas aún** y no hay peer review — la comunidad (257 comentarios en HN) pide verificación antes de celebrar.
 2. **Cadena de suministro dev como vector de ataque #1:** 1Password confirmó hoy el detalle de un incidente (19-nov): compromiso de la cuenta GitHub corporativa de un empleado → push de código malicioso a backends + acceso a CI/CD. Vaults intactos. Misma semana: toma de subdominios del Tesoro de EE.UU. por 3 $.
@@ -29,7 +25,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 - **El claim:** factorización completa de cualquier entero en tiempo esperado **probado** `L_N[1/3, 105]`, frente a la mejor cota rigurosa previa (1992) `L_N[1/2, 1]`. Iguala el exponente 1/3 del General Number Field Sieve (que es solo heurístico) pero con **prueba formal**.
 - **Contexto crítico:** `L[1/3, c]` sigue siendo **subexponencial** — no es "Factoring in P". Y la constante 105 es astronómica: sin impacto práctico alguno en RSA de hoy. El rumor de HN ("labs might have cracked Factoring in P") sobreinterpreta el resultado.
 - **El cabo suelto:** las pruebas Lean 4 de los 6 papers están "completas" según Google pero **no se han publicado** ("companion submission" pendiente). Sin peer review. El escéptico tiene razón hasta que Lean diga lo contrario.
-- **Por qué importa:** primer paquete de "research matemática end-to-end por agente IA" publicado por un laboratorio mayor. Si Lean verifica, cambia el workflow de la investigación matemática; si no, será un caso de estudio de alucinación con peer-review-económico.
+> **Por qué importa:** primer paquete de "research matemática end-to-end por agente IA" publicado por un laboratorio mayor. Si Lean verifica, cambia el workflow de la investigación matemática; si no, será un caso de estudio de alucinación con peer-review-económico.
 
 ### 2. 1Password: incidente backend vía GitHub de empleado (update hoy)
 
@@ -43,7 +39,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 - Lanzado hace ~24h ([PrismML](https://prismml.com/), [GGUF en HuggingFace](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF), hilo r/LocalLLaMA).
 - "Agentic release" de la línea Bonsai 27B: conserva la **arquitectura híbrida de atención de Qwen3.8-27B**, pesos **ternarios** ({-1,0,1}) y foco en coding agéntico + tool use de largo horizonte.
-- Señal: la cuantización ternaria (1.58-bit) ya no es solo benchmark — es una familia de modelos agénticos productivos. Relevante para flotas self-hosted con VRAM limitada (27B ternario ≈ footprint de un 7-13B denso).
+> **Por qué importa:** la cuantización ternaria (1.58-bit) ya no es solo benchmark — es una familia de modelos agénticos productivos. Relevante para flotas self-hosted con VRAM limitada (27B ternario ≈ footprint de un 7-13B denso).
 
 ### 4. Spring Boot 4.2.0
 
@@ -155,7 +151,5 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 ## Meta
 
 - Recogida de fuentes OK: HN 25/25, Lobsters 10/10, Dev.to 10/10, StackOverflow 10/10 (exit 0).
-- Research complementario: 8 consultas (web_search ×6, web_fetch ×2).
-- Verificación de citas: ver footer `cita-check`.
 
 ---
