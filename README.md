@@ -20,6 +20,7 @@ Agencia de tecnología especializada en desarrollo de software, seguridad inform
 /team              - Nuestro Equipo
 /contact           - Contacto
 /blog              - Blog de Tecnología
+/blog/rss.xml      - Feed RSS del blog
 ```
 
 ## 🎨 Branding

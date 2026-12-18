@@ -59,6 +59,30 @@ test('blog post reachable from the blog index with clean console and no serious 
   await expectNoSeriousAxeViolations(page);
 });
 
+test('the blog feed is discoverable: head link site-wide, visible link on /blog, feed served', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('/blog');
+
+  const headLink = page.locator('head link[rel="alternate"][type="application/rss+xml"]');
+  await expect(headLink).toHaveCount(1);
+  await expect(headLink).toHaveAttribute('href', '/blog/rss.xml');
+
+  // The Suscríbete block links the feed, localized like the rest of the page.
+  const feedLink = page.locator('a[href="/blog/rss.xml"]');
+  await expect(feedLink).toBeVisible();
+  await expect(feedLink).toHaveText(/RSS/i);
+
+  // The feed itself responds at the documented URL.
+  const res = await page.request.get('/blog/rss.xml');
+  expect(res.status()).toBe(200);
+
+  // Discoverable site-wide, not only on /blog.
+  await page.goto('/');
+  await expect(page.locator('head link[rel="alternate"][type="application/rss+xml"]')).toHaveCount(1);
+
+  expect(errors, 'console errors while checking feed discoverability').toEqual([]);
+});
+
 test('language toggle switches ES/EN, updates <html lang> and keeps the console clean', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.goto('/');
