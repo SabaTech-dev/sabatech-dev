@@ -31,8 +31,9 @@ const server = createServer((req, res) => {
     res.writeHead(existsSync(path) ? 200 : 404, { 'content-type': MIME[extname(path)] ?? 'application/octet-stream' });
     res.end(body);
   } catch (err) {
+    console.error(`measure: error sirviendo ${path}: ${err instanceof Error ? err.message : 'unknown error'}`);
     res.writeHead(500);
-    res.end(String(err));
+    res.end('internal error');
   }
 });
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
