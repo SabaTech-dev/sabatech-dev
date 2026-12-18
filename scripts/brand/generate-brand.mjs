@@ -89,7 +89,7 @@ function wordmarkSvg({ color = C.text, accentFrom = C.primary, accentTo = C.prim
 			<stop offset="1" stop-color="${accentTo}"/>
 		</linearGradient>
 	</defs>
-	<text x="0" y="30" font-family='${FONT_STACK}' font-weight="700" font-size="30" letter-spacing="-0.5" fill="${color}">Saba<tspan fill="${techFill}">Tech</tspan></text>
+	<text x="0" y="30" font-family="${FONT_STACK}" font-weight="700" font-size="30" letter-spacing="-0.5" fill="${color}">Saba<tspan fill="${techFill}">Tech</tspan></text>
 </svg>
 `;
 }
@@ -114,7 +114,7 @@ function horizontalSvg({ mono = null } = {}) {
 		<path d="${TRACE_PATH}" stroke="${trace}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
 		${PADS.map((p) => `<circle cx="${p.cx}" cy="${p.cy}" r="${p.r}" fill="${trace}"/>`).join("\n\t\t")}
 	</g>
-	<text x="74" y="42" font-family='${FONT_STACK}' font-weight="700" font-size="30" letter-spacing="-0.5" fill="${color}">Saba<tspan fill="${techFill}">Tech</tspan></text>
+	<text x="74" y="42" font-family="${FONT_STACK}" font-weight="700" font-size="30" letter-spacing="-0.5" fill="${color}">Saba<tspan fill="${techFill}">Tech</tspan></text>
 </svg>
 `;
 }

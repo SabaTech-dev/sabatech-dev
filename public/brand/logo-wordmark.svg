@@ -5,5 +5,5 @@
 			<stop offset="1" stop-color="#2b93dd"/>
 		</linearGradient>
 	</defs>
-	<text x="0" y="30" font-family=''Space Grotesk Variable','Space Grotesk','Inter Variable',Inter,system-ui,sans-serif' font-weight="700" font-size="30" letter-spacing="-0.5" fill="#e6edf7">Saba<tspan fill="url(#wt-gradient)">Tech</tspan></text>
+	<text x="0" y="30" font-family="'Space Grotesk Variable','Space Grotesk','Inter Variable',Inter,system-ui,sans-serif" font-weight="700" font-size="30" letter-spacing="-0.5" fill="#e6edf7">Saba<tspan fill="url(#wt-gradient)">Tech</tspan></text>
 </svg>
