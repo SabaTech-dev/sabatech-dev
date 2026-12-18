@@ -13,9 +13,9 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
-  },
-  build: {
-    assetsInlineLimit: 0,
+    build: {
+      assetsInlineLimit: 0,
+    },
   },
   outDir: 'dist',
 });
