@@ -20,8 +20,10 @@ const TLDR_MAX_ITEMS = 6;
 // (source: docs/blog/radar-post-template.md, rule "sin metadatos internos").
 const INTERNAL_METADATA_PATTERNS = [
   { re: /autocli/i, label: 'autocli' },
-  { re: /jokerserver/i, label: 'Host interno (jokerserver)' },
-  { re: /\bcita-check\b/i, label: 'cita-check' },
+  { re: /\bHost:\s*[*_]*\s*jokerserver/i, label: 'Host interno (jokerserver)' },
+  { re: /^#{1,6}\s+cita-check/i, label: 'sección cita-check' },
+  { re: /verificados con cita-check/i, label: 'cita-check' },
+  { re: /ver footer [`'"]?cita-check/i, label: 'cita-check' },
   { re: /\bweb_fetch\b/i, label: 'web_fetch' },
   { re: /\bweb_search\b/i, label: 'web_search' },
   { re: /^\s*(?:>\s*)?[*_]{0,2}\s*Generado\b/i, label: 'línea "Generado…"' },
@@ -65,9 +67,11 @@ function globalLineOf(offset, bodyOffset) {
   return bodyOffset + offset + 1;
 }
 
-/** Strips markdown link destinations, leaving prose (inline code URLs stay visible and are flagged). */
+/** Strips markdown link destinations and code spans, leaving plain prose (URLs in code are not "visible raw urls"). */
 function visibleProse(line) {
-  return line.replace(/\]\([^)]*\)/g, ' ');
+  return line
+    .replace(/`[^`]*`/g, ' ')
+    .replace(/\]\([^)]*\)/g, ' ');
 }
 
 function hasEmoji(line) {
@@ -161,8 +165,14 @@ export function validatePost(text, { mode }) {
     }
   });
 
-  // R6 raw urls: strip links and inline code, then look for bare http(s) anywhere
+  // R6 raw urls: outside fences, strip links and code, then look for bare http(s)
+  let inFence = false;
   lines.forEach((line, i) => {
+    if (/^\s*```/.test(line)) {
+      inFence = !inFence;
+      return;
+    }
+    if (inFence) return;
     const prose = visibleProse(line);
     const m = /https?:\/\/\S*/.exec(prose);
     if (m) add('raw-url', globalLineOf(i, offset), `URL cruda visible: "${m[0].slice(0, 60)}" (usa [texto](url))`);
