@@ -60,7 +60,7 @@ const shareUrl = encodeURIComponent(`https://www.sabatech.dev/blog/${post.id}`);
 const shareTitle = encodeURIComponent(post.data.title);
 ---
 
-<Layout title={`${post.data.title} — SabaTech Blog`} description={post.data.description} ogType="article" jsonLd={blogPostingJsonLd}>
+<Layout title={`${post.data.title} — SabaTech Blog`} description={post.data.description} ogType="article" jsonLd={blogPostingJsonLd} defaultLang="es">
   <Section variant="dark" padding="lg">
     <Container>
       <article class="max-w-5xl mx-auto">
