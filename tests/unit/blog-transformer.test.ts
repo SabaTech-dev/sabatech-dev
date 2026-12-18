@@ -354,6 +354,40 @@ test('trends sections with internal implications keep the editorial table (round
   assert.ok(out.includes('noticia'));
 });
 
+test('internal relevance bullets and joker clauses are removed (round 4)', () => {
+  // 12-14: párrafo entero de relevancia interna con variante "para nuestro stack"
+  const out1 = transformBody(
+    '- **Relevancia directa para nuestro stack:** `og/deepseek-v4.1-flash` está en la fallback chain de varias lanes — re-eval cuando toque ventana con Joker (owner-lane).',
+  );
+  assert.ok(!out1.includes('Relevancia directa'), out1);
+  assert.ok(!out1.includes('Joker'), out1);
+  assert.ok(!out1.includes('fallback chain'), out1);
+
+  // 11-16: la noticia se queda; solo se recorta la cláusula interna que nombra a Joker
+  const out2 = transformBody(
+    '- **Qwen4-Max (lanzamiento 16-nov-2026):** 2.4T parámetros, contexto de 1M tokens. Cobertura de prensa destaca las salvaguardas. En HN es el item top del día (815 pts / 436 comentarios). *Acción sugerida: pruebas de modelos = owner-lane (Joker), sin despachar a la flota.*',
+  );
+  assert.ok(out2.includes('2.4T parámetros'), out2);
+  assert.ok(out2.includes('815 pts / 436 comentarios'), out2);
+  assert.ok(!out2.includes('Acción sugerida'), out2);
+  assert.ok(!out2.includes('Joker'), out2);
+  assert.ok(!out2.includes('owner-lane'), out2);
+
+  // 11-16: fila de tabla — solo se recorta la celda interna, la noticia sigue
+  const out3 = transformBody(
+    '| Assess | Qwen4-Max | 🔥 lanzado hoy | evals = owner-lane; sin despachar a la flota |',
+  );
+  assert.ok(out3.includes('| Assess | Qwen4-Max | 🔥 lanzado hoy |'), out3);
+  assert.ok(!out3.includes('owner-lane'), out3);
+
+  // 12-14: fila de tabla con la celda interna en segunda posición
+  const out4 = transformBody(
+    '| DeepSeek V4.1-Flash-1214 con CUA | Re-eval en ventana owner-lane cuando toque |',
+  );
+  assert.ok(out4.includes('| DeepSeek V4.1-Flash-1214 con CUA |'), out4);
+  assert.ok(!out4.includes('owner-lane'), out4);
+});
+
 test('nested links are rewritten so the real url becomes the href (audit QA-2)', () => {
   const out = transformBody('1. [Levent Alpöge claims proof [pdf]]([alpo.ge](https://alpo.ge/remark.pdf)) — 1762 pts');
   assert.ok(out.includes('[Levent Alpöge claims proof [pdf]](https://alpo.ge/remark.pdf)'), out);

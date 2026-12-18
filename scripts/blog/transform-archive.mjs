@@ -114,17 +114,18 @@ const METADATA_LINE_PATTERNS = [
   /^\s*(?:date|type|cron|sources?|generated)\s*:/,
   /^\s*#{1,6}\s+.*\([^)]*\d{1,2}:\d{2}[^)]*\)/, // headings with capture timestamps
   {
-    re: /^\s*[-*+]\s+\**(?:relevancia (?:local|interna)|lectura para (?:nuestra )?flota)\b[^:]*:/i,
+    re: /^\s*[-*+]\s+\**(?:relevancia (?:local|interna|directa)|lectura para (?:nuestra )?flota)\b[^:]*:/i,
   },
   {
     re: /(?:litellm|producci[óo]n|\bprod\b|flota|puerta)[^.)]*(?::8009|:8002|:4000)|(?::8009|:8002|:4000)[^.)]*(?:litellm|producci[óo]n|\bprod\b|flota|puerta)/i,
   },
 ];
 
-// Sentences carrying internal ports or the internal hostname are infrastructure
-// notes, not news: they get scrubbed out of lines that also carry news content.
-const INTERNAL_SENTENCE_RE = /jokerserver|(?::8009|:8002|:4000)/i;
-const INTERNAL_CONTEXT_RE = /(?:litellm|producci[óo]n|\bprod\b|flota|puerta|nuestra)/i;
+// Sentences carrying internal ports, the internal hostname or the owner's
+// name/tools are infrastructure notes, not news: they get scrubbed out of
+// lines that also carry news content.
+const INTERNAL_SENTENCE_RE = /jokerserver|(?::8009|:8002|:4000)|\bjoker\b|owner-lane/i;
+const INTERNAL_CONTEXT_RE = /(?:litellm|producci[óo]n|\bprod\b|flota|puerta|nuestra|stack)/i;
 
 // Internal-analysis sections removed whole (audit M3): they are notes about the
 // owner's infrastructure, not third-party news.
@@ -267,6 +268,17 @@ function scrubLine(line) {
  * keeping news content and original separators. Returns the line untouched
  * when nothing is dropped. */
 function scrubInternalSentences(line) {
+  // table rows: drop the internal CELLS and keep the editorial ones
+  if (line.startsWith('|')) {
+    const parts = line.split('|');
+    const head = parts[0];
+    const tail = parts[parts.length - 1];
+    const inner = parts.slice(1, -1);
+    const kept = inner.filter((c) => !INTERNAL_SENTENCE_RE.test(c));
+    if (kept.length === inner.length) return line;
+    if (kept.length === 0) return '';
+    return [head, ...kept, tail].join('|');
+  }
   const pieces = line.split(/((?:[.!?…]["»”)]*)\s+|\s+—\s+)/);
   let out = '';
   let dropped = false;
@@ -473,9 +485,11 @@ export function transformBody(body) {
       continue;
     }
 
-    // 5b. internal infrastructure sentences inside content lines (ports,
-    // jokerserver) are scrubbed sentence-wise so news figures and urls survive
-    if (INTERNAL_SENTENCE_RE.test(line) && INTERNAL_CONTEXT_RE.test(line) && !line.startsWith('|')) {
+    // 5b. internal infrastructure content (ports, jokerserver, owner clauses):
+    // scrubbed sentence/cell-wise so news figures and urls survive
+    const ownerMention = /(?:jokerserver|\bjoker\b|owner-lane)/i.test(line);
+    const portMention = INTERNAL_SENTENCE_RE.test(line) && INTERNAL_CONTEXT_RE.test(line);
+    if (ownerMention || portMention) {
       line = scrubInternalSentences(line);
       if (!line.trim()) continue;
     }

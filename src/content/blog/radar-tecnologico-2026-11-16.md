@@ -16,7 +16,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 ## 1. IA y Modelos
 
-- **Qwen4-Max (lanzamiento 16-nov-2026):** 2.4T parámetros, contexto de 1M tokens, evals en 16 benchmarks; Alibaba lo posiciona por encima de GPT-6.1-Sol y Claude Opus 5.5 en coding. Cobertura de prensa destaca que llega con salvaguardas de seguridad como pilar del anuncio. En HN es el item top del día (815 pts / 436 comentarios). *Acción sugerida: pruebas de modelos = owner-lane (Joker), sin despachar a la flota.*
+- **Qwen4-Max (lanzamiento 16-nov-2026):** 2.4T parámetros, contexto de 1M tokens, evals en 16 benchmarks; Alibaba lo posiciona por encima de GPT-6.1-Sol y Claude Opus 5.5 en coding. Cobertura de prensa destaca que llega con salvaguardas de seguridad como pilar del anuncio. En HN es el item top del día (815 pts / 436 comentarios)
 - **Gemini 4 / Gemma 4:** DeepMind presenta Gemini 4 como salto para ciencia real-world; en Dev.to se publica un análisis coste-first de Gemini 4 vs Gemma 4 en matemática dura — la conversación ya no es "quién es más listo" sino "quién cuesta menos por token de razonamiento".
 - **Protocolos de agentes:** el mapa del ecosistema (nov-2026) confirma adopción real de MCP (contexto), A2A (agente-a-agente), ACP y UCP, más AP2 para pagos. La confusión de siglas es señal de consolidación pendiente; MCP queda como capa dominante.
 - **Claims de verificación formal:** el blog de la Xenaproject advierte contra interpretar "the proof is checked in Lean" como garantía absoluta — el teorema verificado es el enunciado formalizado, no la intuición.
@@ -62,7 +62,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 | Trial | React 19.3 `<ViewTransition>` | ↑ estable | animaciones nativas sin librerías |
 | Trial | Verificación formal Rust (Aristotle) | nuevo | para código crítico / smart contracts |
 | Trial | MCP + A2A en agentes | consolidándose | par estándar de facto: contexto + inter-agent |
-| Assess | Qwen4-Max | 🔥 lanzado hoy | evals = owner-lane; claim coding sobre GPT-6.1-Sol/Opus 5.5 |
+| Assess | Qwen4-Max | 🔥 lanzado hoy |
 | Assess | Gemma 4 (edge, coste-first) | nuevo | matemática dura con presupuesto |
 | Assess | GitHub → Codeberg | ↑ tendencia | soberanía / anti-lock-in |
 | Hold | Links Bitly como dependencia | ↓ riesgo | secuestro activo de links históricos |

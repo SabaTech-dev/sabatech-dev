@@ -22,6 +22,7 @@ const TLDR_MAX_ITEMS = 6;
 const INTERNAL_METADATA_PATTERNS = [
   { re: /autocli/i, label: 'autocli' },
   { re: /jokerserver/i, label: 'Host interno (jokerserver)' },
+  { re: /\bjoker\b|owner-lane/i, label: 'mención interna al dueño (Joker/owner-lane)' },
   { re: /^#{1,6}\s+cita-check/i, label: 'sección cita-check' },
   { re: /verificados con cita-check/i, label: 'cita-check' },
   { re: /ver footer [`'"]?cita-check/i, label: 'cita-check' },
@@ -39,7 +40,7 @@ const INTERNAL_METADATA_PATTERNS = [
     label: 'sección interna (flota/operaciones)',
   },
   {
-    re: /^\s*[-*+]\s+\**(?:relevancia (?:local|interna)|lectura para (?:nuestra )?flota)\b[^:]*:/i,
+    re: /^\s*[-*+]\s+\**(?:relevancia (?:local|interna|directa)|lectura para (?:nuestra )?flota)\b[^:]*:/i,
     label: 'rótulo de viñeta interno',
   },
 ];

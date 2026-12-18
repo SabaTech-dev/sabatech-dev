@@ -59,7 +59,7 @@ La semana la domina la **migración post-cuántica en modo emergencia**: la NSA 
 | Señal | Acción sugerida |
 |---|---|
 | MCP como filesystem (mcpfs) | Patrón aplicable a Engram/QMD si quiere consumirse desde tools Unix; por ahora solo vigilar (demo no-productiva) |
-| Agents de código (Vibe, Million-Bench) | Benchmark de referencia para nuestra pipeline owner-lane; pricing Vibe como comparativa de mercado |
+| Agents de código (Vibe, Million-Bench) |
 | ESLint-Rust pushback | Refuerza nuestra regla: calidad > rewrite-hype |
 | Supply-chain IoT (backdoor router) | Recordatorio para revisar firmware de hardware de segunda mano en la flota |
 

@@ -128,7 +128,7 @@ Patrones: CUDA ×2 · .NET 11 ya produciendo bugs de terceros (iText 9.8.0) · M
 
 ## Lectura estratégica (editorial, no fuente)
 - Tendencia #1 (licencias/copyright del código IA) es relevante para cualquier pipeline que genere PRs con código IA hacia repos open source: revisar política de atribución antes de contribuir.
-- db-branch encaja con QA/E2E sobre BDs (rama desechable por test); requiere Linux+ZFS. Evaluación opcional de infra — NO es Owner-Lane (no es eval de modelos/GPU).
+- db-branch encaja con QA/E2E sobre BDs (rama desechable por test); requiere Linux+ZFS. Evaluación opcional de infra
 - Fricción CUDA ×2 en SO: sin acción para la flota; señal de contexto GPU.
 - .NET 11: sin exposición en el stack actual — vigilancia pasiva.
 

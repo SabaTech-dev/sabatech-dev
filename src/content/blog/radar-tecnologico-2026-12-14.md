@@ -22,7 +22,6 @@ El día está dominado por tres relatos: **(1) la iteración acelerada de modelo
 - También mejora construcción de proyectos desde cero (3D, reconstrucción de escenas de vídeo) y auto-mejora (escritura de operadores, diseño de infra).
 - [Reacciones tempranas en OpenRouter tras una hora de uso](https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214) (102 pts en HN).
   - Verificación directa: la página del modelo en OpenRouter ya está live con 8+ proveedores — desde $0.018/M tokens input (Inferact vLLM) hasta $0.21/M (Crusoe); el propio DeepSeek oficial lista $0.15/M input / $0.60/M output (ventana pico). Aún **sin routing in-region UE** para este modelo.
-- **Relevancia directa para nuestro stack:** `og/deepseek-v4.1-flash` está en la fallback chain de varias lanes — esta versión 1214 probablemente ya se sirve tras ese alias. Candidato obvio a re-eval cuando toque ventana con Joker (owner-lane).
 
 ### Ecosistema Gemini/Antigravity — push agéntico de Google
 - ["Gemini Agent" en HN (95 pts)](https://gemini.google/overview/agent/) apunta a la oferta de agente universal de Google; [la página oficial de planes confirma la jerarquía de modelos Gemini 4 (Hydrogen → Neon → Carbon), Nano Banana 3, Gemini Omni (vídeo), Project Genie con Genie 3](https://gemini.google/about/) y cuotas de uso del "modelo de agentes de Google Antigravity" por plan (AI Pro nivel inicial; Ultra 5x/20x).
@@ -117,7 +116,7 @@ Temas de la jornada (señal de dolores recientes del ecosistema):
 
 | Señal | Acción sugerida | Prioridad |
 |---|---|---|
-| DeepSeek V4.1-Flash-1214 con CUA | Re-eval en ventana owner-lane (xm bench); verificar qué sirve `og/deepseek-v4.1-flash` hoy | Media |
+| DeepSeek V4.1-Flash-1214 con CUA | Media |
 | Antigravity CLI write amplification | Auditar write amplification de nuestros session-logs/WAL (Engram, workboard) — lesson: O_APPEND + caps | Media |
 | MCP + Keycloak OAuth (Dev.to) | Diseñar auth para Engram/QMD MCP si salen de loopback | Media |
 | OTel para trazas de agentes | Patrón de correlación aplicable a Langfuse traces | Baja |
