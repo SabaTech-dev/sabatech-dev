@@ -73,6 +73,9 @@ Ronda 3, contenido: D11 legales (depende de D7), D12 plantilla del blog, D13 edi
 | D16 | 2026-12-18 | ¿Cómo se identifica al responsable en las páginas legales? | «Jose Manuel Sabarís García» (respuesta libre) | Nombre facilitado por el dueño; no dio NIF ni dirección, así que se publica sin ellos y el contacto es el correo jmsabaris@sabatech.dev |
 | D17 | 2026-12-18 | ¿Se publica la identidad en producción? (visto bueno sobre la vista previa integrada) | «Fusionar en producción (Recommended)» | Es lo elegido con las muestras, revisado por calidad y seguridad y con el CI en verde |
 | D18 | 2026-12-18 | ¿Se publica el blog en producción? (visto bueno sobre la vista previa) | «Fusionar en producción (Recommended)» | Transforma las 41 ediciones con reglas fijas y cierra un riesgo de seguridad que estaba en producción |
+| D19 | 2026-12-18 | ¿Cómo seguir con el servidor de correo en vnic-alfred? | «Stalwart en Coolify y Resend (Recommended)» | Ya corría un Stalwart lanzado a mano y el VPS tiene el puerto 25 de salida bloqueado por Oracle: se gestiona en Coolify sin cambiar nada y el formulario envía con Resend |
+| D20 | 2026-12-18 | ¿Qué hacer con la URL vieja de Vercel? | «Redirigir al dominio nuevo (Recommended)» | Retira el CV desactualizado sin romper enlaces antiguos |
+| D21 | 2026-12-18 | Pasos que requirieron al dueño en el navegador | Confirmación de identidad en GitHub para autorizar `jose-sabaris-portfolio` en la GitHub App de Cloudflare; inicio de sesión en Resend y Vercel | Desbloquean la publicación del portfolio desde GitHub y el envío del formulario |
 
 ## Supuestos asumidos
 
@@ -195,3 +198,11 @@ Pendiente tras la integración:
 - Defecto encontrado: el trabajo `automerge-radar` recibía el nombre de la rama vacío (`github.event.pull_request.head_ref` no existe en ese evento; es `head.ref`), así que nunca habría activado la fusión; y el repositorio no tenía permitida la fusión automática. Por eso la edición se quedó parada hasta que se corrigió a mano a las 19:33.
 - Corregido: campo `head.ref` en el workflow; `Allow auto-merge` activado en el repositorio; el publicador pide la fusión automática al abrir el pull request; y «Automatically delete head branches» para no dejar ramas `radar/*` sueltas.
 - Lección: un automatismo no probado de extremo a extremo no cuenta como terminado; el primer pull request real era la prueba y falló.
+
+### 2026-12-18, tarde-noche: ejecución de D15 y de D19 a D21
+
+- **Portfolio (D15)**: proyecto `jose-portfolio` de Cloudflare Pages conectado a GitHub, se publica solo con cada push a `main`; `jose.sabatech.dev` pasa del túnel con copia manual a Pages (corte de uno o dos minutos). `jose-sabaris-portfolio.vercel.app` redirige con 301 a `jose.sabatech.dev` (D20). El proyecto Pages antiguo, de subida directa, queda sin dominio.
+- **Stalwart (D19)**: el servidor que ya corría en vnic-alfred pasa a un stack de Coolify idéntico (misma imagen, puertos y datos), corte de unos 30 segundos, con contenedor anterior y copia guardados.
+- **Formulario**: dominio de envío `notify.sabatech.dev` verificado en Resend, clave de solo envío en Cloudflare Pages y prueba real en producción con 200.
+- **Blog**: pull requests 16 y 17. Fusión automática del radar corregida (leía un campo inexistente); título de la edición del 18 con el titular del día; publicador alineado con la plantilla; feed RSS anunciado; blog en español por defecto; validador más estricto y CI sobre las 42 ediciones.
+- Hallazgos del camino: la API de Pages usa `destination_dir` (con otro nombre el despliegue acaba en éxito sin publicar nada); un dominio solo puede vivir en un proyecto de Pages a la vez; Coolify ignora `container_name`; un rollback automático basado en un nombre supuesto disparó en falso; una clave DKIM copiada a mano salió con seis caracteres menos.
