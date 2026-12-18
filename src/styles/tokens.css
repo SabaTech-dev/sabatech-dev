@@ -1,66 +1,68 @@
 /**
- * SabaTech Design System Tokens
- * Rebranded: Agentic QA Automation & Security for the AI Era
- * Color Palette: Midnight Blue + Saba Teal + AI Lime
+ * SabaTech Design System Tokens — canonical source of truth.
+ * Identity "P1 Deep Tech Cyan+" (owner-approved, 2026-12-18):
+ * deep-tech navy base, cyan primary, violet reserved for AI surfaces.
+ *
+ * Core values here are enforced by tests/unit/brand-contrast.test.ts.
+ * src/styles/global.css mirrors the alias values into the Tailwind v4
+ * @theme block; the test cross-checks both files so they cannot drift.
  */
 
 :root {
 	/* ==========================================================================
-	   COLORS - Brand Primary
+	   COLORS - P1 core (canonical names)
 	   ========================================================================== */
-	--color-midnight: #0F172A;
-	--color-deep-blue: #1E3A5F;
-	--color-saba-teal: #06B6D4;
-	--color-saba-teal-hover: #0891B2;
-	--color-saba-teal-light: rgba(6, 182, 212, 0.1);
-	--color-saba-teal-muted: rgba(6, 182, 212, 0.2);
-	--color-white: #F8FAFC;
+	--color-bg: #0a1220;
+	--color-surface: #101c2e;
+	--color-surface-2: #16273d; /* raised surface / hover surface */
+	--color-border: #263450; /* hairlines and card borders */
+	--color-text: #e6edf7;
+	--color-text-secondary: #9ba3ae;
+	--color-primary: #00d4ff;
+	--color-primary-hover: #00b4dd;
+	--color-text-on-primary: #0a1220; /* button labels on cyan fills */
+	--color-success: #34d399;
+	--color-warning: #f59e0b;
+	--color-danger: #ef4444;
+	--color-ai: #7c3aed; /* AI violet — fills, badges, borders. NOT body text */
+	--color-ai-text: #a78bfa; /* AI violet legible as text (6.9:1 on bg) */
 
 	/* ==========================================================================
-	   COLORS - Brand Secondary
+	   COLORS - Brand aliases (Tailwind utility names kept stable)
 	   ========================================================================== */
-	--color-ai-lime: #84CC16;
-	--color-ai-lime-light: rgba(132, 204, 22, 0.1);
-	--color-alert-amber: #F59E0B;
-	--color-sec-red: #EF4444;
-	--color-code-green: #22C55E;
-	--color-blue-500: #3B82F6;
+	--color-midnight: #0a1220; /* page background */
+	--color-midnight-deep: #112640; /* gradient partner of the background */
+	--color-saba-teal: #00d4ff; /* primary */
+	--color-saba-teal-hover: #00b4dd;
+	--color-saba-teal-light: rgba(0, 212, 255, 0.1);
+	--color-saba-teal-muted: rgba(0, 212, 255, 0.2);
+	--color-saba-teal-glow: rgba(0, 212, 255, 0.25);
+	--color-white: #e6edf7; /* main text color */
 
-	/* ==========================================================================
-	   COLORS - Neutrals (Slate)
-	   ========================================================================== */
-	--color-slate-900: #0F172A;
-	--color-slate-800: #1E293B;
-	--color-slate-700: #334155;
-	--color-slate-600: #475569;
-	--color-slate-500: #64748B;
-	--color-slate-400: #94A3B8;
-	--color-slate-300: #CBD5E1;
-	--color-slate-200: #E2E8F0;
-	--color-slate-100: #F1F5F9;
-	--color-slate-50: #F8FAFC;
-
-	/* ==========================================================================
-	   COLORS - Legacy aliases (for tailwind compat)
-	   ========================================================================== */
-	--color-primary-black: #0F172A;
-	--color-primary-red: #06B6D4;
-	--color-primary-red-hover: #0891B2;
-	--color-primary-red-light: rgba(6, 182, 212, 0.1);
+	/* Legacy names kept as aliases so existing utilities keep working.
+	   "ai-lime" now resolves to the P1 success green. */
+	--color-ai-lime: #34d399;
+	--color-ai-lime-light: rgba(52, 211, 153, 0.1);
+	--color-alert-amber: #f59e0b;
+	--color-sec-red: #ef4444;
+	--color-code-green: #34d399;
+	--color-blue-500: #2b93dd;
 
 	/* ==========================================================================
 	   GRADIENTS
 	   ========================================================================== */
-	--gradient-saba: linear-gradient(135deg, #06B6D4, #3B82F6);
-	--gradient-dark-depth: linear-gradient(180deg, #0F172A, #1E3A5F);
-	--gradient-ai-glow: radial-gradient(circle, rgba(6, 182, 212, 0.25), transparent);
+	--gradient-saba: linear-gradient(135deg, #00d4ff, #2b93dd);
+	--gradient-dark-depth: linear-gradient(180deg, #0a1220, #112640);
+	--gradient-ai-glow: radial-gradient(circle, rgba(0, 212, 255, 0.25), transparent);
 
 	/* ==========================================================================
 	   TYPOGRAPHY - Font Families
+	   Self-hosted via @fontsource-variable (see src/styles/global.css).
+	   Space Grotesk for display/headings, Inter for body, JetBrains Mono for code.
 	   ========================================================================== */
-	--font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-	--font-display: 'Inter', system-ui, sans-serif;
-	--font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+	--font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-display: 'Space Grotesk Variable', 'Space Grotesk', 'Inter Variable', system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
 
 	/* ==========================================================================
 	   TYPOGRAPHY - Font Sizes
@@ -162,6 +164,6 @@
 	--shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
 	--shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
 	--shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-	--shadow-teal: 0 4px 20px rgba(6, 182, 212, 0.3);
-	--shadow-teal-lg: 0 8px 40px rgba(6, 182, 212, 0.2);
+	--shadow-teal: 0 4px 20px rgba(0, 212, 255, 0.3);
+	--shadow-teal-lg: 0 8px 40px rgba(0, 212, 255, 0.2);
 }
