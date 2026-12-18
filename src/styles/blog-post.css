@@ -112,6 +112,11 @@
   margin-top: var(--space-3);
 }
 
+/* anchor jumps land below the fixed header (~81px) instead of under it (QA) */
+.radar-article :is(h2, h3, h4, h5, h6) {
+  scroll-margin-top: 6.5rem;
+}
+
 /* inline elements */
 
 .radar-article a {
