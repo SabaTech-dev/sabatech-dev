@@ -65,6 +65,17 @@ npx playwright install chromium       # solo la primera vez
 npx playwright test             # tests e2e
 ```
 
+### Publicación del radar diario por pull request
+
+Cuando `main` esté protegido mediante ruleset, el radar diario (`scripts/publish-daily-radar.sh`) no debe hacer push directo a `main`. El flujo será:
+
+1. Crear una rama desde `main` (p. ej. `blog/radar-<fecha>`).
+2. Generar el post del día y hacer commit del nuevo `.md`.
+3. Subir la rama y abrir un pull request; el CI ejecuta los seis jobs sobre ella.
+4. Fusionar solo con el run en verde; Cloudflare Pages despliega al llegar a `main`.
+
+Los checks obligatorios del ruleset de `main` deben ser los nombres exactos de los jobs: `codeql`, `e2e`, `integration`, `quality`, `sast`, `unit`.
+
 ## 📦 Deployment
 
 ### Automático
