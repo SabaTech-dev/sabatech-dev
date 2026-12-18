@@ -6,8 +6,6 @@ author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 
-**Fecha:** domingo 15-11-2026 · ~20:00 CET · **Job:** cron Tech Radar Diario (c1876a2d)
-
 ## TL;DR
 
 1. **«Todo el código generado por IA debería ser Open Source»** — #1 de HN (715 pts / 385 comentarios) con eco simultáneo en Lobsters. Tesis: los modelos se entrenaron con open source scrapeado sin permiso ni atribución (incluido Stack Overflow bajo licencia CC que exige atribución), así que cerrar el código resultante es *license laundering*; además el código 100% IA no sería copyrightable (precedente *monkey selfie*, recogido por la U.S. Copyright Office). → [jakub.jankiewicz.org](https://jakub.jankiewicz.org/blog/ai-code-open-source/) · [eco en Lobsters](https://lobste.rs/s/ek4fkg/all_ai_generated_code_should_be_open)

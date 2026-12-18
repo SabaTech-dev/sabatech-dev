@@ -83,12 +83,6 @@ Ratio de ruido alto (fin de año: DEV Wrapped, mascotas, watercooler — 4/10 fl
 6. **ASR de nueva generación.** MAI Transcribe 2.5: biasing de 10k keywords, diarización mejorada, 1 h→<6 s, $0.10/h, WER −23% vs 2.0. Si aparece caso ASR en flota, candidata a evaluar frente a Whisper.
 7. **Adopción de releases recientes visible en SO**: .NET 10 y Python 3.15 (lazy imports) ya generan preguntas reales — ciclos de adopción cortos post-release.
 
-## 6. Implicaciones para la flota (jokerserver)
-
-- **Nada urgente para prod (:8009/LiteLLM).**
-- Research opcional: leer *The bitter lesson for agent memory* y contrastar con Memory-Core/Engram (posible card si Joker quiere explorar logs-first).
-- Watch: OpenSSH portable con firmas ML-DSA composite en stable (hardening SSH de flota cuando aterrice).
-
 ## Fuentes y metodología
 
 - **StackOverflow:** API oficial 2.3 sort=hot (10) — sin Cloudflare.

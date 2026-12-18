@@ -131,5 +131,3 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 5. **Federación institucional** (Matrix en la CE) como señal de adopción pública de protocolos abiertos.
 
 ---
-
-*Próxima revisión: 2026-11-20 · Cron c1876a2d (Tech Radar Diario) · Alfred*

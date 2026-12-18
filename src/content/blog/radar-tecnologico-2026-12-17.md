@@ -58,7 +58,6 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 - Updates delta binarios verificados; browser embebido sandboxizado con H.264/HEVC.
 - **Breaking:** Web UI exige JSPI (Chrome/Edge 137+, Firefox 153+, Safari 27+); re-pairing de sesiones web; plugins GUI migrados; Linux glibc 2.31+ y CPUs con SSE4.2+POPCNT.
 - **Nota v2.6.1** ya publicada (fixes de upgrade Web UI).
-- **Relevancia local:** nuestra V2-gen (beta-19507, 26-nov) es anterior a esta línea Rune; candidato a re-audit/upgrade en ventana con Joker (tooling, no modelos).
 - **Fuente:** [OpenCode](https://opencode.ai/changelog/v2.6.0)
 
 ### Go 1.28 Release Candidate
@@ -158,14 +157,6 @@ Jornada dominada por preguntas de advice básico (condicionales, punteros, styli
 | Seguridad de passwords/autofill (1Password ×2) | 177+47 pts | ▲ | Media (secundarias, sin fetch) |
 | Soberanía digital (Bill C-22, Own Your Phone) | 3×>800 pts HN | ▲ | Media (prensas primarias no fetchadas) |
 | Bibliotecas sombra (Anna's Archive fin) | 3795 pts | n/a | Media (sitio caído, threads) |
-
----
-
-## Notas operativas para nuestro stack
-
-1. **Dirty Wrap / jokerserver:** kernel `7.0.0-48-generic`; check local 17-dic 20:04 → **módulo `tls` NO cargado** (`lsmod | grep -w tls` vacío), así que la vía kTLS no está expuesta por ahora. Pendiente de ventana: confirmar que el kernel de la distro lleva el backport del fix (upstream `80a141905...`, stables 14-dic) antes de cualquier reboot o carga del módulo.
-2. **OpenCode:** v2.6.0 (Rune/Rust) + v2.6.1 publicados hoy; nuestra V2-gen beta-19507 (26-nov) quedó varias releases atrás. Re-audit/upgrade solo en ventana con Joker (regla de config gateway + pin acpx).
-3. **Mistral 5 Nano** — open-weight de cyber-defense en 1 GPU Hopper: candidato natural a eval… **owner-lane** (regla 15-oct: sin cards ni dispatch de modelos; solo si Joker lo pide).
 
 ---
 

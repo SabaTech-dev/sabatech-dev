@@ -58,7 +58,6 @@ La semana la domina la **migración post-cuántica en modo emergencia**: la NSA 
 
 | Señal | Acción sugerida |
 |---|---|
-| Migración PQC (NSA/OpenSSH/GitHub) | Inventariar keys SSH del fleet (jokerserver + VPS); NO adoptar el default ECDSA de OpenSSH sin revisar compat; seguir upgrade path PQC de openssh |
 | MCP como filesystem (mcpfs) | Patrón aplicable a Engram/QMD si quiere consumirse desde tools Unix; por ahora solo vigilar (demo no-productiva) |
 | Agents de código (Vibe, Million-Bench) | Benchmark de referencia para nuestra pipeline owner-lane; pricing Vibe como comparativa de mercado |
 | ESLint-Rust pushback | Refuerza nuestra regla: calidad > rewrite-hype |

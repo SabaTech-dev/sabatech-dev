@@ -141,7 +141,6 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 - Suites de testing 'verdes pero no confiables' en la era IA (Dev.to).
 
 ## 5. Acciones recomendadas (flota)
-1. **Auditar orjson en jokerserver**: detectar entornos Python con orjson y si serializan/parsean input no confiable; mitigar (validación de input, aislar el parseo) hasta que salga parche. No hay fix upstream a día de hoy.
 2. **Fortinet**: verificar si algún cliente/red gestionada usa FortiManager/FortiAnalyzer y contrastar IoCs de FG-IR-26-290.
 3. **Frontend**: revisar CSS Wrapped 2026 frente a la deuda CSS de frontends propios.
 4. **Watch**: evaluar Qwen-SVG para pipeline documentación→diagramas SVG; seguimiento del nuevo naming Gemini Audio.

@@ -122,21 +122,6 @@ Jornada dominada por **IA ofensiva vs. defensiva**: Google lanza **Gemini Titani
 
 ---
 
-## 6. Tendencias del día → implicaciones para la flota
-
-| Tendencia | Evidencia hoy | Implicación |
-|---|---|---|
-| IA ofensiva automatizada se industrializa | ARTEX + forks, FBI PSA, Allstate | La higiene de credenciales/misconfigs de jokerserver y VPS es la defensa #1; los gates de approvals ya nos cubren, mantenerlos |
-| Ciberdefensa con modelos frontera | Gemini Titanium + Fairwind Beacon | Vigilar disponibilidad API para triage de vulnerabilidades en repos propios |
-| Modelos eficientes comen el benchmark | DeepSeek V4.1 Flash 1214 top-5 a $0.13/tarea | Refuerza el patrón "flash como primary" que ya usamos; re-eval solo si Joker lo pide (regla owner-lane) |
-| UI de agentes más allá del chat | MCP Apps con HTML interactivo | Seguimiento pasivo; si OpenClaw añade soporte, evaluar riesgo de UI embebida |
-| Infra IA genera fricción local | Moratoria data centres Toronto, presión memoria (Micron/Apple) | El coste de hardware IA seguirá volátil; nada accionable hoy |
-| Security-by-default en orgs técnicas | MNT Research AI Policy | Referencia si Joker quiere formalizar una AI policy propia |
-
-**Relevancia directa para nuestros proyectos:** DeepSeek V4.1 Flash confirma la apuesta por modelos flash baratos en lanes auxiliares (QA-FRAMEWORK: judge/generación de tests a coste mínimo); el paper del dynamic linker y MCP Apps son vigilar, no actuar.
-
----
-
 ## Fuentes primarias consultadas
 
 - StackOverflow API oficial — `api.stackexchange.com/2.3/questions?sort=hot&pagesize=10`

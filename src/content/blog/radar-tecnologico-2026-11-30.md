@@ -25,7 +25,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 - **Fiabilidad de agentes en juicio**: el debate de sabotaje ML (948 pts) + OpenAI "People must remain in control of the future" ([openai.com](https://openai.com/index/people-must-remain-in-control-of-the-future/)) — control humano y comportamiento del agente como eje de producto.
 - **Neuro-simbólico y pesos generados**: AlexNot, solver puramente simbólico de ARC-AGI-1/2 ([paper PDF](https://ncase.me/alexnot-paper/AlexNot2026.pdf), 156 pts); LLM cuyos pesos iniciales fueron escritos "as code" por Gemini 4 (97% de los bytes) ([demo](https://weights-as-code.pages.dev/), 397 pts).
 - **Optimización de costes LLM**: DoorDash reduce costes de búsqueda LLM 98% sin perder accuracy ([blog](https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/)) — patrón cache/re-ranking relevante para producción.
-- **AI gateways en producción**: comparativa LiteLLM (Rust) vs Bifrost para tráfico real ([dev.to](https://dev.to/hadil/litellm-rust-vs-bifrost-which-ai-gateway-can-handle-production-traffic-50n0)) — directo aplicable a nuestra puerta LiteLLM :4000.
+- **AI gateways en producción**: comparativa LiteLLM (Rust) vs Bifrost para tráfico real ([dev.to](https://dev.to/hadil/litellm-rust-vs-bifrost-which-ai-gateway-can-handle-production-traffic-50n0))
 
 ### Infra, kernel & hardware
 - **Soberanía de drivers GPU**: nvdriver (verificado) — comunidad retoma el control del kernel NVIDIA; puro signal para flotas con GPUs (las V100 SXM2 incluidas).
@@ -59,12 +59,6 @@ Preguntas mayormente rutinarias (CSS Grid, punteros C, PL/SQL buffer, ggplot). D
 | AI gateways (LiteLLM/Bifrost) | → | benchmark producción dev.to |
 | DuckDB | → (fricción) | OOM tuning en SO hot |
 | Debian 13 | → | migraciones desde Mint |
-
-## Relevancia interna (flota jokerserver)
-- **nvdriver**: vigilar madurez antes de tocar el stack V100 (driver propietario funciona; no migrar por moda).
-- **LiteLLM vs Bifrost**: lectura útil para nuestra puerta :4000 — evaluar benchmark, no migrar sin card.
-- **PQ/TLS**: en próximo hardening de terminaciones TLS, revisar soporte PQ de nuestro stack.
-- **Cert SSL BA**: ya cubierto por monitors propios; sin acción.
 
 ## Citas y fuentes
 - [1] Roc 0.1.0 — [rtfeldman.com](https://rtfeldman.com/roc-0.1.0) (verificado 30-nov 19:xx UTC, fetch 200)

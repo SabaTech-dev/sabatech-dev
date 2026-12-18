@@ -119,12 +119,3 @@ Chrome firma su configuración con **híbrido MLDSA + P-256**; IETF publica **RF
 - dev.to: consolidación del patrón **agent harness evolutivo** (Gear) y reglas duras para agentes de código — operar agentes ya es contenido mainstream.
 
 ---
-
-## Lectura para la flota (relevancia interna)
-
-1. State of AI 2026 valida la arquitectura agéntica de OpenClaw (routing multi-modelo, memory stack, harness con reglas — mismo patrón que los posts de dev.to sobre gobernanza de agentes).
-2. La rotación “84% tokens a modelos <3 meses” refuerza la política de ventana de modelos de la flota (fallback chain revisada con cada release).
-3. Chrome MLDSA + RFC 9958: vigilar cuándo la firma PQ toca a las herramientas de la flota (git hooks signing, CLI updates).
-4. Anneal: candidato natural a eval en un repo Rust de la flota si aparece (OSS y self-hosted, sin owner-lane).
-
----

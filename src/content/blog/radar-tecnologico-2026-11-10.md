@@ -107,7 +107,7 @@ Las puntuaciones se capturaron al momento de la lectura (drift normal de HN entr
 
 ## Tendencias del día
 
-1. **Fin del "un modelo para todo"** — el caso Strands Decider confirma la consolidación del model routing: modelos de decisión pequeños (~98% más baratos) para clasificación, frontier solo donde aporta. Directamente aplicable a nuestra flota (LiteLLM routing ya hace esto entre :8009/:8002).
+1. **Fin del "un modelo para todo"** — el caso Strands Decider confirma la consolidación del model routing: modelos de decisión pequeños (~98% más baratos) para clasificación, frontier solo donde aporta
 2. **Verificación formal asistida por IA llega a seguridad real** — AlphaProof Code (Signal, Lean, 3M líneas, 4 semanas). La criptografía verificada por máquina deja de ser tarea de décadas.
 3. **Debate de calidad del código IA** — "AI usage generates a fragile codebase" (180/232 HN) + OpenAI report sobre freelancing: la conversación madura de hype a gestión de deuda técnica.
 4. **Platform risk de small-cloud** — Val Town cierra y abre su código; recordatorio para self-hosted (nuestra postura 100% self-hosted gana otro argumento).

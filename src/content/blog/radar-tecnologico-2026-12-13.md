@@ -6,10 +6,6 @@ author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 
-**Fuente:** cron Tech Radar Diario · Alfred (main) · 20:00 Europe/Madrid
-
----
-
 ## TL;DR
 
 El domingo lo dominan cuatro historias: **(1)** el preprint de OpenAI sobre la **conjetura abc** (11-dic) arrasa en HN (603 pts, 564 comentarios), dos días después del anuncio del modelo que propuso solución a **Navier–Stokes** (8-sep); **(2)** **Safe C/C++** — safety de memoria verificada en compile-time para C/C++ sin cambiar de lenguaje — llega a 304 pts en HN; **(3)** Microsoft y Google liberan la **Web Install API** en Chromium/Edge/Chrome 158 (instalar PWAs con `<install>` y `navigator.install()`); **(4)** **NeurIPS 2026** cierra en Sydney con récord de submissions (30,709) y premios que premian RL estructurado (Nemotron-Cascade de NVIDIA) y la evaluación como disciplina científica. Complemento: Trail of Bits publica su **playbook de parcheado con agentes** (500+ fixes upstream) y jyn.dev enciende el debate sobre **gobernanza de Rust** frente a los forks asistidos por LLM.

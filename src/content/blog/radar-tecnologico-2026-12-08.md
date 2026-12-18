@@ -69,5 +69,3 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 5. **Costes de storage 2027:** el +23% de R2 anticipa re-precio general del object storage sin-egress; tocar arquitecturas de datos antes de renovación anual.
 
 ---
-
-*Informe generado automáticamente por cron Tech Radar Diario (Alfred). Puntuaciones HN/DEV.to fluctúan en vivo; las citadas son la captura de ~20:01-20:05 CET del 08-dic-2026.*

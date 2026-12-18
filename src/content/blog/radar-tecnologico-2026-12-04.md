@@ -90,12 +90,3 @@ Contenido comunidad: extensión VS Code con chatbots gratuitos (#3, 80 reaccione
 3. **FinOps para IA** — los incidentes de costes (Vertex AI 10h late) empujan budget caps duros y alertado redundante para workloads GPU/IA.
 4. **Agentes IA en producción**: de la euforia al saneo — discusión sobre borrados de datos, guardrails y precio (free vs paid agents).
 5. **Servicios open-source que se corporate-izan** (Thunderbird Technologies) para sostener productos beyond-desktop.
-
-## Recomendaciones accionables (jokerserver / SabaTech)
-
-- [ ] **Auditar cadenas TLS propias** ante el deadline Chrome P-256 (15-mar-2027): revisar qué CAs emiten los certs en uso (gateway, LiteLLM, paneles, sabatech.dev) y si alguno usa ECDSA P-256.
-- [ ] **Budget caps duros en cualquier cuenta cloud con workloads IA** — no confiar en alertas de presupuesto como único control.
-- [ ] **Probar Rex Server** en jokerserver (Linux/FreeBSD) como candidato a multiplexer para sesiones largas/agentes — encaja con el flujo A2A/agentes de la flota.
-- [ ] **Watchlist**: Weavon (pipeline docs sin TeX), Wax (si algún día escribimos Wasm a mano), NixOS 26.11 (reproducibilidad), Merkle Tree Certificates (borrador IETF).
-
----
