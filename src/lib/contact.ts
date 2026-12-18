@@ -68,6 +68,18 @@ function jsonResponse(
 
 // Returns an error message when invalid, null when the payload is acceptable.
 export function validateContactPayload(data: ContactPayload): string | null {
+	if (data == null || typeof data !== 'object') {
+		return 'Todos los campos son requeridos';
+	}
+	// JSON bodies can carry arrays or other non-strings; reject them here so
+	// they never reach the string-only handling below.
+	if (
+		typeof data.name !== 'string' ||
+		typeof data.email !== 'string' ||
+		typeof data.message !== 'string'
+	) {
+		return 'Todos los campos son requeridos';
+	}
 	if (!data.name || !data.email || !data.message) {
 		return 'Todos los campos son requeridos';
 	}

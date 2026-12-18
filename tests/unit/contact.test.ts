@@ -83,6 +83,23 @@ test("rejects invalid email format with 400", async () => {
 	assert.equal(res.status, 400);
 });
 
+test("rejects non-string fields with 400 instead of crashing with 502", async () => {
+	const res = await handleContactPost(
+		postRequest({
+			name: ["ab", "cd"],
+			email: VALID_BODY.email,
+			message: Array(12).fill("word"),
+		}),
+		{},
+	);
+	assert.equal(res.status, 400);
+});
+
+test("rejects a JSON null body with 400 instead of crashing with 502", async () => {
+	const res = await handleContactPost(postRequest("null"), {});
+	assert.equal(res.status, 400);
+});
+
 test("rejects submissions that fill the honeypot field with 400", async () => {
 	const res = await handleContactPost(
 		postRequest({ ...VALID_BODY, website: "http://spam.example" }),
