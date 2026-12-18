@@ -75,6 +75,7 @@ test("P1 core color tokens exist", () => {
 		"primary-hover",
 		"text-on-primary",
 		"border",
+		"input-border",
 		"success",
 		"ai",
 		"ai-text",
@@ -118,6 +119,14 @@ test("text on surface has at least 4.5:1 contrast", () => {
 	);
 });
 
+test("form field borders have at least 3:1 contrast on surface (WCAG non-text)", () => {
+	const ratio = contrastRatio(token("input-border"), token("surface"));
+	assert.ok(
+		ratio >= 3,
+		`input-border ${token("input-border")} on surface ${token("surface")} = ${ratio.toFixed(2)}:1`,
+	);
+});
+
 test("AI violet stays legible when used as text", () => {
 	const ratio = contrastRatio(token("ai-text"), token("bg"));
 	assert.ok(
@@ -141,6 +150,7 @@ test("global.css @theme keeps the same core values as tokens.css", () => {
 		["primary", "saba-teal"],
 		["primary-hover", "saba-teal-hover"],
 		["success", "code-green"],
+		["input-border", "input-border"],
 	];
 	for (const [core, alias] of sharedPairs) {
 		const canonical = tokens.get(core);

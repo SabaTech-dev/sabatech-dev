@@ -15,7 +15,8 @@
 	--color-bg: #0a1220;
 	--color-surface: #101c2e;
 	--color-surface-2: #16273d; /* raised surface / hover surface */
-	--color-border: #263450; /* hairlines and card borders */
+	--color-border: #263450;
+	--color-input-border: #5b6f92; /* form field boundaries: 3.4:1 on surface, 3.7:1 on bg (WCAG non-text >= 3:1) */ /* hairlines and card borders */
 	--color-text: #e6edf7;
 	--color-text-secondary: #9ba3ae;
 	--color-primary: #00d4ff;
