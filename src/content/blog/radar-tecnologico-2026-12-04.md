@@ -1,11 +1,10 @@
 ---
-title: "Radar Tecnológico — 4 de diciembre de 2026: TL;DR"
+title: "Radar Tecnológico — 4 de diciembre de 2026"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 4 de diciembre de 2026."
 pubDate: "2026-12-04"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
-> Fuentes: HackerNews (top 25, autocli), Lobsters (hot 10, autocli), Dev.to (top 10, autocli), StackOverflow (API oficial, hot 10) + verificación con web_fetch de fuentes primarias. Generado 20:00 Europe/Madrid.
 
 ## TL;DR
 
@@ -49,7 +48,8 @@ Lo refuerzan tres piezas: la pregunta de si un modelo de IA **re-descubrió un a
 
 ### 2. Rex: el terminal-como-multiplexer llega a todos
 
-**Rex**, de Superlogical (los creadores de Ghostty), elimina la waitlist y queda disponible para todos. En beta pública desde el 5-oct con ~140.000 invitaciones enviadas. Concepto: frontend de terminal + backend multiplexer ("multiplexer for all work"). Catálogo: app nativa macOS (servidor propio + cliente de otros servidores), clientes iPhone/iPad, y **Rex Server para Linux, Windows y FreeBSD** conectable por SSH/Tailscale — útil para vigilar jobs largos o "responder a un agente que espera" desde el móvil. Fuente: [superlogical.com](https://www.superlogical.com/updates/rex-available-to-everyone). Señal de mercado: 1036 pts en HN y #2 en Lobsters — la comunidad de terminales raramente ve un lanzamiento con esta tracción.
+**Rex**, de Superlogical (los creadores de Ghostty), elimina la waitlist y queda disponible para todos. En beta pública desde el 5-oct con ~140.000 invitaciones enviadas. Concepto: frontend de terminal + backend multiplexer ("multiplexer for all work"). Catálogo: app nativa macOS (servidor propio + cliente de otros servidores), clientes iPhone/iPad, y **Rex Server para Linux, Windows y FreeBSD** conectable por SSH/Tailscale — útil para vigilar jobs largos o "responder a un agente que espera" desde el móvil. Fuente: [superlogical.com](https://www.superlogical.com/updates/rex-available-to-everyone).
+> **Por qué importa:** 1036 pts en HN y #2 en Lobsters — la comunidad de terminales raramente ve un lanzamiento con esta tracción.
 
 ### 3. IA agentes: gobernanza, costes y seguridad operativa
 
@@ -81,7 +81,7 @@ Domina lo de siempre: sistemas, crypto, Nix. Además: lectura interactiva del c�
 Contenido comunidad: extensión VS Code con chatbots gratuitos (#3, 80 reacciones), hilo de agentes que borran datos (#4), "Do I need a laptop with a lot of RAM in 2026?" (#9, ai/cloud/hardware), cps - C Project Scaffold (#8, showdev).
 
 ### StackOverflow (API oficial, hot 10)
-Señal baja hoy: mayoría preguntas nuevas con score negativo o cerradas. Tags dominantes: javascript/reactjs (SEO/Brave), sql best-practices (ANSI vs nativo), C++ variadic templates (la única respondida con score positivo), y una pregunta de diseño de pipeline ML config-driven (cerrada por focus). Sin señal de tendencia fiable hoy.
+> **Por qué importa:** mayoría preguntas nuevas con score negativo o cerradas. Tags dominantes: javascript/reactjs (SEO/Brave), sql best-practices (ANSI vs nativo), C++ variadic templates (la única respondida con score positivo), y una pregunta de diseño de pipeline ML config-driven (cerrada por focus). Sin señal de tendencia fiable hoy.
 
 ## Tendencias (agregado semanal)
 
@@ -99,4 +99,3 @@ Señal baja hoy: mayoría preguntas nuevas con score negativo o cerradas. Tags d
 - [ ] **Watchlist**: Weavon (pipeline docs sin TeX), Wax (si algún día escribimos Wasm a mano), NixOS 26.11 (reproducibilidad), Merkle Tree Certificates (borrador IETF).
 
 ---
-*Radar generado automáticamente por Alfred · fuentes: autocli (HN/Lobsters/DevTo) + StackExchange API + web_fetch de primarios. Próxima edición: 2026-12-05.*

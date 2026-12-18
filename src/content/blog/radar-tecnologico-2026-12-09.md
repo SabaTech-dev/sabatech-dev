@@ -1,16 +1,14 @@
 ---
-title: "Radar Tecnológico — 9 de diciembre de 2026: 🔝 Titulares del día"
+title: "Radar Tecnológico: Nano Banana 3 (Google)"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 9 de diciembre de 2026."
 pubDate: "2026-12-09"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
-**Fuentes:** Hacker News (top 25), Lobsters (hot 10), dev.to (top 10), StackOverflow (hot 10, API oficial 2.3), web_search (State of AI 2026 · OpenRouter, Google Anneal, Nano Banana 3).
-**Generado:** 2026-12-09 20:00 Europe/Madrid · cron tech-radar (Alfred).
 
 ---
 
-## 🔝 Titulares del día
+## TL;DR
 
 | # | Historia | Por qué importa |
 |---|----------|-----------------|
@@ -88,7 +86,7 @@ Tema dominante hoy: **Python** (5 de 10 preguntas): bucles, composición de clas
 
 ---
 
-## 📈 Tendencias del día
+## Tendencias del día
 
 ### 1. La verificación formal entra en el mainstream de sistemas
 Día histórico para PLT/verificación: **Anneal** (Google, OSS) trae verificación formal de Rust *unsafe* a Lean 4 con contratos explícitos (~1.9k estrellas ya); Elm publica “Proofs for Free”; Lobsters verifica el bootstrap de OCaml; y la prueba VP ≠ VNP tiene explicación popular. La narrativa: los proof assistants dejan de ser académicos y se vuelven herramientas de ingeniería de sistemas.

@@ -1,11 +1,11 @@
 ---
-title: "Radar Tecnológico — 23 de noviembre de 2026: TL;DR — 5 señales del día"
+title: "Radar Tecnológico: Nvidia repone a Jensen Huang como CEO"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 23 de noviembre de 2026."
 pubDate: "2026-11-23"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
-**Fuentes:** HN top 25 (autocli), Lobsters hot 10 (autocli), DevTo top 10 (autocli), StackOverflow hot 10 (API oficial 2.3), profundización via web_search + web_fetch.
+
 **Hora de corte:** 20:00 Europe/Madrid (19:00 UTC).
 
 ---
@@ -68,7 +68,7 @@ Completa: adaptador Wi-Fi casero para Super Nintendo ([boland.dev](https://bolan
 
 ### StackOverflow (hot 10, API oficial)
 
-Señal baja hoy: mayormente C#/Visual Studio/Unity. Única curiosidad de ecosistema: pregunta sobre un icono misterioso de "disco en llamas" en **Visual Studio 2026** ([API](https://api.stackexchange.com/2.3/questions?order=desc&sort=hot&site=stackoverflow&pagesize=10); tags dominantes: c#, .net, gitlab, android uiautomator, python/pandas).
+> **Por qué importa:** mayormente C#/Visual Studio/Unity. Única curiosidad de ecosistema: pregunta sobre un icono misterioso de "disco en llamas" en **Visual Studio 2026** ([API](https://api.stackexchange.com/2.3/questions?order=desc&sort=hot&site=stackoverflow&pagesize=10); tags dominantes: c#, .net, gitlab, android uiautomator, python/pandas).
 
 ---
 
@@ -83,7 +83,7 @@ Tres piezas convergen hoy:
 - **Gemma 4** de Google DeepMind: tamaños E2B, E4B, 31B y 26B-A4B, más TranslateGemma en 4B/12B/27B ([ai.google.dev releases](https://ai.google.dev/gemma/docs/releases)); el artículo de DevTo demuestra serving del E4B en una RTX 3050 de 8 GB ([dev.to](https://dev.to/gde/e2b-e4b-or-12b-on-an-8-gb-rtx-3050-serve-gemma-4-e4b-1eji)).
 - **NariQ** (Nari Labs): Qwen3.8-27B con calidad BF16 en un único fichero de 10 GB ([huggingface.co/nari-labs/Qwen3.8-27B-NariQ-GGUF](https://huggingface.co/nari-labs/Qwen3.8-27B-NariQ-GGUF)) — la compresión de pesos deja de sacrificar calidad.
 
-**Lectura:** el bottleneck de la IA local ya no es "cabe en mi GPU" sino "cómo elijo y afino" — el ecosistema responde con guías y tamaños E2B/E4B pensados para hardware de consumo.
+> **Por qué importa:** el bottleneck de la IA local ya no es "cabe en mi GPU" sino "cómo elijo y afino" — el ecosistema responde con guías y tamaños E2B/E4B pensados para hardware de consumo.
 
 ### 3. Navegadores: Ladybird llega a alpha
 [El anuncio](https://ladybird.org/posts/alpha/) confirma: motor propio construido desde cero (explícitamente "not a fork"), descargas para **macOS y Linux**, canal **rolling con actualizaciones automáticas** (novedad clave: hasta ahora había que compilarlo para seguir el progreso), soporte **WebDriver** y del **protocolo DevTools de Firefox** para testing automatizado, botón de reporte de sitios rotos integrado, y una invitación abierta a security researchers con política de disclosure en [SECURITY.md](https://github.com/LadybirdBrowser/ladybird/blob/master/SECURITY.md). El equipo pide a los desarrolladores web probar sus sitios. 692 pts en HN y eco en Lobsters. *A vigilar:* cuota real de sitios funcionales — la alpha fija el calendario hacia beta.

@@ -1,16 +1,16 @@
 ---
-title: "Radar Tecnológico — 11 de diciembre de 2026: 1. Tendencias del día"
+title: "Radar Tecnológico: IA × Seguridad crítica"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 11 de diciembre de 2026."
 pubDate: "2026-12-11"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
+
 > **Fuentes:** Hacker News (top 25), Lobsters (hot 10), dev.to (top 10), StackOverflow API oficial (hot 10).
-> **Complemento:** verificación directa (web_fetch) de 8 fuentes primarias. ⚠️ El proveedor de búsqueda (searxng) estuvo caído durante la generación (3 intentos fallidos) → verificación hecha por fetch directo de los artículos originales. Reuters (401) y Snowflake blog (403 Cloudflare) bloquean fetch: sus datos quedan citados vía titular HN.
 
 ---
 
-## 1. Tendencias del día
+## TL;DR
 
 1. **IA × Seguridad crítica — el día más denso del año.** Tres historias mayores convergen: (a) la carta de >100 criptógrafos pidiendo a Anthropic/OpenAI acceso a modelos para criptoanálisis defensivo; (b) "God Mode at the Border": compromiso de sistemas fronterizos de 6 países presentado en Black Hat Europe; (c) GitLab empujando un prompt injection a todas sus instancias vía actualización.
 2. **Agentes con poder real = nueva superficie de riesgo.** El sistema fronterizo nigeriano BMIS (vibe-coded, con MFA+geo-fencing que no impidieron nada) incluye un AI assistant que ya fue usado por un atacante real para exfiltrar datos. Los falsos positivos de "agentic safety" (Claude bloqueando DRM legítimo) completan el cuadro: la seguridad de agentes está fallando por ambos lados.

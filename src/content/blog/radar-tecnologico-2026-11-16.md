@@ -1,12 +1,10 @@
 ---
-title: "Radar Tecnológico — 16 de noviembre de 2026: TL;DR"
+title: "Radar Tecnológico — 16 de noviembre de 2026"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 16 de noviembre de 2026."
 pubDate: "2026-11-16"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
-**Run:** cron tech-radar · 20:00 Europe/Madrid (19:00 UTC)
-**Fuentes:** Hacker News (top 25) · Lobsters (hot 10) · Dev.to (top 10) · StackOverflow (hot 10, API oficial) · web_search complementario
 
 ---
 
@@ -82,35 +80,35 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 ## Fuentes
 
-1. Qwen4-Max (blog oficial): https://qwen.ai/blog?id=qwen4-max
-2. Alibaba lanza Qwen4-Max, claim vs GPT-6.1-Sol/Claude Opus 5.5: https://www.livemint.com/ai/alibaba-launches-qwen4-max-ai-model-claims-it-beats-gpt-6-1-sol-and-claude-opus-5-5-in-coding-11794814364870.html
-3. Qwen4-Max salvaguardas de seguridad (EFE/Swissinfo): https://www.swissinfo.ch/spa/alibaba-presenta-su-nuevo-modelo-de-ia%2c-qwen4-max%2c-marcado-por-salvaguardas-en-seguridad/92386364
-4. Qwen4-Max specs 2.4T / contexto 1M / 16 benchmarks: https://help.apiyi.com/es/qwen4-max-2-4t-params-1m-context-16-benchmarks-es.html
-5. Gemini 4 (DeepMind): https://deepmind.google/models/gemini/
-6. Gemini 4 vs Gemma 4 coste-first (Dev.to): https://dev.to/gde/high-or-low-thinking-gemini-4-and-gemma-4-on-hard-math-cost-first-3091
-7. Mapa protocolos agentes MCP/A2A/UCP/AP2 (Dev.to, nov-2026): https://dev.to/gde/mcp-a2a-ucp-ap2-confused-a-simple-map-of-ai-agent-protocols-november-2026-3ph
-8. Comparativa MCP, A2A, WebMCP, UCP, ACP, AP2 (tabla nov-2026): https://eseospace.com/blog/ai-agent-protocols-compared/
-9. "And the proof is checked in Lean" (Xenaproject, 12-nov): https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/
-10. Jiff 1.0 datetime Rust: https://burntsushi.net/jiff/
-11. Aristotle añade verificación formal Rust: https://www.harmonic.fun/news/aristotle-rust-verification/
-12. Aristotle Rust, detalle (unsafe blocks, C/Verilog previo): https://todayforai.com/en/items/art-6cf81c67-4a4
-13. TypeScript 7.0 (anuncio oficial): https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/
-14. TypeScript 7.0, builds 8–12x (InfoQ): https://www.infoq.com/news/2026/08/typescript-7-released/
-15. Node.js 26.13.0 LTS: https://nodejs.org/en/blog/release/v26.13.0
-16. Node.js security releases 21-oct-2026 (líneas 26/24/22): https://nodejs.org/en/blog/vulnerability/october-2026-security-releases
-17. Descarga .NET (11 disponible): https://dotnet.microsoft.com/en-us/download
-18. Blazor fallo al arrancar tras upgrade a .NET 11 (SO): https://stackoverflow.com/questions/80017018/upgraded-blazor-web-app-to-net-11-app-launch-fails
-19. React 19.3 (blog oficial, 09-sep): https://react.dev/blog/2026/09/09/react-19-3
-20. Kubernetes v1.35 Timbernetes (60 enhancements): https://kubernetes.io/blog/2025/12/17/kubernetes-v1-35-release/
-21. 400 data centers US > electricidad de Michigan (Wired): https://www.wired.com/story/data-centers-use-more-electricity-than-michigan/
-22. What's Next for Nvidia? (Steve Blank, 15-nov): https://steveblank.com/2026/11/15/whats-next-for-nvidia/
-23. Universal XSS en uBlock Origin (iter.ca): https://iter.ca/post/ubo-uxss/
-24. uBO UXSS, research asistida por LLM (techbytes): https://techbytes.app/posts/universal-xss-in-ublock-origin-from-website-driven-element-picker/
-25. Secuestro de links Bitly antiguos (caso Burger King): https://ransomnews.com/burger-king-tweet-bitly-link-hijack-2026/
-26. El fin de la era Active Directory (infisical): https://infisical.com/blog/active-directory-machine-identity
-27. Migración GitHub → Codeberg (Lobsters): https://lobste.rs/s/rhoopo/migrating_from_github_codeberg
-28. All AI-generated code should be Open Source (Lobsters): https://lobste.rs/s/ek4fkg/all_ai_generated_code_should_be_open
-29. Software is breaking down at a systemic level (breck-mckye, nov-2026): https://www.breck-mckye.com/blog/2026/11/software-is-breaking-down-at-a-systemic-level/
-30. "How to do vibe coding" (StackOverflow): https://stackoverflow.com/questions/80017015/how-to-do-vibe-coding
-31. Frame — ePaper color 31.5" (TRMNL): https://trmnl.com/blog/introducing-frame
-32. Jolt — Clojure que habla C: https://jolt-lang.net/
+1. Qwen4-Max (blog oficial): [qwen.ai](https://qwen.ai/blog?id=qwen4-max)
+2. Alibaba lanza Qwen4-Max, claim vs GPT-6.1-Sol/Claude Opus 5.5: [livemint.com](https://www.livemint.com/ai/alibaba-launches-qwen4-max-ai-model-claims-it-beats-gpt-6-1-sol-and-claude-opus-5-5-in-coding-11794814364870.html)
+3. Qwen4-Max salvaguardas de seguridad (EFE/Swissinfo): [swissinfo.ch](https://www.swissinfo.ch/spa/alibaba-presenta-su-nuevo-modelo-de-ia%2c-qwen4-max%2c-marcado-por-salvaguardas-en-seguridad/92386364)
+4. Qwen4-Max specs 2.4T / contexto 1M / 16 benchmarks: [help.apiyi.com](https://help.apiyi.com/es/qwen4-max-2-4t-params-1m-context-16-benchmarks-es.html)
+5. Gemini 4 (DeepMind): [Google DeepMind](https://deepmind.google/models/gemini/)
+6. Gemini 4 vs Gemma 4 coste-first (Dev.to): [dev.to](https://dev.to/gde/high-or-low-thinking-gemini-4-and-gemma-4-on-hard-math-cost-first-3091)
+7. Mapa protocolos agentes MCP/A2A/UCP/AP2 (Dev.to, nov-2026): [dev.to](https://dev.to/gde/mcp-a2a-ucp-ap2-confused-a-simple-map-of-ai-agent-protocols-november-2026-3ph)
+8. Comparativa MCP, A2A, WebMCP, UCP, ACP, AP2 (tabla nov-2026): [eseospace.com](https://eseospace.com/blog/ai-agent-protocols-compared/)
+9. "And the proof is checked in Lean" (Xenaproject, 12-nov): [xenaproject.wordpress.com](https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/)
+10. Jiff 1.0 datetime Rust: [burntsushi.net](https://burntsushi.net/jiff/)
+11. Aristotle añade verificación formal Rust: [harmonic.fun](https://www.harmonic.fun/news/aristotle-rust-verification/)
+12. Aristotle Rust, detalle (unsafe blocks, C/Verilog previo): [todayforai.com](https://todayforai.com/en/items/art-6cf81c67-4a4)
+13. TypeScript 7.0 (anuncio oficial): [Microsoft DevBlogs](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)
+14. TypeScript 7.0, builds 8–12x (InfoQ): [infoq.com](https://www.infoq.com/news/2026/08/typescript-7-released/)
+15. Node.js 26.13.0 LTS: [nodejs.org](https://nodejs.org/en/blog/release/v26.13.0)
+16. Node.js security releases 21-oct-2026 (líneas 26/24/22): [nodejs.org](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases)
+17. Descarga .NET (11 disponible): [dotnet.microsoft.com](https://dotnet.microsoft.com/en-us/download)
+18. Blazor fallo al arrancar tras upgrade a .NET 11 (SO): [Stack Overflow](https://stackoverflow.com/questions/80017018/upgraded-blazor-web-app-to-net-11-app-launch-fails)
+19. React 19.3 (blog oficial, 09-sep): [react.dev](https://react.dev/blog/2026/09/09/react-19-3)
+20. Kubernetes v1.35 Timbernetes (60 enhancements): [kubernetes.io](https://kubernetes.io/blog/2025/12/17/kubernetes-v1-35-release/)
+21. 400 data centers US > electricidad de Michigan (Wired): [WIRED](https://www.wired.com/story/data-centers-use-more-electricity-than-michigan/)
+22. What's Next for Nvidia? (Steve Blank, 15-nov): [steveblank.com](https://steveblank.com/2026/11/15/whats-next-for-nvidia/)
+23. Universal XSS en uBlock Origin (iter.ca): [iter.ca](https://iter.ca/post/ubo-uxss/)
+24. uBO UXSS, research asistida por LLM (techbytes): [techbytes.app](https://techbytes.app/posts/universal-xss-in-ublock-origin-from-website-driven-element-picker/)
+25. Secuestro de links Bitly antiguos (caso Burger King): [ransomnews.com](https://ransomnews.com/burger-king-tweet-bitly-link-hijack-2026/)
+26. El fin de la era Active Directory (infisical): [infisical.com](https://infisical.com/blog/active-directory-machine-identity)
+27. Migración GitHub → Codeberg (Lobsters): [Lobsters](https://lobste.rs/s/rhoopo/migrating_from_github_codeberg)
+28. All AI-generated code should be Open Source (Lobsters): [Lobsters](https://lobste.rs/s/ek4fkg/all_ai_generated_code_should_be_open)
+29. Software is breaking down at a systemic level (breck-mckye, nov-2026): [breck-mckye.com](https://www.breck-mckye.com/blog/2026/11/software-is-breaking-down-at-a-systemic-level/)
+30. "How to do vibe coding" (StackOverflow): [Stack Overflow](https://stackoverflow.com/questions/80017015/how-to-do-vibe-coding)
+31. Frame — ePaper color 31.5" (TRMNL): [trmnl.com](https://trmnl.com/blog/introducing-frame)
+32. Jolt — Clojure que habla C: [jolt-lang.net](https://jolt-lang.net/)

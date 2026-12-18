@@ -1,16 +1,14 @@
 ---
-title: "Radar Tecnológico — 26 de noviembre de 2026: Resumen ejecutivo"
+title: "Radar Tecnológico: IA × matemática formal"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 26 de noviembre de 2026."
 pubDate: "2026-11-26"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
-**Fuentes:** Hacker News top 25 · Lobsters hot 10 · Dev.to top 10 · StackOverflow hot 10 · web_fetch sobre fuentes primarias
-**Generado:** 2026-11-26 20:00 Europe/Madrid · job cron c1876a2d (Tech Radar Diario)
 
 ---
 
-## Resumen ejecutivo
+## TL;DR
 
 1. **IA × matemática formal — segunda ola del "Mathocalypse".** La historia dominante del día (1.899 pts / 1.738 comentarios en HN): OpenAI y Anthropic han publicado pruebas de **VP ≠ VNP**; Anthropic (con Alpöge) aportó una prueba de la **Hipótesis de Riemann**; y OpenAI reclama **ω = 9/4** (exponente de multiplicación de matrices) como cota inferior que coincide con la cota superior que ellos mismos probaron el 6-oct. La comunidad ya está produciendo derivados: separaciones algebraicas más granulares co-escritas con LLMs y la GRH formalizada en Lean 4 en 76k líneas.
 2. **Seguridad: incidente 1Password por cuenta GitHub de empleado** (código malicioso pusheado a servicios backend; metadatos de clientes descargados; vaults intactos) y crítica pública a la **lentitud del ciclo de parches de seguridad de Ubuntu**.
@@ -30,7 +28,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 - **GRH formalizada en Lean 4 en 76k líneas, reducida desde 17M** ([Lobsters](https://lobste.rs/s/tlwot6/generalized_riemann_hypothesis_proof), 41/17): la compresión de pruebas formales como señal de madurez del tooling.
 - Discusión paralela en Lobsters: [Scott Aaronson on recent complexity theory AI achievements](https://lobste.rs/s/ilit8q/scott_aaronson_on_recent_complexity) (53/49).
 
-**Lectura de radar:** el pipeline "LLM encuentra prueba → paper co-escrito → formalización Lean comprimida" ya es un workflow repetible, no un hito aislado. A vigilar: verificación independiente de las pruebas de OpenAI/Anthropic y adopción de Lean por equipos de ML.
+> **Por qué importa:** el pipeline "LLM encuentra prueba → paper co-escrito → formalización Lean comprimida" ya es un workflow repetible, no un hito aislado. A vigilar: verificación independiente de las pruebas de OpenAI/Anthropic y adopción de Lean por equipos de ML.
 
 ## 2. Seguridad y confianza
 
@@ -65,7 +63,8 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 ## 7. IA en herramientas creativas: fricción de metadata
 
-- **[NYT prohíbe Photoshop 2027 a sus fotógrafos freelance](https://www.theverge.com/ai-artificial-intelligence/1041227/the-new-york-times-warns-photographers-not-to-update-photoshop-over-ai-features)** (HN 591/479): el update de noviembre añade "AI Assisted Editor" (toolbar única para todas las funciones AI) y un asistente AI paso-a-paso; el NYT advierte que "usan IA de formas no aparentes para el usuario" y que pueden **marcar metadata identificando fotos como AI-generated**. Señal de radar: la procedencia/provenance AI se vuelve criterio contractual en medios; el metadata C2PA como terreno de disputa.
+- **[NYT prohíbe Photoshop 2027 a sus fotógrafos freelance](https://www.theverge.com/ai-artificial-intelligence/1041227/the-new-york-times-warns-photographers-not-to-update-photoshop-over-ai-features)** (HN 591/479): el update de noviembre añade "AI Assisted Editor" (toolbar única para todas las funciones AI) y un asistente AI paso-a-paso; el NYT advierte que "usan IA de formas no aparentes para el usuario" y que pueden **marcar metadata identificando fotos como AI-generated**.
+> **Por qué importa:** la procedencia/provenance AI se vuelve criterio contractual en medios; el metadata C2PA como terreno de disputa.
 
 ## Pulso StackOverflow (hot)
 
@@ -88,15 +87,15 @@ Mix rutinario sin señal fuerte: coroutines en C para game engines, Unity/C#, La
 
 ## Citas clave
 
-- Aaronson: https://scottaaronson.blog/?p=10379
-- 1Password: https://1password.com/blog/update-on-nov-2026-security-incident
-- minipg: https://progrium.github.io/minipg/
-- Moat: https://commandcode.ai/moat
-- AMD llama.cpp: https://devnull.land/amd-specific-llama-cpp
-- Ubuntu/oss-security: https://www.openwall.com/lists/oss-security/2026/11/25/9
-- The Register SC26: https://www.theregister.com/hpc/2026/11/26/45c-inlets-just-killed-the-chiller-most-people-havent-noticed-yet/5311831
-- The Verge (NYT/Photoshop): https://www.theverge.com/ai-artificial-intelligence/1041227/the-new-york-times-warns-photographers-not-to-update-photoshop-over-ai-features
-- NP_R ≠ PAR_R: https://github.com/samueleverett01/bss-permanent-separations
-- Nextcloud: https://nextcloud.com/blog/euro-office-comes-to-your-desktop-with-the-nextcloud-office-desktop-app/
-- GRH Lean 4: https://lobste.rs/s/tlwot6/generalized_riemann_hypothesis_proof
-- Garage v2.6.0: https://lobste.rs/s/2gfpu3/garage_v2_6_0_released_with_web_admin_v1_x
+- Aaronson: [scottaaronson.blog](https://scottaaronson.blog/?p=10379)
+- 1Password: [1Password](https://1password.com/blog/update-on-nov-2026-security-incident)
+- minipg: [progrium.github.io](https://progrium.github.io/minipg/)
+- Moat: [commandcode.ai](https://commandcode.ai/moat)
+- AMD llama.cpp: [devnull.land](https://devnull.land/amd-specific-llama-cpp)
+- Ubuntu/oss-security: [Openwall](https://www.openwall.com/lists/oss-security/2026/11/25/9)
+- The Register SC26: [The Register](https://www.theregister.com/hpc/2026/11/26/45c-inlets-just-killed-the-chiller-most-people-havent-noticed-yet/5311831)
+- The Verge (NYT/Photoshop): [The Verge](https://www.theverge.com/ai-artificial-intelligence/1041227/the-new-york-times-warns-photographers-not-to-update-photoshop-over-ai-features)
+- NP_R ≠ PAR_R: [GitHub](https://github.com/samueleverett01/bss-permanent-separations)
+- Nextcloud: [nextcloud.com](https://nextcloud.com/blog/euro-office-comes-to-your-desktop-with-the-nextcloud-office-desktop-app/)
+- GRH Lean 4: [Lobsters](https://lobste.rs/s/tlwot6/generalized_riemann_hypothesis_proof)
+- Garage v2.6.0: [Lobsters](https://lobste.rs/s/2gfpu3/garage_v2_6_0_released_with_web_admin_v1_x)

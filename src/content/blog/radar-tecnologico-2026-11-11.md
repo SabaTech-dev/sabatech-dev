@@ -1,13 +1,12 @@
 ---
-title: "Radar Tecnológico — 11 de noviembre de 2026: Resumen ejecutivo"
+title: "Radar Tecnológico — 11 de noviembre de 2026"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 11 de noviembre de 2026."
 pubDate: "2026-11-11"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
-> Cron diario de tecnología, frameworks y herramientas. Fuentes: Hacker News (top 25), Lobsters (hot 10), DEV.to (top 10), StackOverflow (hot 10 vía API oficial), web_search de contraste. Hora de referencia: 19:00 UTC (20:00 Madrid).
 
-## Resumen ejecutivo
+## TL;DR
 
 El día lo domina una sola idea: **la infraestructura se está rediseñando para agentes, no para humanos**. AWS lanzó hoy **AWS Emulator**, una copia local de AWS para que los agentes de código testeen contra ella ([repo](https://github.com/aws/aws-emulator), 126 pts HN) — Werner Vogels la enmarca como «the engineer's job when agents write the code» ([post](https://www.allthingsdistributed.com/2026/11/aws-emulator-and-the-engineers-job-when-agents-write-the-code.html), 11-nov-2026). Alrededor: Atuin sincroniza sesiones de agente entre máquinas, Pomerado (YC F26) convierte cualquier web en un MCP, y hasta StackOverflow ya pregunta cómo quitar a Claude como contributor de un repo. La señal es inequívoca.
 
@@ -19,7 +18,7 @@ In memoriam: **Tim Peters (1952-2026)**, autor del Zen of Python, ha muerto ([an
 
 ### AWS Emulator — el cloud se clona para que testeen los agentes
 - AWS lanza [aws/aws-emulator](https://github.com/aws/aws-emulator): «gives coding agents a local copy of AWS to test against» (Vogels, 11-nov). La pieza de Amazon News confirma que el producto fue **escrito y testeado íntegramente por agentes** ([aboutamazon](https://www.aboutamazon.com/news/aws/how-autonomous-ai-agents-built-aws-emulator)).
-- Por qué importa: el loop agente→test→deploy necesita entornos baratos y fiables; un emulador local elimina la latencia y el coste (y el miedo) de probar contra AWS real. Es el equivalente a lo que fue localstack hace años, pero con sello del propio vendor y propósito agent-native.
+> **Por qué importa:** el loop agente→test→deploy necesita entornos baratos y fiables; un emulador local elimina la latencia y el coste (y el miedo) de probar contra AWS real. Es el equivalente a lo que fue localstack hace años, pero con sello del propio vendor y propósito agent-native.
 - El post de Vogels/Swami Sivasubramanian conecta con Dynamo (el insight de que el 70% de las operaciones de BD de Amazon no eran relacionales) para argumentar «invisible engineering»: el trabajo del ingeniero se mueve de escribir código a diseñar los sistemas que validan código escrito por agentes.
 
 ## Tendencias detectadas
@@ -82,7 +81,5 @@ Temas del día: CSS stacking básico ([q/80016092](https://stackoverflow.com/que
 4. Si la línea **Attention→Mamba** de Apple produce modelos servibles, afecta coste de inferencia self-hosted.
 
 ## Fuentes
-- Hacker News top 25 via autocli (19:00 UTC) · Lobsters hot 10 via autocli · DEV.to top 10 via autocli · StackOverflow hot 10 via API oficial api.stackexchange.com · web_search/web_fetch para contraste: allthingsdistributed.com, aboutamazon.com, nodejs.org, windowsforum.com, learn.microsoft.com, aiagentstore.ai, anthropic.com.
 
 ---
-*Generado por cron Tech Radar Diario (agent:main, jokerserver). Verificación de citas abajo.*

@@ -1,25 +1,14 @@
 ---
-title: "Radar Tecnológico — 10 de diciembre de 2026: Metodología y fuentes"
+title: "Radar Tecnológico — 10 de diciembre de 2026"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 10 de diciembre de 2026."
 pubDate: "2026-12-10"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
----
-title: "Tech Radar Diario — 2026-12-10"
-date: 2026-12-10
-cron: c1876a2d-450a-4dc8-91d4-b4ce225aa780
-type: report
-generator: Alfred (autocli + APIs oficiales + web_fetch de fuentes primarias)
----
-
 
 ## Metodología y fuentes
-- **Hacker News** front page: autocli hackernews top 25 (cross-check con hn.algolia.com front_page, 30 items — coincidencia total en el solapamiento).
-- **Lobsters** hot 10: autocli lobsters hot (snapshot 19:0x UTC). Nota: el fetch HTTP directo a lobste.rs/hottest.json devolvió un snapshot stale cacheado (CDN) — descartado, se usó autocli.
 - **Dev.to** top del día: API oficial (12 artículos, se listan 10).
 - **StackOverflow** hot: API oficial 2.3 (10 preguntas).
-- **Investigación de novedades:** web_search devolvió resultados genéricos en 4/6 queries (2 errores de proveedor) — se sustituyó por web_fetch directo a las fuentes primarias citadas (repo Qwen-SVG, blog Google, Trail of Bits, FortiGuard PSIRT, Chrome dev blog, repo iDroid, blog Cloudflare).
 
 ## 1. Titulares del día (señales fuertes)
 1. **orjson sin parche ante RCE — supply chain Python.** Trail of Bits y OpenAI encontraron, por separado, vulnerabilidades críticas en orjson: ejecución arbitraria de código al serializar datos no confiables y alteración de lo que la aplicación lee al parsear JSON no confiable. Ambos equipos demostraron code execution. **No hay release parcheada upstream** pese al outreach repetido. Alcance: ~3.000 paquetes dependen directamente, ~17.000 indirectamente, ~8M descargas/día. (Trail of Bits, 10-dic-2026; HN 150 pts)
@@ -31,7 +20,8 @@ generator: Alfred (autocli + APIs oficiales + web_fetch de fuentes primarias)
 ## 2. Análisis por dominio
 
 ### IA / ML
-- **Qwen-SVG (QwenLM)** — modelo multimodal enfocado a generación de SVG con alineación semántica; repo abierto + tech report PDF + blog (9-dic). Señal: la generación de gráficos vectoriales editables (no raster) sube de nivel.
+- **Qwen-SVG (QwenLM)** — modelo multimodal enfocado a generación de SVG con alineación semántica; repo abierto + tech report PDF + blog (9-dic).
+> **Por qué importa:** la generación de gráficos vectoriales editables (no raster) sube de nivel.
 - **Gemini Transcribe 1 / Transcribe Live 1 (Google, 10-dic)** — STT de alta precisión para voice agents en tiempo real, long-form audio y productos Google; primeros modelos Gemini Audio con naming nuevo. Refuerza la especialización de modelos por modalidad/tarea.
 - **AlphaFold Kinome (DeepMind)** — mapea el wiring interno de la célula (familia quinasa).
 - **Meta Universal Brain Model** — un único encoder para 5 dispositivos de neuroimagen, 113k horas (facebookresearch/universal-brain, open source).
@@ -69,7 +59,7 @@ generator: Alfred (autocli + APIs oficiales + web_fetch de fuentes primarias)
 
 ## 3. Tablas de fuentes primarias
 
-### Hacker News — front page (top 20 de 30; pts/comentarios al 19:00 UTC)
+### Hacker News — front page
 
 | # | Titular | Fuente | Pts | Com. |
 |---|---------|--------|-----|------|
@@ -95,20 +85,20 @@ generator: Alfred (autocli + APIs oficiales + web_fetch de fuentes primarias)
 | 20 | [OpenWrt: Changes to the Security Support Policy](https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000091.html) | lists.openwrt.org | 44 | 12 |
 | 21 | [CSS Wrapped 2026](https://developer.chrome.com/blog/css-wrapped-2026) | developer.chrome.com | 6 | 0 |
 
-### Lobsters — hot 10 (snapshot autocli)
+### Lobsters — hot 10
 
 | # | Titular | Pts | Com. | Enlace |
 |---|---------|-----|------|--------|
-| 1 | gefs: a good enough file system for Plan 9 | 67 |  | https://lobste.rs/s/gydqtq/gefs_good_enough_file_system_for_plan_9 |
-| 2 | Tufte CSS | 49 |  | https://lobste.rs/s/qoj66x/tufte_css |
-| 3 | scrapscript | 30 |  | https://lobste.rs/s/0ebyrc/scrapscript |
-| 4 | FOSS I Love: Local game streaming with Sunshine and Moonlight | 18 |  | https://lobste.rs/s/mp1erj/foss_i_love_local_game_streaming_with |
-| 5 | The Magic of Rails | 13 |  | https://lobste.rs/s/nyp7bo/magic_rails |
-| 6 | Trees Too Large to Count (Rust) | 13 |  | https://lewiscarson.com/posts/willow |
-| 7 | Probabilistic Filters By Example | 10 |  | https://bdupras.github.io/filter-tutorial/ |
-| 8 | Fine-grained backface culling | 4 |  | https://lobste.rs/s/smmkva/fine_grained_backface_culling |
-| 9 | Microsoft source-code annotation language (SAL) | 4 |  | https://lobste.rs/s/jmu8pp/microsoft_source_code_annotation |
-| 10 | How to upgrade Ubuntu but preserve your docker versioned application stack | 1 |  | https://lobste.rs/s/kie0bc/how_upgrade_ubuntu_preserve_your_docker |
+| 1 | gefs: a good enough file system for Plan 9 | 67 |  | [Lobsters](https://lobste.rs/s/gydqtq/gefs_good_enough_file_system_for_plan_9) |
+| 2 | Tufte CSS | 49 |  | [Lobsters](https://lobste.rs/s/qoj66x/tufte_css) |
+| 3 | scrapscript | 30 |  | [Lobsters](https://lobste.rs/s/0ebyrc/scrapscript) |
+| 4 | FOSS I Love: Local game streaming with Sunshine and Moonlight | 18 |  | [Lobsters](https://lobste.rs/s/mp1erj/foss_i_love_local_game_streaming_with) |
+| 5 | The Magic of Rails | 13 |  | [Lobsters](https://lobste.rs/s/nyp7bo/magic_rails) |
+| 6 | Trees Too Large to Count (Rust) | 13 |  | [lewiscarson.com](https://lewiscarson.com/posts/willow) |
+| 7 | Probabilistic Filters By Example | 10 |  | [bdupras.github.io](https://bdupras.github.io/filter-tutorial/) |
+| 8 | Fine-grained backface culling | 4 |  | [Lobsters](https://lobste.rs/s/smmkva/fine_grained_backface_culling) |
+| 9 | Microsoft source-code annotation language (SAL) | 4 |  | [Lobsters](https://lobste.rs/s/jmu8pp/microsoft_source_code_annotation) |
+| 10 | How to upgrade Ubuntu but preserve your docker versioned application stack | 1 |  | [Lobsters](https://lobste.rs/s/kie0bc/how_upgrade_ubuntu_preserve_your_docker) |
 
 ### Dev.to — top del día (10 de 12; reacciones/comentarios)
 
@@ -140,7 +130,7 @@ generator: Alfred (autocli + APIs oficiales + web_fetch de fuentes primarias)
 | 9 | In gitlab, how to add a todo to assignee when a merge request is approved | gitlab |
 | 10 | How can MutationObserver detect dynamically loaded elements? | javascript, dom |
 
-Señal SO de hoy: volumen de calidad mixta (varias con score negativo — 'hot' pondera actividad reciente). Interés móvil: iOS 26/UIKit y empaquetar web apps de Google AI Studio como APK.
+> **Por qué importa:** volumen de calidad mixta (varias con score negativo — 'hot' pondera actividad reciente). Interés móvil: iOS 26/UIKit y empaquetar web apps de Google AI Studio como APK.
 
 ## 4. Señales débiles a observar
 - Calidad emocional como métrica de voice AI (Cekura) — posible estándar de benchmark en 2027.

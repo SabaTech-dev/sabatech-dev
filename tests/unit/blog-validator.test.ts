@@ -135,7 +135,7 @@ test('heading-verified rule: [VERIFICADA] in a heading fails', () => {
   assert.equal(errorsFor(r, 'heading-verified').length, 1);
 });
 
-test('raw-url rule: bare urls fail, markdown links and inline code pass', () => {
+test('raw-url rule: bare urls fail, markdown links, inline code and fences pass', () => {
   const post = `---
 title: "Radar"
 description: "d"
@@ -144,15 +144,26 @@ pubDate: "2026-01-01"
 
 Véase [el anuncio](https://go.dev/blog/jsonv2) y el campo \`https://no-es-un-enlace\`.
 
+\`\`\`
+curl "https://api.example.com/v1?x=1"
+\`\`\`
+
 ## TL;DR
 - **Noticia** — [enlace](https://example.com)
 
 Cierre.
 `;
   const r = validatePost(post, { mode: 'new' }) as Result;
-  // strict mode: even inline-code urls are flagged, but markdown links are not
-  assert.equal(errorsFor(r, 'raw-url').length, 1, JSON.stringify(errorsFor(r, 'raw-url')));
-  assert.ok(errorsFor(r, 'raw-url')[0].message.includes('no-es-un-enlace'));
+  assert.equal(errorsFor(r, 'raw-url').length, 0, JSON.stringify(errorsFor(r, 'raw-url')));
+});
+
+test('raw-url rule: a bare url outside code still fails', () => {
+  const post = VALID_STRICT.replace(
+    'Detalle técnico con números y versiones concretas.',
+    'La fuente: https://seclists.org/oss-sec/2026/q4/1214',
+  );
+  const r = validatePost(post, { mode: 'new' }) as Result;
+  assert.equal(errorsFor(r, 'raw-url').length, 1);
 });
 
 test('raw-url rule: urls inside markdown link destinations are not flagged', () => {

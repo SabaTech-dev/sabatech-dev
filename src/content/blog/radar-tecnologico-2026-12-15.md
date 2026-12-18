@@ -1,16 +1,14 @@
 ---
-title: "Radar Tecnológico — 15 de diciembre de 2026: Resumen ejecutivo"
+title: "Radar Tecnológico: OpenAI lanza Skydive"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 15 de diciembre de 2026."
 pubDate: "2026-12-15"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
-**Fuentes:** Hacker News (top 25) · Lobsters (hot 10) · Dev.to (top 10) · StackOverflow API (hot 10) · verificación directa de fuentes primarias (web_fetch).
-**Generado:** 2026-12-15 20:00 Europe/Madrid · Cron `c1876a2d` (Tech Radar Diario)
 
 ---
 
-## Resumen ejecutivo
+## TL;DR
 
 1. **OpenAI lanza Skydive** — interfaz agéntica de computer-use en el desktop de ChatGPT (macOS): convierte palabras en acciones a velocidad >10× el computer-use anterior, con overlay visual y control por voz. El tema del día (1.640 pts / 1.416 comentarios en HN).
 2. **GPT-6.3 Astra (GA hace ~48h)** sorprende en generación de video 2D/3D y modelado — sin modelo de video propio: lo hace **generando código** + el modelo de imágenes estático (Sora fue retirado a comienzos de año). Patrón "code-as-renderer" a observar.
@@ -21,7 +19,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 ---
 
-## 🤖 IA & Agentes
+## IA & Agentes
 
 ### OpenAI Skydive — el computer-use que se ve y se guía en vivo
 - **Fuente primaria verificada:** [openai.com/index/meet-skydive](https://openai.com/index/meet-skydive/)
@@ -58,7 +56,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 ---
 
-## 🛠 Lenguajes & Runtimes
+## Lenguajes & Runtimes
 
 ### Go: "Contributions in the LLM Era" (blog oficial)
 - **Fuente primaria verificada:** [go.dev/blog/llm-era](https://go.dev/blog/llm-era)
@@ -78,7 +76,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 ---
 
-## ☁️ Infra & Cloud
+## Infra & Cloud
 
 ### Fly.io Sprites 2 — rebuild completo
 - **Fuente primaria verificada:** [docs.fly.io/sprites/sprites-2/overview](https://docs.fly.io/sprites/sprites-2/overview)
@@ -90,21 +88,21 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
   - Discos **durables vs efímeros**, Sprites **always-on**, **automations programadas** (despierta → ejecuta → duerme)
   - **SSH como control plane** (sin CLI: shells, SCP, rsync, Git con tu SSH actual)
   - **Tokens con scope** corta-vida por agente/cliente + **egress policies** estrictas por Sprite
-- Lectura: plataforma "agent-native" — APIs pensadas para que agentes efímeros con tokens con scope construyan sobre ella. Competencia directa del modelo Firecracker/E2B para sandboxes de agentes.
+> **Por qué importa:** plataforma "agent-native" — APIs pensadas para que agentes efímeros con tokens con scope construyan sobre ella. Competencia directa del modelo Firecracker/E2B para sandboxes de agentes.
 
 ### ¿El fin de VirtualBox?
 - Lobsters ([73 pts](https://lobste.rs/s/wmzyo6/apparent_end_road_for_oracle_virtualbox)): señales de fin de camino para Oracle VirtualBox. Si se confirma, migración natural hacia KVM/QEMU, Multipass o Lima para entornos locales.
 
 ---
 
-## 🗄 Bases de datos
+## Bases de datos
 
 ### Kyber — reactividad in-database para Postgres
 - [kybersql.com/whitepaper](https://kybersql.com/whitepaper): motor de reactividad **dentro** de la base para live queries en Postgres (push de cambios sin capa externa de pub/sub). Espacio a vigilar frente a ElectricSQL/Supabase Realtime.
 
 ---
 
-## 🔐 Seguridad
+## Seguridad
 
 ### iOS zero-day publicado por el investigador
 - [github.com/lostfnm/hotd0g](https://github.com/lostfnm/hotd0g) (vía edent): el investigador publica el exploit tras **no recibir respuesta de Apple**. HN: **869 pts / 408 comentarios** — debate sobre disclosure timelines. Patch guidance: pendiente de advisory de Apple.
@@ -114,7 +112,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 ---
 
-## 👥 Comunidad & Cultura dev
+## Comunidad & Cultura dev
 
 - **"How do I stop getting dumber"** (Ask HN, 294 pts / 247 comentarios): ansiedad por la dependencia de IA — contrapunto humano al boom de agentes.
 - **"¿Usas las tools vibecoded de tus compañeros?"** (Ask HN): la deuda técnica del vibe-coding entra en el día a día de los equipos.
@@ -122,9 +120,10 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 - MNT Research publica su **AI Policy** para contribuciones (Lobsters, practices) — los proyectos empiezan a formalizar políticas ante la ola LLM (alineado con el post de Go).
 - Strands Agents + Gemma 4 en 4 GB y el **AWS emulator compilado a WebAssembly** (Dev.to, [aws](https://dev.to/aws/how-i-compiled-aws-emulator-to-webassembly-for-in-browser-aws-workshops-2em5)): workshops de AWS 100% in-browser sin consola real.
 
-## 📊 StackOverflow (hot, vía API oficial)
+## StackOverflow (hot, vía API oficial)
 
-Tráfico mayormente operativo (Python loops, Jackson enum serialization, Handlebars, CSS selectors, JSX emit). Sin señales de adopción nuevas dignas de radar esta jornada; los dos hot con tracción (233 vistas) son meta-preguntas cerradas. Señal negativa útil: el hot de SO sigue dominado por debugging clásico, no por integración IA.
+Tráfico mayormente operativo (Python loops, Jackson enum serialization, Handlebars, CSS selectors, JSX emit). Sin señales de adopción nuevas dignas de radar esta jornada; los dos hot con tracción (233 vistas) son meta-preguntas cerradas.
+> **Por qué importa:** el hot de SO sigue dominado por debugging clásico, no por integración IA.
 
 ---
 

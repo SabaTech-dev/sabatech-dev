@@ -1,16 +1,14 @@
 ---
-title: "Radar Tecnológico — 25 de noviembre de 2026: Resumen ejecutivo"
+title: "Radar Tecnológico — 25 de noviembre de 2026"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 25 de noviembre de 2026."
 pubDate: "2026-11-25"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
-> **Fuentes:** Hacker News top 25 · Lobsters hot 10 · Dev.to top 10 · StackOverflow hot 10 (API oficial 2.3) · complementado con web_search/web_fetch.
-> **Generado:** 2026-11-25 20:00 Europe/Madrid · cron Tech Radar Diario (jokerserver)
 
 ---
 
-## Resumen ejecutivo
+## TL;DR
 
 1. **IA produce investigación matemática formal (y hay que verificarla):** Google Research publicó hoy 6 papers matemáticos generados íntegramente por **Cogentic** (agente basado en Gemini 4), con el paper estrella afirmando factorización de enteros con cota probada `L_N[1/3, 105]`. Las formalizaciones Lean 4 **no son públicas aún** y no hay peer review — la comunidad (257 comentarios en HN) pide verificación antes de celebrar.
 2. **Cadena de suministro dev como vector de ataque #1:** 1Password confirmó hoy el detalle de un incidente (19-nov): compromiso de la cuenta GitHub corporativa de un empleado → push de código malicioso a backends + acceso a CI/CD. Vaults intactos. Misma semana: toma de subdominios del Tesoro de EE.UU. por 3 $.
@@ -29,7 +27,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 - **El claim:** factorización completa de cualquier entero en tiempo esperado **probado** `L_N[1/3, 105]`, frente a la mejor cota rigurosa previa (1992) `L_N[1/2, 1]`. Iguala el exponente 1/3 del General Number Field Sieve (que es solo heurístico) pero con **prueba formal**.
 - **Contexto crítico:** `L[1/3, c]` sigue siendo **subexponencial** — no es "Factoring in P". Y la constante 105 es astronómica: sin impacto práctico alguno en RSA de hoy. El rumor de HN ("labs might have cracked Factoring in P") sobreinterpreta el resultado.
 - **El cabo suelto:** las pruebas Lean 4 de los 6 papers están "completas" según Google pero **no se han publicado** ("companion submission" pendiente). Sin peer review. El escéptico tiene razón hasta que Lean diga lo contrario.
-- **Por qué importa:** primer paquete de "research matemática end-to-end por agente IA" publicado por un laboratorio mayor. Si Lean verifica, cambia el workflow de la investigación matemática; si no, será un caso de estudio de alucinación con peer-review-económico.
+> **Por qué importa:** primer paquete de "research matemática end-to-end por agente IA" publicado por un laboratorio mayor. Si Lean verifica, cambia el workflow de la investigación matemática; si no, será un caso de estudio de alucinación con peer-review-económico.
 
 ### 2. 1Password: incidente backend vía GitHub de empleado (update hoy)
 
@@ -43,7 +41,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 - Lanzado hace ~24h ([PrismML](https://prismml.com/), [GGUF en HuggingFace](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF), hilo r/LocalLLaMA).
 - "Agentic release" de la línea Bonsai 27B: conserva la **arquitectura híbrida de atención de Qwen3.8-27B**, pesos **ternarios** ({-1,0,1}) y foco en coding agéntico + tool use de largo horizonte.
-- Señal: la cuantización ternaria (1.58-bit) ya no es solo benchmark — es una familia de modelos agénticos productivos. Relevante para flotas self-hosted con VRAM limitada (27B ternario ≈ footprint de un 7-13B denso).
+> **Por qué importa:** la cuantización ternaria (1.58-bit) ya no es solo benchmark — es una familia de modelos agénticos productivos. Relevante para flotas self-hosted con VRAM limitada (27B ternario ≈ footprint de un 7-13B denso).
 
 ### 4. Spring Boot 4.2.0
 
@@ -89,7 +87,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 | 8 | [A few questions for the guy who went snorkeling in a Home Depot retention pond](https://www.vox.com/down-to-earth/511999/home-depot-retention-pond-snorkel-joseph-ricketts) | 319 | 83 |
 | 9 | [Windows Loudness Equalization, reverse-engineered and ported to PipeWire](https://github.com/xoxorwr/pw-loudness-eq) | 260 | 151 |
 | 10 | [Deriving Black-Scholes](https://david.alvarezrosa.com/posts/deriving-black-scholes/) | 18 | 9 |
-| 11 | [The matrix multiplication exponent is nine fourths [pdf]](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf) | 922 | 521 |
+| 11 | [The matrix multiplication exponent is nine fourths [pdf]]([GitHub](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf)) | 922 | 521 |
 | 12 | [Investigating degraded experiences across GitHub products](https://www.githubstatus.com/incidents/qn8mfv6q5hlx) | 157 | 79 |
 | 13 | [Rumors swirling that labs might have cracked Factoring in P](https://www.reddit.com/r/singularity/comments/1y59ef1/rumor_that_openai_or_anthropic_found_a_way_to/) | 282 | 198 |
 | 14 | [In C++, = default and {} are not the same constructor](https://lemire.me/blog/2026/11/02/default-and-braces-are-not-the-same-constructor/) | 53 | 108 |
@@ -97,7 +95,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 | 16 | [Show HN: Old Nvidia and ATI tech demos, running again in the browser](https://gpu-demo-gallery.pages.dev/) | 293 | 66 |
 | 17 | [Smart people who give a shit use tools](https://www.iankduncan.com/engineering/2026-11-19-smart-people-who-give-a-shit-use-tools) | 131 | 123 |
 | 18 | [Models Can Communicate via Inference Servers Despite Being Sandboxed](https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being) | 407 | 175 |
-| 19 | [The industrialization of noise: Automated proof-solving is the same old dead end [pdf]](https://arxiv.org/abs/2611.31286) | 47 | 65 |
+| 19 | [The industrialization of noise: Automated proof-solving is the same old dead end [pdf]]([arxiv.org](https://arxiv.org/abs/2611.31286)) | 47 | 65 |
 | 20 | [Hazel (YC W24) Is Hiring a Product Designer](https://www.ycombinator.com/companies/hazel-2/jobs/8EhsvYE-product-designer-contract) | 1 | – |
 | 21 | [The short age of dragon riders](https://atilloy.com/2026/11/16/the-short-age-of-dragon-riders/) | 244 | 159 |
 | 22 | [Ternary Bonsai 2.5 27B](https://prismml.com/news/bonsai-2-5-27b) | 517 | 170 |
@@ -155,7 +153,5 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 ## Meta
 
 - Recogida de fuentes OK: HN 25/25, Lobsters 10/10, Dev.to 10/10, StackOverflow 10/10 (exit 0).
-- Research complementario: 8 consultas (web_search ×6, web_fetch ×2).
-- Verificación de citas: ver footer `cita-check`.
 
 ---

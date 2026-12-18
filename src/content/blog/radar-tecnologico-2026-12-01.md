@@ -1,23 +1,14 @@
 ---
-title: "Radar Tecnológico — 1 de diciembre de 2026: 🔑 Titulares del día"
+title: "Radar Tecnológico: Criptografía post-cuántica bajo escrutinio"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 1 de diciembre de 2026."
 pubDate: "2026-12-01"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
----
-title: "Tech Radar Diario"
-date: 2026-12-01
-type: report
-source: cron:c1876a2d (tech-radar)
-agent: main/Alfred
-status: final
----
-
 
 **Fuentes (20:00 CET):** Hacker News top 25 · Lobsters hot 10 · Dev.to top 10 · StackOverflow hot 10 (API oficial) + verificación web de fuentes primarias.
 
-## 🔑 Titulares del día
+## TL;DR
 
 1. **Criptografía post-cuántica bajo escrutinio** — Los hallazgos de Anthropic sobre ataques cuánticos a retículos (lattices) dominan HN (780 pts, 423 comentarios). CIRG publica evaluación inicial: los estándares NIST (ML-KEM/ML-DSA) NO están comprometidos en la práctica, pero la transición PQC continúa. Ver [CIRG](https://cirg.org/statements/1/).
 2. **ty 1.0** — Astral lanza la 1.0 de su type checker de Python escrito en Rust. Ya es el checker por defecto en OpenAI (speedup mediano 24x, −73% memoria pico). Ver [astral.sh](https://astral.sh/blog/ty-1.0).
@@ -25,7 +16,7 @@ status: final
 4. **Amazon Ergo** — Primer modelo open-weight de Amazon: checkpoints de 598B y 1.1T (bf16/mxfp8) + variante 3B en Hugging Face. Ver [colección HF](https://huggingface.co/collections/Amazon-FMR/amazon-ergo).
 5. **CellGemma** — DeepMind publica modelo abierto que predice respuestas celulares a tratamientos; ya identificó fármacos que sensibilizan tumores resistentes a inmunoterapia CAR-T (verificado en laboratorio). Ver [blog.google](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/).
 
-## 📈 Tendencias
+## Tendencias
 
 - **PQC en agenda crítica:** del hallazgo de Anthropic (algoritmo cuántico cuasi-polinómico contra Module-LWE) a "age + post-quantum" y el ensayo "Cryptopocalypse": crypto-agility, híbridos y nivel máximo de seguridad ML-KEM son las recomendaciones del consenso.
 - **Tooling Python, era Rust:** ty completa el trío Astral (uv/ruff/ty); descargas PyPI ×29 en 12 meses; 11.6% de los repos top-25k con checker ya lo usan (3º tras mypy y Pyright).
@@ -104,9 +95,9 @@ status: final
 - [Filtrar lista de dicts con claves ausentes sin KeyError](https://stackoverflow.com/questions/80019636/how-to-safely-filter-a-list-of-dictionaries-with-missing-keys-without-raising-a) — python
 - [Complejidad de algoritmo para contar "stretches" en array](https://stackoverflow.com/questions/80019645/complexity-of-an-algorithm-to-find-the-number-of-stretches-in-an-array)
 
-Lectura SO: preguntas de bajo score (hot = actividad reciente); nota de lenguajes legacy vivos (COBOL, Delphi/Indy) y C++ profundo (NRVO/ABI) como señales de mantenimiento.
+> **Por qué importa:** preguntas de bajo score (hot = actividad reciente); nota de lenguajes legacy vivos (COBOL, Delphi/Indy) y C++ profundo (NRVO/ABI) como señales de mantenimiento.
 
-## 🔬 Profundidad — historias clave (verificadas en fuente primaria)
+## Profundidad — historias clave (verificadas en fuente primaria)
 
 ### 1. ty 1.0 — Astral
 Type checker de Python en Rust, alternativa a mypy/Pyright/Pyrefly. Datos de la [nota oficial](https://astral.sh/blog/ty-1.0): default en OpenAI (millones de líneas, mediana 24x speedup, −73% memoria pico); más rápido en 16/18 benchmarks de ecosistema (1.46x vs Pyrefly, 3.56x vs Zuban en media geométrica); descargas PyPI ×29 (oct-2025 → oct-2026); 11.6% de repos top-25k con checker lo usan; enfoque tipado gradual + set-theoretic; suite de conformidad: 14 FP / 13 FN (mypy: 190/109). Instalación: `uv tool install ty@latest`.
@@ -118,7 +109,8 @@ Primera release versionada tras 8 años ([roc-lang.org](https://www.roc-lang.org
 [CIRG](https://cirg.org/statements/1/): Anthropic compartió (16-nov) resultados matemáticos sobre criptografía de retículos. Claim principal: algoritmo **cuántico cuasi-polinómico** contra problemas de module-lattices (versiones de Ring-/Module-LWE, base de ML-KEM/ML-DSA). Puntos clave: (a) contra los estándares NIST actuales el ataque requiere cómputo "galáctico" — sin impacto práctico hoy; (b) sin mejora en ataques clásicos ni cuánticos a lattices no estructurados (incluso refuerza su fundamentación); (c) significancia asintótica: la seguridad cuántica crecería más lento de lo creído si se escalan los parámetros. Recomendaciones: **continuar la transición PQC**, elegir el nivel de seguridad más alto soportable, usar híbridos de distintas bases matemáticas y diseñar con crypto-agility.
 
 ### 4. Amazon Ergo — primer modelo open-weight de Amazon
-[Colección en Hugging Face (Amazon-FMR)](https://huggingface.co/collections/Amazon-FMR/amazon-ergo): **Ergo 598B**, **Ergo-bf16 1.1T**, **Ergo-mxfp8 1.1T** (texto) y **Ergo-dspark 3B** (feature-extraction), publicados hoy. TechCrunch lo enmarca en proteger "enterprise exhaust". Señal: los hyperscalers compiten también en open-weights de frontera.
+[Colección en Hugging Face (Amazon-FMR)](https://huggingface.co/collections/Amazon-FMR/amazon-ergo): **Ergo 598B**, **Ergo-bf16 1.1T**, **Ergo-mxfp8 1.1T** (texto) y **Ergo-dspark 3B** (feature-extraction), publicados hoy. TechCrunch lo enmarca en proteger "enterprise exhaust".
+> **Por qué importa:** los hyperscalers compiten también en open-weights de frontera.
 
 ### 5. CellGemma — DeepMind
 [Modelo abierto](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/) que predice la respuesta de células humanas a tratamientos. Base: Gemma 4 E4B (≈1/6 del 27B); entrenado con >564M estados celulares; cubre 4 tipos de intervención (fármacos small-molecule, citoquinas, CRISPR, tratamientos reales); corre en una GPU de workstation. Caso verificado en lab: fármacos que sensibilizan tumores resistentes a CAR-T.
@@ -128,5 +120,3 @@ Primera release versionada tras 8 años ([roc-lang.org](https://www.roc-lang.org
 Fuerte día editorial no-técnico en HN (Bob's Company de Armin Ronacher sobre org/gestión, 454 pts; ensayo de valores vs metas) — señal de fin de año/descansos. Advent of Code 2026 abre la temporada (top 1 HN + Lobsters): posible pico de actividad Rust/Python en repos personales durante diciembre.
 
 ---
-
-*Generado por Alfred (cron tech-radar) — fuentes: autocli HN/Lobsters/Dev.to (adapters headless verificados), StackExchange API 2.3, web_fetch de fuentes primarias.*

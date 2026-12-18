@@ -1,27 +1,28 @@
 ---
-title: "Radar Tecnológico — 20 de noviembre de 2026: Resumen ejecutivo"
+title: "Radar Tecnológico — 20 de noviembre de 2026"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 20 de noviembre de 2026."
 pubDate: "2026-11-20"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
-> Generado 20:00 Europe/Madrid · Fuentes: [Hacker News](https://news.ycombinator.com) top 25 · [Lobsters](https://lobste.rs) hot 10 · [Dev.to](https://dev.to) top 10 · [StackOverflow](https://stackoverflow.com) hot 10 (API oficial)
 
-## Resumen ejecutivo
+>Fuentes: [Hacker News](https://news.ycombinator.com) top 25 · [Lobsters](https://lobste.rs) hot 10 · [Dev.to](https://dev.to) top 10 · [StackOverflow](https://stackoverflow.com) hot 10 (API oficial)
+
+## TL;DR
 
 1. **Jornada matemática excepcional:** portada de HN dominada por la reclamación de demostración de la Hipótesis Generalizada de Riemann (GRH) por Levent Alpöge (1.762 pts), con reacción inmediata de Terry Tao conectándola con singularidades de Euler/Navier-Stokes, blow-up finito de Buckmaster y una reclamación paralela de Masullo. Cuatro hilos de matemática dura el mismo día = evento raro.
 2. **IA diseña hardware y se reescribe:** Frostbite (arquitectura CPU descubierta, diseñada y verificada por IA, 516 pts) + "Language Models Can Rewrite Their Own Weights" (arXiv 2611.21885) + chip de inferencia vibe-coded — la frontera IA→hardware y self-modificación avanza.
 3. **Termómetro económico IA en rojo:** acciones de Anthropic caen tras su IPO y el Nasdaq borra las ganancias de 2026 — primera corrección seria del ciclo IA en las fuentes del día.
 4. **Jujutsu (jj) consolida tracción:** dos posts en Lobsters (jj-musubi live sync + primer) — el VCS de Google gana terreno frente a git en la comunidad de sistemas.
 
-## 🔥 Titular del día: matemáticas en ebullición
+## Titular del día: matemáticas en ebullición
 
 - [Levent Alpöge claims proof of the Generalized Riemann Hypothesis (PDF)](https://alpo.ge/remark.pdf) — 1.762 pts / 1.205 comentarios. Reclamación de demostración de GRH; **sin revisión por pares aún**, tratar como claim no verificado.
 - [Unforced Euler Singularity, Unforced Navier-Stokes Singularity, and the GRH — Terry Tao](https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/) — conecta su programa de singularidades no forzadas con la GRH el mismo día (verificado: HTTP 200).
 - [Finite-time blow-up for the Navier–Stokes equations — Buckmaster](https://github.com/tristanbuckmaster/navier-stokes/) — 157 pts. Avance sobre el problema del milenio.
 - [Hurried Announcement: Alessandro Masullo GRH](https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/) — 84 pts. Reacción/reclamación alternativa rápida; indica que el tema está caliente en la comunidad matemática.
 
-**Lectura:** la comunidad está diseccionando en tiempo real reclamaciones no revisadas. Para ingeniería el impacto es 0, pero es la señal de métrica-intensidad más alta del día.
+> **Por qué importa:** la comunidad está diseccionando en tiempo real reclamaciones no revisadas. Para ingeniería el impacto es 0, pero es la señal de métrica-intensidad más alta del día.
 
 ## Tendencias
 
@@ -64,7 +65,7 @@ Día tranquilo, consultas prácticas sin señal de tendencia fuerte: interfaces 
 
 ### Hacker News — top 25 (20-11-2026)
 
-1. [Levent Alpöge claims proof of the Generalized Riemann Hypothesis [pdf]](https://alpo.ge/remark.pdf) — 1762 pts, 1205 comentarios
+1. [Levent Alpöge claims proof of the Generalized Riemann Hypothesis [pdf]]([alpo.ge](https://alpo.ge/remark.pdf)) — 1762 pts, 1205 comentarios
 2. [Vibecoding an Inference Chip](https://ankitg.me/blog/vibecoding-inference-chip/) — 13 pts, 0 comentarios
 3. [We promoted developers into architects without informing them](https://manidoraisamy.com/developer-to-architect.html) — 32 pts, 8 comentarios
 4. [Finite-time blow-up for the Navier–Stokes equations](https://github.com/tristanbuckmaster/navier-stokes/) — 157 pts, 44 comentarios
