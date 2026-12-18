@@ -13,7 +13,7 @@ sources: [hackernews(top25), lobsters(hot10), devto(top10), stackoverflow(hot10)
 generated: 2026-11-04T20:00+01:00
 ---
 
-# 📡 Tech Radar — 4 de noviembre de 2026
+## 📡 Tech Radar — 4 de noviembre de 2026
 
 ## Resumen ejecutivo (movimientos del día)
 
