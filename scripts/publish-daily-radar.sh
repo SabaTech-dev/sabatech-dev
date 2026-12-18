@@ -145,7 +145,11 @@ if [ "${PUBLISH_MODE:-direct}" = "pr" ]; then
   exit 0
 fi
 
-git pull --rebase origin main >>/dev/null 2>&1 || true
+git pull --rebase origin main >>/dev/null 2>&1 || {
+  git rebase --abort 2>/dev/null || true
+  echo "ERROR: git pull --rebase origin main falló (¿conflicto?); rebase abortado, resuelve a mano y relanza"
+  exit 5
+}
 git add "src/content/blog/$SLUG.md"
 if git diff --cached --quiet; then
   echo "SKIP: sin cambios que commitear"
