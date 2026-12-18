@@ -1,6 +1,6 @@
 import { getCollection } from "astro:content";
 
-const SITE = "https://sabatech.dev";
+const SITE = "https://www.sabatech.dev";
 
 export async function GET({ site }) {
   const posts = (await getCollection("blog", ({ data }) => !data.draft))

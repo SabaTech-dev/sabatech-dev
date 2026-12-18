@@ -1,6 +1,6 @@
 import { getCollection } from "astro:content";
 
-const SITE = "https://sabatech.dev";
+const SITE = "https://www.sabatech.dev";
 
 const pages = [
   ["QA Framework", "/qa-framework", "The first QA framework built for AI-assisted development: automated E2E testing, quality gates and agentic test generation."],

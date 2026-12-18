@@ -21,7 +21,7 @@ const {
   jsonLd,
 } = Astro.props;
 
-const siteUrl = "https://sabatech.dev";
+const siteUrl = "https://www.sabatech.dev";
 const canonical = canonicalUrl || new URL(Astro.url.pathname, siteUrl).href;
 const ogImageUrl = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}`;
 
