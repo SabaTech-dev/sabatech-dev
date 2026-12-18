@@ -100,25 +100,47 @@ const MEDIA_NAMES = {
 };
 
 // Internal metadata that must never reach the blog
-// (docs/blog/radar-post-template.md §2 rule 8).
+// (docs/blog/radar-post-template.md §2 rule 8; expanded per security audit M3).
 const METADATA_LINE_PATTERNS = [
   /^\s*(?:>\s*)?[*_]{0,2}\s*Generado\b/i,
   /\bautocli\b/i,
+  /\bjokerserver\b/i,
   /\bHost:\s*[*_]*\s*jokerserver/i,
   /\bcita-check\b/i,
   /\bweb_fetch\b/i,
   /\bweb_search\b/i,
-  /\bcron [`'"]?tech-radar\b/i,
+  /\bcron [ \t]*[`'"]?tech[ -]radar/i,
+  /\bcron\b[^.]{0,60}\b[0-9a-f]{6,}\b/i,
   /^\s*(?:date|type|cron|sources?|generated)\s*:/,
   /^\s*#{1,6}\s+.*\([^)]*\d{1,2}:\d{2}[^)]*\)/, // headings with capture timestamps
+  {
+    re: /^\s*[-*+]\s+\**(?:relevancia (?:local|interna)|lectura para (?:nuestra )?flota)\b[^:]*:/i,
+  },
+  {
+    re: /(?:litellm|producci[óo]n|\bprod\b|flota|puerta)[^.)]*(?::8009|:8002|:4000)|(?::8009|:8002|:4000)[^.)]*(?:litellm|producci[óo]n|\bprod\b|flota|puerta)/i,
+  },
 ];
+
+// Sentences carrying internal ports or the internal hostname are infrastructure
+// notes, not news: they get scrubbed out of lines that also carry news content.
+const INTERNAL_SENTENCE_RE = /jokerserver|(?::8009|:8002|:4000)/i;
+const INTERNAL_CONTEXT_RE = /(?:litellm|producci[óo]n|\bprod\b|flota|puerta|nuestra)/i;
+
+// Internal-analysis sections removed whole (audit M3): they are notes about the
+// owner's infrastructure, not third-party news.
+const INTERNAL_SECTION_RE = /(?:relevancia interna|relevancia local|implicaciones para (?:la )?flota|notas operativas|recomendaciones accionables)/i;
 
 // Internal process sections the publisher already cuts from raw reports
 // (see scripts/publish-daily-radar.sh) — removed here for the historical archive.
 const SECTION_CUT_RE = /^(?:##\s+cita-check|📄 Reporte completo)[\s\S]*$/m;
 
 export function isInternalMetadataLine(line) {
-  return METADATA_LINE_PATTERNS.some((re) => re.test(line));
+  return METADATA_LINE_PATTERNS.some((p) => (p instanceof RegExp ? p : p.re).test(line));
+}
+
+/** True for a heading line that opens an internal infrastructure section. */
+export function isInternalSectionHeading(line) {
+  return isHeading(line) && INTERNAL_SECTION_RE.test(cleanHeading(line));
 }
 
 function hasUrl(line) {
@@ -226,6 +248,29 @@ function scrubLine(line) {
   line = line.replace(/\*{0,2}\s*Generado\b[^·—]*[·—]\s*/i, '');
   line = line.replace(/[·—|]\s*\**Host:\**\s*jokerserver\s*/gi, '');
   return line;
+}
+
+/** Scrubs internal infrastructure sentences (ports, jokerserver) from a line,
+ * keeping news content and original separators. Returns the line untouched
+ * when nothing is dropped. */
+function scrubInternalSentences(line) {
+  const pieces = line.split(/((?:[.!?…]["»”)]*)\s+|\s+—\s+)/);
+  let out = '';
+  let dropped = false;
+  let pendingSep = '';
+  for (let i = 0; i < pieces.length; i += 2) {
+    const content = pieces[i];
+    const sep = pieces[i + 1] ?? '';
+    if (INTERNAL_SENTENCE_RE.test(content)) {
+      dropped = true;
+      pendingSep = '';
+      continue;
+    }
+    out += pendingSep + content;
+    pendingSep = sep;
+  }
+  if (!dropped) return line;
+  return out.replace(/\s{2,}/g, ' ').trim();
 }
 
 function isFenceMarker(line) {
@@ -342,6 +387,7 @@ export function transformBody(body) {
   let fence = false;
   let h2Seen = false;
   let previousBlank = false;
+  let skipHeadingLevel = null;
 
   for (const raw of lines) {
     let line = raw;
@@ -359,6 +405,17 @@ export function transformBody(body) {
     // leading blank lines (left by removals) never survive the output
     if (out.length === 0 && line.trim() === '') continue;
 
+    // inside a removed internal section: skip until a heading of the same or
+    // higher level ends the section (audit M3)
+    if (skipHeadingLevel !== null) {
+      const h = /^(#{1,6})\s/.exec(line);
+      if (h && h[1].length <= skipHeadingLevel) {
+        skipHeadingLevel = null; // re-join the pipeline on this heading
+      } else {
+        continue;
+      }
+    }
+
     // a horizontal rule as first body element (or doubled) confuses the page
     // render: Astro swallows everything up to the next `---` after frontmatter
     if (/^---\s*$/.test(line)) {
@@ -369,7 +426,7 @@ export function transformBody(body) {
     // 6. body H1 removal (the page template renders the H1)
     if (/^#\s/.test(line)) continue;
 
-    // headings: clean, and rename the headlines block to TL;DR
+    // headings: clean, rename the headlines block to TL;DR, drop internal sections
     if (isHeading(line)) {
       const level = /^#{1,6}/.exec(line)[0];
       const cleaned = cleanHeading(line);
@@ -381,10 +438,21 @@ export function transformBody(body) {
           continue;
         }
       }
+      if (INTERNAL_SECTION_RE.test(cleaned)) {
+        skipHeadingLevel = level.length;
+        continue;
+      }
       const text = cleaned || line.replace(/^#{1,6}\s+/, '');
       out.push(`${level} ${text}`.trimEnd());
       previousBlank = false;
       continue;
+    }
+
+    // 5b. internal infrastructure sentences inside content lines (ports,
+    // jokerserver) are scrubbed sentence-wise so news figures and urls survive
+    if (INTERNAL_SENTENCE_RE.test(line) && INTERNAL_CONTEXT_RE.test(line) && !line.startsWith('|')) {
+      line = scrubInternalSentences(line);
+      if (!line.trim()) continue;
     }
 
     // 5. internal metadata: drop the line, or scrub it when it carries URLs

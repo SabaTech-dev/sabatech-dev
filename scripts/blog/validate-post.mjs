@@ -17,17 +17,31 @@ const WALL_MAX_CHARS = 300;
 const TLDR_MAX_ITEMS = 6;
 
 // Internal metadata that must never appear in a published post
-// (source: docs/blog/radar-post-template.md, rule "sin metadatos internos").
+// (source: docs/blog/radar-post-template.md, rule "sin metadatos internos";
+// expanded per security audit M3).
 const INTERNAL_METADATA_PATTERNS = [
   { re: /autocli/i, label: 'autocli' },
-  { re: /\bHost:\s*[*_]*\s*jokerserver/i, label: 'Host interno (jokerserver)' },
+  { re: /jokerserver/i, label: 'Host interno (jokerserver)' },
   { re: /^#{1,6}\s+cita-check/i, label: 'sección cita-check' },
   { re: /verificados con cita-check/i, label: 'cita-check' },
   { re: /ver footer [`'"]?cita-check/i, label: 'cita-check' },
   { re: /\bweb_fetch\b/i, label: 'web_fetch' },
   { re: /\bweb_search\b/i, label: 'web_search' },
   { re: /^\s*(?:>\s*)?[*_]{0,2}\s*Generado\b/i, label: 'línea "Generado…"' },
-  { re: /\bcron [`'"]?tech-radar/i, label: 'nombre del cron interno' },
+  { re: /\bcron [ \t]*[`'"]?tech[ -]radar/i, label: 'nombre del cron interno' },
+  { re: /\bcron\b[^.]{0,60}\b[0-9a-f]{6,}\b/i, label: 'identificador hexadecimal de cron' },
+  {
+    re: /(?:litellm|producci[óo]n|\bprod\b|flota|puerta)[^.)]*(?::8009|:8002|:4000)|(?::8009|:8002|:4000)[^.)]*(?:litellm|producci[óo]n|\bprod\b|flota|puerta)/i,
+    label: 'puertos internos (:8009/:8002/:4000)',
+  },
+  {
+    re: /^#{1,6}\s+.*(?:relevancia interna|relevancia local|implicaciones para (?:la )?flota|notas operativas|recomendaciones accionables)/i,
+    label: 'sección interna (flota/operaciones)',
+  },
+  {
+    re: /^\s*[-*+]\s+\**(?:relevancia (?:local|interna)|lectura para (?:nuestra )?flota)\b[^:]*:/i,
+    label: 'rótulo de viñeta interno',
+  },
 ];
 
 function lineLength(text) {

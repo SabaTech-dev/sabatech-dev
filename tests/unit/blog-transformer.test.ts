@@ -12,6 +12,7 @@ import {
   linkifyLine,
   formatDateEs,
   isInternalMetadataLine,
+  isInternalSectionHeading,
 } from '../../scripts/blog/transform-archive.mjs';
 
 const BLOG_DIR = join(import.meta.dirname, '..', '..', 'src', 'content', 'blog');
@@ -70,11 +71,22 @@ function digitsOf(text: string): string[] {
 }
 
 function digitsOutsideMetadata(text: string): string[] {
-  return text
-    .split('\n')
-    .filter((l: string) => !isInternalMetadataLine(l))
-    .join('\n')
-    .match(/\d+(?:[.,:]\d+)*/g) ?? [];
+  const lines = text.split('\n');
+  const kept: string[] = [];
+  let skip: number | null = null;
+  for (const line of lines) {
+    if (skip !== null) {
+      const h = /^(#{1,6})\s/.exec(line);
+      if (h && h[1].length <= (skip as number)) skip = null;
+      else continue;
+    }
+    if (isInternalSectionHeading(line)) {
+      skip = (/^(#{1,6})/.exec(line) as RegExpMatchArray)[1].length;
+      continue;
+    }
+    if (!isInternalMetadataLine(line)) kept.push(line);
+  }
+  return kept.join('\n').match(/\d+(?:[.,:]\d+)*/g) ?? [];
 }
 
 test('URL custody: every original URL survives, no new URLs appear', () => {
@@ -214,6 +226,108 @@ test('internal verification sections (cita-check) are cut to the end', () => {
   assert.ok(out.includes('noticia con'));
   assert.ok(!out.includes('cita-check'));
   assert.ok(!out.includes('PARTIAL=3'));
+});
+
+test('internal infrastructure sections are removed whole (audit M3)', () => {
+  const body = [
+    '## Contenido',
+    '',
+    'noticia con [fuente](https://example.com)',
+    '',
+    '## Relevancia interna (flota jokerserver)',
+    '',
+    '- nota interna uno',
+    '- nota interna dos con detalles',
+    '',
+    '## Fuentes',
+    '',
+    'fin del post',
+  ].join('\n');
+  const out = transformBody(body);
+  assert.ok(out.includes('noticia con'));
+  assert.ok(out.includes('## Fuentes'));
+  assert.ok(out.includes('fin del post'));
+  assert.ok(!out.includes('Relevancia interna'));
+  assert.ok(!out.includes('nota interna'));
+});
+
+test('internal sections stop at the next heading of the same level', () => {
+  const body = [
+    '## Contenido',
+    '',
+    'noticia legítima',
+    '',
+    '## Implicaciones para la flota',
+    '',
+    'texto interno de la sección',
+    '',
+    '### Sub-interna',
+    '',
+    'más texto interno',
+    '',
+    '## Cierre real',
+    '',
+    'contenido final',
+  ].join('\n');
+  const out = transformBody(body);
+  assert.ok(!out.includes('texto interno'));
+  assert.ok(!out.includes('Sub-interna'));
+  assert.ok(out.includes('## Cierre real'));
+  assert.ok(out.includes('contenido final'));
+  assert.ok(out.includes('noticia legítima'));
+});
+
+test('jokerserver prose items are removed whole, news items stay', () => {
+  const body = [
+    '## Notas',
+    '',
+    '1. **Auditar orjson en jokerserver**: detectar entornos Python con orjson.',
+    '2. **Noticia real** — un fabricante publica parches ([fuente](https://example.com/a)).',
+  ].join('\n');
+  const out = transformBody(body);
+  assert.ok(!out.includes('orjson en jokerserver'));
+  assert.ok(out.includes('**Noticia real**'));
+  assert.ok(out.includes('https://example.com/a'));
+});
+
+test('internal port sentences are scrubbed, news figures and urls kept', () => {
+  const out1 = transformBody('1. **Fin del "un modelo para todo"** — el caso confirma la consolidación del model routing: modelos pequeños (~98% más baratos) para clasificación. Directamente aplicable a nuestra flota (LiteLLM routing ya hace esto entre :8009/:8002).');
+  assert.ok(out1.includes('~98% más baratos'));
+  assert.ok(!out1.includes(':8009'));
+  assert.ok(!out1.includes('Directamente aplicable'));
+  const out2 = transformBody('- **AI gateways en producción**: comparativa LiteLLM (Rust) vs Bifrost ([dev.to](https://dev.to/hadil/litellm-rust-vs-bifrost)) — directo aplicable a nuestra puerta LiteLLM :4000.');
+  assert.ok(out2.includes('https://dev.to/hadil/litellm-rust-vs-bifrost'));
+  assert.ok(out2.includes('comparativa LiteLLM (Rust) vs Bifrost'));
+  assert.ok(!out2.includes(':4000'));
+  assert.ok(!out2.includes('directo aplicable'));
+});
+
+test('cron id and variant metadata lines are removed', () => {
+  const out = transformBody([
+    '**Fecha:** domingo 15-11-2026 · ~20:00 CET · **Job:** cron Tech Radar Diario (c1876a2d)',
+    '',
+    '## Sección',
+    '',
+    'contenido',
+    '',
+    '*Próxima revisión: 2026-11-20 · Cron c1876a2d (Tech Radar Diario) · Alfred*',
+    '',
+    '- **Relevancia local:** nuestra build es anterior a esta línea; re-audit pendiente.',
+  ].join('\n'));
+  assert.ok(!out.includes('c1876a2d'));
+  assert.ok(!out.includes('cron Tech Radar'));
+  assert.ok(!out.includes('Relevancia local'));
+  assert.ok(out.includes('## Sección'));
+  assert.ok(out.includes('contenido'));
+});
+
+test('nested links are rewritten so the real url becomes the href (audit QA-2)', () => {
+  const out = transformBody('1. [Levent Alpöge claims proof [pdf]]([alpo.ge](https://alpo.ge/remark.pdf)) — 1762 pts');
+  assert.ok(out.includes('[Levent Alpöge claims proof [pdf]](https://alpo.ge/remark.pdf)'), out);
+  assert.ok(!out.includes('](([alpo.ge]'));
+  const out2 = transformBody('| 11 | [The exponent is nine fourths [pdf]]([GitHub](https://github.com/x/paper.pdf)) | 922 |');
+  assert.ok(out2.includes('(https://github.com/x/paper.pdf)'));
+  assert.ok(!out2.includes('](([GitHub]'));
 });
 
 test('body H1 is removed', () => {

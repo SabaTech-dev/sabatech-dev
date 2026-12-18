@@ -219,7 +219,43 @@ test('wall rule (strict): bullets over 300 chars fail', () => {
   assert.equal(errorsFor(r, 'wall').length, 1);
 });
 
-test('internal-metadata rule: autocli, jokerserver, Generado, cita-check, web_fetch all fail', () => {
+test('internal-metadata rule (expanded): jokerserver anywhere, cron ids, ports, internal sections', () => {
+  const cases: [string, string][] = [
+    ['jokerserver in prose', 'El pipeline interno del jokerserver falló esta semana.'],
+    ['cron Tech Radar Diario', 'Job: cron Tech Radar Diario (c1876a2d)'],
+    ['cron hex identifier', 'Cron c1876a2d (Tech Radar Diario)'],
+    ['ports with LiteLLM', 'Aplicable a nuestra flota (LiteLLM routing ya hace esto entre :8009/:8002).'],
+    ['ports with prod', '**Nada urgente para prod (:8009/LiteLLM).**'],
+    ['ports with puerta', '— directo aplicable a nuestra puerta LiteLLM :4000.'],
+    ['section relevancia interna', '## Relevancia interna (flota jokerserver)'],
+    ['section relevancia local', '## Relevancia local'],
+    ['section implicaciones flota', '## 6. Implicaciones para la flota (jokerserver)'],
+    ['section notas operativas', '## ⚠️ Notas operativas para nuestro stack'],
+    ['section recomendaciones', '## Recomendaciones accionables (jokerserver / SabaTech)'],
+    ['section lectura relevancia interna', '## Lectura para la flota (relevancia interna)'],
+  ];
+  for (const [name, line] of cases) {
+    const post = VALID_STRICT.replace('Detalle técnico con números y versiones concretas.', line);
+    const r = validatePost(post, { mode: 'archive' }) as Result;
+    assert.ok(errorsFor(r, 'internal-metadata').length >= 1, `expected ${name} to be flagged`);
+  }
+});
+
+test('internal-metadata rule: legitimate tech content is not flagged', () => {
+  const legit = [
+    'LiteLLM compara su runtime Rust frente a Bifrost para tráfico real.',
+    'El servicio escucha en el puerto 443 detrás de nginx.',
+    'El cron del sistema ejecuta backups nocturnos.',
+    'La producción del acero baja un 2%.',
+  ];
+  for (const line of legit) {
+    const post = VALID_STRICT.replace('Detalle técnico con números y versiones concretas.', line);
+    const r = validatePost(post, { mode: 'new' }) as Result;
+    assert.equal(errorsFor(r, 'internal-metadata').length, 0, `false positive on: ${line}`);
+  }
+});
+
+test('internal-metadata rule: autocli, Host jokerserver, Generado, cita-check, web_fetch all fail', () => {
   const snippets: [string, string][] = [
     ['autocli', 'Fuentes vía autocli adapters'],
     ['jokerserver', '**Host:** jokerserver'],
