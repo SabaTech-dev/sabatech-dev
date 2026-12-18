@@ -21,7 +21,7 @@ const {
   jsonLd,
 } = Astro.props;
 
-const siteUrl = "https://sabatech.dev";
+const siteUrl = "https://www.sabatech.dev";
 const canonical = canonicalUrl || new URL(Astro.url.pathname, siteUrl).href;
 const ogImageUrl = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}`;
 
@@ -85,7 +85,7 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
     </noscript>
 
     <!-- CSP: preload-src is not a valid directive and was removed. prefetch-src is also deprecated, so it is intentionally omitted. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self';" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'" />
 
     <title>{title}</title>
 
@@ -99,13 +99,6 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-teal-brand focus:text-midnight focus:font-semibold focus:rounded-lg">
       Skip to main content
     </a>
-    <!-- Portfolio Notice Banner -->
-    <div id="portfolio-banner" class="fixed top-0 left-0 right-0 z-[60] bg-amber-500/90 text-midnight text-xs md:text-sm text-center py-1.5 md:py-1 px-10 transition-transform duration-300">
-      <span data-i18n="banner.portfolio-notice">⚠️ This website is a personal portfolio showcasing my technical capabilities. SabaTech is a brand name, not a legal entity.</span>
-      <button id="dismiss-banner" class="absolute right-2 top-1/2 -translate-y-1/2 p-1 hover:bg-amber-600/50 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-midnight" aria-label="Dismiss portfolio notice banner">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-      </button>
-    </div>
     <header id="main-header" class="border-b border-slate-800 bg-midnight/95 backdrop-blur-sm sticky top-0 z-50">
       <Container>
         <nav class="flex items-center justify-between h-16 md:h-20" aria-label="Main navigation">
@@ -212,8 +205,8 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
                 <a href="https://github.com/SabaTech-dev" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-teal-brand transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand focus-visible:ring-offset-2 focus-visible:ring-offset-midnight rounded" aria-label="SabaTech on GitHub (opens in new tab)">
                   <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                 </a>
-                <a href="https://twitter.com/LJokerL_TTV" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-teal-brand transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand focus-visible:ring-offset-2 focus-visible:ring-offset-midnight rounded" aria-label="SabaTech on X/Twitter (opens in new tab)">
-                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+                <a href="https://www.linkedin.com/in/josemanuelsabarisgarcia" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-teal-brand transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand focus-visible:ring-offset-2 focus-visible:ring-offset-midnight rounded" aria-label="SabaTech on LinkedIn">
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
                 </a>
               </div>
             </div>
@@ -280,7 +273,6 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
 
       const translations: Record<"en" | "es", Record<string, string>> = {
         en: {
-          "banner.portfolio-notice": "\u26a0\ufe0f This website is a personal portfolio showcasing my technical capabilities. SabaTech is a brand name, not a legal entity.",
           "nav.home": "Home",
           "nav.qa-framework": "QA Framework",
           "nav.security": "Security",
@@ -338,7 +330,6 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
           "common.form.networkError": "Network error. Please check your connection and try again.",
         },
         es: {
-          "banner.portfolio-notice": "\u26a0\ufe0f Este sitio web es un portafolio personal para mostrar mis capacidades t\u00e9cnicas. SabaTech es un nombre comercial, no una entidad legal.",
           "nav.home": "Inicio",
           "nav.qa-framework": "Framework QA",
           "nav.security": "Seguridad",
@@ -476,45 +467,6 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
       // Bind toggle buttons
       document.getElementById("lang-toggle")?.addEventListener("click", toggleLang);
       document.getElementById("lang-toggle-mobile")?.addEventListener("click", toggleLang);
-
-      // Portfolio banner dismiss
-      const banner = document.getElementById('portfolio-banner');
-      const header = document.getElementById('main-header');
-      const dismissBtn = document.getElementById('dismiss-banner');
-
-      function updateHeaderOffset() {
-        // Defer the geometry read + style write to the next frame to avoid a
-        // forced synchronous layout during the critical initial render.
-        requestAnimationFrame(() => {
-          if (!banner) return;
-          if (banner.classList.contains('translate-y-[-100%]')) {
-            if (header) header.style.top = '0';
-          } else {
-            // Read geometry once, then write — batched to prevent layout thrash.
-            const bannerHeight = banner.offsetHeight;
-            if (header) header.style.top = bannerHeight + 'px';
-          }
-        });
-      }
-
-      if (banner && localStorage.getItem('portfolio-banner-dismissed')) {
-        banner.classList.add('translate-y-[-100%]');
-        if (header) header.style.top = '0';
-      } else if (banner) {
-        updateHeaderOffset();
-      }
-
-      dismissBtn?.addEventListener('click', () => {
-        banner?.classList.add('translate-y-[-100%]');
-        if (header) header.style.top = '0';
-        localStorage.setItem('portfolio-banner-dismissed', 'true');
-      });
-
-      window.addEventListener('resize', () => {
-        if (banner && !banner.classList.contains('translate-y-[-100%]')) {
-          updateHeaderOffset();
-        }
-      });
     </script>
   </body>
 </html>

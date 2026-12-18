@@ -1,7 +1,7 @@
 import { getCollection } from "astro:content";
 import type { APIContext } from "astro";
 
-const SITE = "https://sabatech.dev";
+const SITE = "https://www.sabatech.dev";
 
 export async function GET({ site }: APIContext) {
   const posts = (await getCollection("blog", ({ data }) => !data.draft))

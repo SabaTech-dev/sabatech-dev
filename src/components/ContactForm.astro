@@ -58,6 +58,12 @@ const { action = "/api/contact", method = "POST" } = Astro.props;
 		/>
 	</div>
 
+	<!-- Honeypot: hidden from humans, autofilled by bots -->
+	<div class="hidden" aria-hidden="true">
+		<label for="website">Website</label>
+		<input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+	</div>
+
 	<Button type="submit" variant="primary" size="lg" class="w-full">
 		<span data-i18n="common.form.send">Send Message</span>
 	</Button>
@@ -77,12 +83,16 @@ const { action = "/api/contact", method = "POST" } = Astro.props;
 				"common.form.success": "Message sent successfully!",
 				"common.form.error": "Something went wrong. Please try again.",
 				"common.form.networkError": "Network error. Please check your connection and try again.",
+				"common.form.fallback": "The email service is temporarily unavailable. Send your message directly:",
+				"common.form.fallbackLink": "Open email app",
 			},
 			es: {
 				"common.sending": "Enviando...",
 				"common.form.success": "¡Mensaje enviado correctamente!",
 				"common.form.error": "Algo salió mal. Inténtalo de nuevo.",
 				"common.form.networkError": "Error de red. Comprueba tu conexión e inténtalo de nuevo.",
+				"common.form.fallback": "El servicio de correo no está disponible temporalmente. Envía tu mensaje directamente:",
+				"common.form.fallbackLink": "Abrir aplicación de correo",
 			},
 		};
 
@@ -136,6 +146,22 @@ const { action = "/api/contact", method = "POST" } = Astro.props;
 						statusEl.className = 'text-sm text-center mt-4 text-code-green';
 					}
 					form.reset();
+				} else if (res.status === 503 && result.code === 'email_not_configured') {
+					// Service not configured yet: hand the user a prewritten email
+					// so the message is not lost. Form is intentionally not reset.
+					if (statusEl) {
+						const subject = encodeURIComponent(`[sabatech.dev] Message from ${data.name || ''}`);
+						const body = encodeURIComponent(`${data.message || ''}\n\n—\n${data.name || ''} <${data.email || ''}>`);
+						statusEl.textContent = '';
+						const text = document.createElement('span');
+						text.textContent = `${t('common.form.fallback')} `;
+						const link = document.createElement('a');
+						link.href = `mailto:jmsabaris@sabatech.dev?subject=${subject}&body=${body}`;
+						link.textContent = t('common.form.fallbackLink');
+						link.className = 'underline text-code-green hover:text-teal-brand';
+						statusEl.className = 'text-sm text-center mt-4 text-sec-red';
+						statusEl.append(text, link);
+					}
 				} else {
 					if (statusEl) {
 						statusEl.textContent = result.error || t('common.form.error');

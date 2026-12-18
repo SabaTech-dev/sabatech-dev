@@ -61,4 +61,4 @@ The AI era doesn't have to be insecure. Let's build it right.
 
 ---
 
-*Saba is the founder of SabaTech. Follow us on [X/Twitter](https://twitter.com/LJokerL_TTV) or [GitHub](https://github.com/SabaTech-dev).*
+*Saba is the founder of SabaTech. Follow us on [LinkedIn](https://www.linkedin.com/in/josemanuelsabarisgarcia) or [GitHub](https://github.com/SabaTech-dev).*
