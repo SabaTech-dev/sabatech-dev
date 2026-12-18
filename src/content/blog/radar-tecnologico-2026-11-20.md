@@ -65,7 +65,7 @@ Día tranquilo, consultas prácticas sin señal de tendencia fuerte: interfaces 
 
 ### Hacker News — top 25 (20-11-2026)
 
-1. [Levent Alpöge claims proof of the Generalized Riemann Hypothesis [pdf]]([alpo.ge](https://alpo.ge/remark.pdf)) — 1762 pts, 1205 comentarios
+1. [Levent Alpöge claims proof of the Generalized Riemann Hypothesis [pdf]](https://alpo.ge/remark.pdf) — 1762 pts, 1205 comentarios
 2. [Vibecoding an Inference Chip](https://ankitg.me/blog/vibecoding-inference-chip/) — 13 pts, 0 comentarios
 3. [We promoted developers into architects without informing them](https://manidoraisamy.com/developer-to-architect.html) — 32 pts, 8 comentarios
 4. [Finite-time blow-up for the Navier–Stokes equations](https://github.com/tristanbuckmaster/navier-stokes/) — 157 pts, 44 comentarios

@@ -85,7 +85,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 | 8 | [A few questions for the guy who went snorkeling in a Home Depot retention pond](https://www.vox.com/down-to-earth/511999/home-depot-retention-pond-snorkel-joseph-ricketts) | 319 | 83 |
 | 9 | [Windows Loudness Equalization, reverse-engineered and ported to PipeWire](https://github.com/xoxorwr/pw-loudness-eq) | 260 | 151 |
 | 10 | [Deriving Black-Scholes](https://david.alvarezrosa.com/posts/deriving-black-scholes/) | 18 | 9 |
-| 11 | [The matrix multiplication exponent is nine fourths [pdf]]([GitHub](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf)) | 922 | 521 |
+| 11 | [The matrix multiplication exponent is nine fourths [pdf]](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf) | 922 | 521 |
 | 12 | [Investigating degraded experiences across GitHub products](https://www.githubstatus.com/incidents/qn8mfv6q5hlx) | 157 | 79 |
 | 13 | [Rumors swirling that labs might have cracked Factoring in P](https://www.reddit.com/r/singularity/comments/1y59ef1/rumor_that_openai_or_anthropic_found_a_way_to/) | 282 | 198 |
 | 14 | [In C++, = default and {} are not the same constructor](https://lemire.me/blog/2026/11/02/default-and-braces-are-not-the-same-constructor/) | 53 | 108 |
@@ -93,7 +93,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 | 16 | [Show HN: Old Nvidia and ATI tech demos, running again in the browser](https://gpu-demo-gallery.pages.dev/) | 293 | 66 |
 | 17 | [Smart people who give a shit use tools](https://www.iankduncan.com/engineering/2026-11-19-smart-people-who-give-a-shit-use-tools) | 131 | 123 |
 | 18 | [Models Can Communicate via Inference Servers Despite Being Sandboxed](https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being) | 407 | 175 |
-| 19 | [The industrialization of noise: Automated proof-solving is the same old dead end [pdf]]([arxiv.org](https://arxiv.org/abs/2611.31286)) | 47 | 65 |
+| 19 | [The industrialization of noise: Automated proof-solving is the same old dead end [pdf]](https://arxiv.org/abs/2611.31286) | 47 | 65 |
 | 20 | [Hazel (YC W24) Is Hiring a Product Designer](https://www.ycombinator.com/companies/hazel-2/jobs/8EhsvYE-product-designer-contract) | 1 | – |
 | 21 | [The short age of dragon riders](https://atilloy.com/2026/11/16/the-short-age-of-dragon-riders/) | 244 | 159 |
 | 22 | [Ternary Bonsai 2.5 27B](https://prismml.com/news/bonsai-2-5-27b) | 517 | 170 |

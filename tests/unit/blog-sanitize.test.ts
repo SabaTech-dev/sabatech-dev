@@ -16,7 +16,8 @@ import astroConfig from '../../astro.config.mjs';
  */
 function renderPipeline() {
   const markdown = astroConfig.markdown ?? {};
-  const rehypePlugins = markdown.rehypePlugins ?? [];
+  const options = markdown.processor?.options ?? markdown;
+  const rehypePlugins = options.rehypePlugins ?? [];
   let processor = unified()
     .use(remarkParse)
     .use(remarkGfm)

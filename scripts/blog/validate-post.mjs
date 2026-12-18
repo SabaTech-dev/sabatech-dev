@@ -109,10 +109,11 @@ function isQuoteLine(line) {
   return /^\s*>/.test(line);
 }
 
-// Raw HTML that must never reach the blog (security audit C1): tags, on* handlers
-// and non-http(s) link schemes. Inline code and fenced code are exempt (the
-// corpus legitimately mentions HTML elements like `<install>` as text).
-const RAW_TAG_RE = /<\/?[a-zA-Z][^>]*>/;
+// Raw HTML that must never reach the blog (security audit C1): real HTML tags
+// (allowlist: `<int,float>` or `<custom-agent>` in tech prose are not HTML),
+// on* handlers and non-http(s) link schemes. Inline code and fenced code are
+// exempt (the corpus legitimately mentions HTML elements like `<install>`).
+const RAW_TAG_RE = /<\/?(?:script|iframe|object|embed|applet|meta|base|link|style|form|input|button|select|textarea|svg|math|template|frame|frameset|a|img|video|audio|source|track|div|span|p|body|head|html|title|details|dialog|marquee|noscript)\b[^>]*>/i;
 const ON_ATTR_RE = /\son[a-z]+\s*=/i;
 const BAD_SCHEME_MD_RE = /\]\(\s*(?:javascript|data|vbscript|file|ftp)\s*:/i;
 const FRONT_SCHEME_RE = /\b(?:javascript|data|vbscript|file|ftp)\s*:/i;

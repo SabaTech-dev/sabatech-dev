@@ -236,6 +236,13 @@ export function mediaName(url) {
   return MEDIA_NAMES[host] ?? MEDIA_NAMES[host.replace(/^www\./, '')] ?? host.replace(/^www\./, '');
 }
 
+/** Rewrites links whose destination is itself a markdown link —
+ * `[text [pdf]]([GitHub](https://…))` — so the real URL becomes the href
+ * (audit QA-2: renderers produced broken `href="%5B…"` links). */
+function repairNestedLinks(line) {
+  return line.replace(/\]\(\s*(?:\[[^\]]*\]\((https?:\/\/[^)\s]*)\))\s*\)/g, ']($1)');
+}
+
 /** Bold "Fuente:" / "Fuentes:" labels at line start (rule 4 companion). */
 function boldFuenteLabel(line) {
   return line.replace(/^(\s*)([-*+]\s+)?(Fuentes?)\s*:\s*/, (_all, sp, bullet, word) => `${sp}${bullet ?? ''}**${word}:** `);
@@ -455,6 +462,9 @@ export function transformBody(body) {
       if (!line.trim()) continue;
     }
 
+    // QA-2: nested destination links break rendering; keep the real URL
+    line = repairNestedLinks(line);
+
     // 5. internal metadata: drop the line, or scrub it when it carries URLs
     if (isInternalMetadataLine(line)) {
       if (hasUrl(line)) {
@@ -469,6 +479,9 @@ export function transformBody(body) {
     const pieces = convertLabelsInLine(line);
     for (const piece of pieces) {
       let final = linkifyLine(piece);
+      // linkify re-wraps the bare URL of a repaired nested link, so repair
+      // after linkify too (idempotent in both directions)
+      final = repairNestedLinks(final);
       if (!final.startsWith(QUOTE)) {
         final = boldFuenteLabel(final);
       }
