@@ -66,6 +66,9 @@ else
 fi
 # Limitar longitud del título (SEO: ~65 chars visibles)
 if [ ${#TITLE} -gt 100 ]; then TITLE="Radar Tecnológico — $FECHA_ES"; fi
+# Escapar comillas y barras para no romper el escalar YAML del frontmatter (audit L6)
+TITLE="${TITLE//\\/\\\\}"
+TITLE="${TITLE//\"/\\\"}"
 
 # Cuerpo: quitar H1 original y todo lo que venga del footer interno
 BODY="$(awk '

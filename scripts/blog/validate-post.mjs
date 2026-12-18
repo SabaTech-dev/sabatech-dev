@@ -232,6 +232,17 @@ export function validatePost(text, { mode }) {
     }
   }
 
+  // Comillas sin escapar rompen el frontmatter YAML (audit L6): el escalar
+  // entre comillas dobles debe ser válido (sin " sin escapar ni cola extra).
+  for (const key of ['title', 'description']) {
+    if (!fm[key]) continue;
+    const line = fmBlock.raw.split(/\r?\n/).find((l) => new RegExp(`^${key}\\s*:`).test(l)) ?? '';
+    const quoted = new RegExp(`^${key}\\s*:\\s*"(?:[^"\\\\]|\\\\.)*"\\s*$`).exec(line);
+    if (line.includes('"') && !quoted) {
+      add('frontmatter-quotes', fmLineOf(key), `"${key}" contiene comillas dobles sin escapar (usa \\" dentro del valor)`);
+    }
+  }
+
   // R7 TL;DR (strict only)
   if (strict) {
     const tldr = extractTldr(body);

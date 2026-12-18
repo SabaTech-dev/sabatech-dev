@@ -271,6 +271,21 @@ test('internal-metadata rule: autocli, Host jokerserver, Generado, cita-check, w
   }
 });
 
+test('frontmatter-quotes rule: an unescaped double quote in title fails', () => {
+  const post = VALID_STRICT.replace(
+    'title: "Radar Tecnológico: OpenCode 2.6 mata Electron"',
+    'title: "Radar Tecnológico: un modelo "built for agents" llegó"',
+  );
+  const r = validatePost(post, { mode: 'new' }) as Result;
+  assert.ok(errorsFor(r, 'frontmatter-quotes').some((e: Issue) => e.message.includes('title')));
+  const withEscaped = VALID_STRICT.replace(
+    'title: "Radar Tecnológico: OpenCode 2.6 mata Electron"',
+    'title: "Radar Tecnológico: un modelo \\"built for agents\\" llegó"',
+  );
+  const r2 = validatePost(withEscaped, { mode: 'new' }) as Result;
+  assert.equal(errorsFor(r2, 'frontmatter-quotes').length, 0);
+});
+
 test('parseFrontmatter: returns title, description and pubDate', () => {
   const fm = parseFrontmatter(VALID_STRICT) as Record<string, string>;
   assert.equal(fm.title, 'Radar Tecnológico: OpenCode 2.6 mata Electron');
