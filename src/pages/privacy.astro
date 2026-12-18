@@ -6,91 +6,158 @@ import Layout from "../layouts/Layout.astro";
 	<script id="i18n-page-translations" type="application/json" set:html={JSON.stringify({
 		en: {
 			"privacy.title": "Privacy Policy",
-			"privacy.updated": "Last updated: May 2026",
-			"privacy.intro": "This is the standard Spanish legal template. An official English translation will be provided for international clients upon request.",
+			"privacy.updated": "Last updated: December 2026",
+			"privacy.s1.h": "1. Data Controller",
+			"privacy.s1.p": "The data controller is SabaTech, the trade name of [TITULAR], with tax ID [NIF] and registered address at [DIRECCIÓN]. For any matter related to the processing of your personal data, you can contact the controller at jmsabaris@sabatech.dev.",
+			"privacy.s2.h": "2. Data We Process and Purposes",
+			"privacy.s2.p1": "Through this website, SabaTech processes only the personal data described below. The site does not use analytics, tracking technologies, or advertising.",
+			"privacy.s2.p2": "Contact form (at /contact): name, email address, and the content of the message you send us. This is the only personal data you can provide directly on this site, and you provide it voluntarily.",
+			"privacy.s2.p3": "Purpose: to receive and handle your inquiry and, where applicable, to manage the subsequent communications related to the services described on this site.",
+			"privacy.s2.p4": "In addition, the hosting provider records technical request data (such as the IP address, browser type, or pages requested) in access logs, with the sole purposes of delivering the service, ensuring its security, and handling incidents.",
+			"privacy.s3.h": "3. Legal Basis",
+			"privacy.s3.p": "Processing is based on: (a) your consent, given when you submit the contact form (Article 6.1.a of Regulation (EU) 2016/679, the GDPR); and (b) the controller's legitimate interest in keeping the website available and secure (Article 6.1.f GDPR), which supports the technical logging described above. You may withdraw your consent at any time by writing to jmsabaris@sabatech.dev.",
+			"privacy.s4.h": "4. Retention Periods",
+			"privacy.s4.p": "Data submitted through the contact form is kept only as long as necessary to handle your inquiry and the follow-up communications arising from it. After that, it is deleted, unless it must be retained to comply with legal obligations or to address potential liabilities. Access logs are kept for the period defined by the hosting provider for security purposes.",
+			"privacy.s5.h": "5. Recipients and International Transfers",
+			"privacy.s5.p1": "Your personal data is not disclosed to third parties for commercial purposes. To run this website and process the contact form, SabaTech relies on service providers acting as data processors: Cloudflare, Inc. (hosting and content delivery) and Resend (email delivery of the messages sent through the form).",
+			"privacy.s5.p2": "Because these providers may access or process data from outside the European Economic Area, international transfers of data may take place; in that case, the safeguards provided for in the GDPR are applied. No other transfers or disclosures are made, except where required by law.",
+			"privacy.s6.h": "6. Your Rights",
+			"privacy.s6.p1": "Under the GDPR, you may exercise the following rights regarding your personal data:",
+			"privacy.s6.li1": "Access to your personal data.",
+			"privacy.s6.li2": "Rectification of inaccurate data.",
+			"privacy.s6.li3": "Erasure of your data.",
+			"privacy.s6.li4": "Objection to processing.",
+			"privacy.s6.li5": "Restriction of processing.",
+			"privacy.s6.li6": "Data portability.",
+			"privacy.s6.li7": "Withdrawal of consent at any time.",
+			"privacy.s6.p2": "To exercise these rights, write to jmsabaris@sabatech.dev, providing sufficient identification. You may also file a complaint with the Spanish supervisory authority, the Agencia Española de Protección de Datos (www.aepd.es), especially if you consider that your rights have not been duly addressed.",
+			"privacy.s7.h": "7. No Analytics or Automated Decisions",
+			"privacy.s7.p1": "This website does not use analytics services, advertising cookies, or trackers. SabaTech does not create profiles or make automated decisions, including profiling, based on your personal data.",
+			"privacy.s7.p2": "The only data stored in your browser is your language preference, kept in the browser's local storage. For more details, see:",
+			"privacy.s7.link": "Cookies Policy",
+			"privacy.s8.h": "8. Changes to This Policy",
+			"privacy.s8.p": "SabaTech may update this privacy policy to reflect changes in the website or in the applicable regulations. Changes take effect when they are published on this page.",
+			"privacy.s9.h": "9. Contact",
+			"privacy.s9.p": "For any question about this policy or the processing of your personal data:",
+			"privacy.s9.label": "Email:",
 		},
 		es: {
 			"privacy.title": "Política de Privacidad",
-			"privacy.updated": "Última actualización: Mayo 2026",
-			"privacy.intro": "Plantilla legal estándar en español. Se proporcionará una traducción oficial al inglés para clientes internacionales bajo petición.",
+			"privacy.updated": "Última actualización: diciembre de 2026",
+			"privacy.s1.h": "1. Responsable del tratamiento",
+			"privacy.s1.p": "El responsable del tratamiento es SabaTech, nombre comercial de [TITULAR], con NIF [NIF] y domicilio en [DIRECCIÓN]. Para cualquier cuestión relativa al tratamiento de sus datos personales, puede dirigirse al responsable en jmsabaris@sabatech.dev.",
+			"privacy.s2.h": "2. Datos que tratamos y finalidades",
+			"privacy.s2.p1": "Mediante este sitio web, SabaTech trata únicamente los datos personales que se describen a continuación. El sitio no utiliza analítica, tecnologías de rastreo ni publicidad.",
+			"privacy.s2.p2": "Formulario de contacto (en /contact): nombre, dirección de correo electrónico y contenido del mensaje que usted nos envía. Son los únicos datos personales que puede facilitar directamente en este sitio y lo hace de forma voluntaria.",
+			"privacy.s2.p3": "Finalidad: recibir y atender su consulta y, en su caso, gestionar las comunicaciones posteriores relacionadas con los servicios descritos en este sitio.",
+			"privacy.s2.p4": "Además, el proveedor de alojamiento registra datos técnicos de las peticiones (como la dirección IP, el tipo de navegador o las páginas solicitadas) en registros de acceso, con las únicas finalidades de prestar el servicio, garantizar su seguridad y atender incidencias.",
+			"privacy.s3.h": "3. Base jurídica",
+			"privacy.s3.p": "El tratamiento se realiza sobre la base de: (a) su consentimiento, otorgado al enviar el formulario de contacto (artículo 6.1.a del Reglamento (UE) 2016/679, RGPD); y (b) el interés legítimo del responsable en mantener el sitio web operativo y seguro (artículo 6.1.f RGPD), que ampara el registro técnico descrito anteriormente. Puede retirar su consentimiento en cualquier momento escribiendo a jmsabaris@sabatech.dev.",
+			"privacy.s4.h": "4. Plazos de conservación",
+			"privacy.s4.p": "Los datos enviados a través del formulario de contacto se conservan únicamente durante el tiempo necesario para atender su consulta y las comunicaciones posteriores que de ella deriven. Transcurrido ese plazo, se suprimen, salvo que deban conservarse para cumplir obligaciones legales o atender posibles responsabilidades. Los registros de acceso se conservan durante el periodo que el proveedor de alojamiento tenga definido por motivos de seguridad.",
+			"privacy.s5.h": "5. Destinatarios y transferencias internacionales",
+			"privacy.s5.p1": "Sus datos personales no se ceden a terceros con fines comerciales. Para operar este sitio web y gestionar el formulario de contacto, SabaTech cuenta con proveedores de servicios que actúan como encargados de tratamiento: Cloudflare, Inc. (alojamiento y distribución de contenido) y Resend (envío del correo de los mensajes remitidos a través del formulario).",
+			"privacy.s5.p2": "Dado que estos proveedores pueden acceder o tratar datos desde fuera del Espacio Económico Europeo, pueden producirse transferencias internacionales de datos; en tal caso se aplican las garantías previstas en el RGPD. No se realizan otras cesiones ni comunicaciones, salvo obligación legal.",
+			"privacy.s6.h": "6. Sus derechos",
+			"privacy.s6.p1": "Conforme al RGPD, usted puede ejercer los siguientes derechos sobre sus datos personales:",
+			"privacy.s6.li1": "Acceder a sus datos personales.",
+			"privacy.s6.li2": "Rectificar los datos inexactos.",
+			"privacy.s6.li3": "Suprimir sus datos.",
+			"privacy.s6.li4": "Oponerse al tratamiento.",
+			"privacy.s6.li5": "Limitar el tratamiento.",
+			"privacy.s6.li6": "Portabilidad de los datos.",
+			"privacy.s6.li7": "Retirar el consentimiento en cualquier momento.",
+			"privacy.s6.p2": "Para ejercer estos derechos, escriba a jmsabaris@sabatech.dev, aportando una identificación suficiente. También puede presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es), especialmente si considera que sus derechos no han sido atendidos debidamente.",
+			"privacy.s7.h": "7. Sin analítica ni decisiones automatizadas",
+			"privacy.s7.p1": "Este sitio web no utiliza servicios de analítica, cookies publicitarias ni rastreadores. SabaTech no elabora perfiles ni toma decisiones automatizadas, incluidas las elaboraciones de perfiles, basadas en sus datos personales.",
+			"privacy.s7.p2": "El único dato que se guarda en su navegador es la preferencia de idioma, almacenada en el almacenamiento local del navegador. Para más detalles, consulte:",
+			"privacy.s7.link": "Política de Cookies",
+			"privacy.s8.h": "8. Cambios en esta política",
+			"privacy.s8.p": "SabaTech puede actualizar esta política de privacidad para reflejar cambios en el sitio web o en la normativa aplicable. Las modificaciones entran en vigor cuando se publican en esta página.",
+			"privacy.s9.h": "9. Contacto",
+			"privacy.s9.p": "Para cualquier cuestión sobre esta política o el tratamiento de sus datos personales:",
+			"privacy.s9.label": "Correo electrónico:",
 		}
 	})} />
 	<div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl py-16">
-		<h1 class="text-4xl font-bold mb-6 text-white" data-i18n="privacy.title">Política de Privacidad</h1>
-		<p class="text-gray-400 mb-8" data-i18n="privacy.updated">Última actualización: Mayo 2026</p>
-		<p class="text-gray-400 mb-8 italic" data-i18n="privacy.intro">Plantilla legal estándar en español.</p>
+		<h1 class="text-4xl font-bold mb-6 text-white" data-i18n="privacy.title">Privacy Policy</h1>
+		<p class="text-gray-400 mb-8" data-i18n="privacy.updated">Last updated: December 2026</p>
 
 		<div class="prose prose-invert max-w-none">
-			<h2 class="text-2xl font-bold mb-4 text-white">1. Introducción</h2>
-			<p class="text-gray-300 leading-relaxed mb-6">
-				SabaTech ("nosotros", "nuestra" o "la empresa") se compromete a proteger y respetar su privacidad. Esta política de privacidad explicará cómo SabaTech recopila, utiliza y protege la información personal que nos proporciona cuando utiliza nuestros servicios.
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="privacy.s1.h">1. Data Controller</h2>
+			<p class="text-gray-300 leading-relaxed mb-6" data-i18n="privacy.s1.p">
+				The data controller is SabaTech, the trade name of [TITULAR], with tax ID [NIF] and registered address at [DIRECCIÓN]. For any matter related to the processing of your personal data, you can contact the controller at jmsabaris@sabatech.dev.
 			</p>
 
-			<h2 class="text-2xl font-bold mb-4 text-white">2. Información que Recopilamos</h2>
-			<p class="text-gray-300 leading-relaxed mb-4">Podemos recopilar la siguiente información:</p>
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="privacy.s2.h">2. Data We Process and Purposes</h2>
+			<p class="text-gray-300 leading-relaxed mb-4" data-i18n="privacy.s2.p1">
+				Through this website, SabaTech processes only the personal data described below. The site does not use analytics, tracking technologies, or advertising.
+			</p>
+			<p class="text-gray-300 leading-relaxed mb-4" data-i18n="privacy.s2.p2">
+				Contact form (at /contact): name, email address, and the content of the message you send us. This is the only personal data you can provide directly on this site, and you provide it voluntarily.
+			</p>
+			<p class="text-gray-300 leading-relaxed mb-4" data-i18n="privacy.s2.p3">
+				Purpose: to receive and handle your inquiry and, where applicable, to manage the subsequent communications related to the services described on this site.
+			</p>
+			<p class="text-gray-300 leading-relaxed mb-6" data-i18n="privacy.s2.p4">
+				In addition, the hosting provider records technical request data (such as the IP address, browser type, or pages requested) in access logs, with the sole purposes of delivering the service, ensuring its security, and handling incidents.
+			</p>
+
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="privacy.s3.h">3. Legal Basis</h2>
+			<p class="text-gray-300 leading-relaxed mb-6" data-i18n="privacy.s3.p">
+				Processing is based on: (a) your consent, given when you submit the contact form (Article 6.1.a of Regulation (EU) 2016/679, the GDPR); and (b) the controller's legitimate interest in keeping the website available and secure (Article 6.1.f GDPR), which supports the technical logging described above. You may withdraw your consent at any time by writing to jmsabaris@sabatech.dev.
+			</p>
+
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="privacy.s4.h">4. Retention Periods</h2>
+			<p class="text-gray-300 leading-relaxed mb-6" data-i18n="privacy.s4.p">
+				Data submitted through the contact form is kept only as long as necessary to handle your inquiry and the follow-up communications arising from it. After that, it is deleted, unless it must be retained to comply with legal obligations or to address potential liabilities. Access logs are kept for the period defined by the hosting provider for security purposes.
+			</p>
+
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="privacy.s5.h">5. Recipients and International Transfers</h2>
+			<p class="text-gray-300 leading-relaxed mb-4" data-i18n="privacy.s5.p1">
+				Your personal data is not disclosed to third parties for commercial purposes. To run this website and process the contact form, SabaTech relies on service providers acting as data processors: Cloudflare, Inc. (hosting and content delivery) and Resend (email delivery of the messages sent through the form).
+			</p>
+			<p class="text-gray-300 leading-relaxed mb-6" data-i18n="privacy.s5.p2">
+				Because these providers may access or process data from outside the European Economic Area, international transfers of data may take place; in that case, the safeguards provided for in the GDPR are applied. No other transfers or disclosures are made, except where required by law.
+			</p>
+
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="privacy.s6.h">6. Your Rights</h2>
+			<p class="text-gray-300 leading-relaxed mb-4" data-i18n="privacy.s6.p1">
+				Under the GDPR, you may exercise the following rights regarding your personal data:
+			</p>
 			<ul class="list-disc list-inside text-gray-300 mb-6 space-y-2">
-				<li><strong>Información de contacto:</strong> Nombre, dirección de correo electrónico, número de teléfono (proporcionado voluntariamente).</li>
-				<li><strong>Información técnica:</strong> Dirección IP, tipo de navegador, sistema operativo, páginas visitadas.</li>
-				<li><strong>Información de uso:</strong> Cómo utiliza nuestros servicios, funcionalidades a las que accede.</li>
+				<li data-i18n="privacy.s6.li1">Access to your personal data.</li>
+				<li data-i18n="privacy.s6.li2">Rectification of inaccurate data.</li>
+				<li data-i18n="privacy.s6.li3">Erasure of your data.</li>
+				<li data-i18n="privacy.s6.li4">Objection to processing.</li>
+				<li data-i18n="privacy.s6.li5">Restriction of processing.</li>
+				<li data-i18n="privacy.s6.li6">Data portability.</li>
+				<li data-i18n="privacy.s6.li7">Withdrawal of consent at any time.</li>
 			</ul>
-
-			<h2 class="text-2xl font-bold mb-4 text-white">3. Uso de la Información</h2>
-			<p class="text-gray-300 leading-relaxed mb-4">Utilizamos la información recopilada para:</p>
-			<ul class="list-disc list-inside text-gray-300 mb-6 space-y-2">
-				<li>Proporcionar y mejorar nuestros servicios de consultoría.</li>
-				<li>Responder a consultas y solicitudes de información.</li>
-				<li>Enviar comunicaciones sobre nuestros servicios (con su consentimiento).</li>
-				<li>Analizar tendencias de uso y mejorar la experiencia del usuario.</li>
-				<li>Cumplir con obligaciones legales y regulatorias.</li>
-			</ul>
-
-			<h2 class="text-2xl font-bold mb-4 text-white">4. Compartir de Información</h2>
-			<p class="text-gray-300 leading-relaxed mb-4">
-				SabaTech no vende, alquila ni comparte su información personal con terceros para sus fines de marketing, excepto en las siguientes circunstancias:
-			</p>
-			<ul class="list-disc list-inside text-gray-300 mb-6 space-y-2">
-				<li><strong>Proveedores de servicios:</strong> Terceros que nos ayudan a operar nuestro negocio (ej. servicios de email, hosting).</li>
-				<li><strong>Obligaciones legales:</strong> Cuando sea necesario para cumplir con la ley, proteger nuestros derechos o evitar fraudes.</li>
-				<li><strong>Transferencias de negocio:</strong> En caso de fusión, venta o transferencia de activos.</li>
-			</ul>
-
-			<h2 class="text-2xl font-bold mb-4 text-white">5. Seguridad de Datos</h2>
-			<p class="text-gray-300 leading-relaxed mb-6">
-				Implementamos medidas de seguridad técnicas y organizativas para proteger su información personal contra acceso no autorizado, alteración o destrucción. Sin embargo, ningún método de transmisión por Internet es 100% seguro.
+			<p class="text-gray-300 leading-relaxed mb-6" data-i18n="privacy.s6.p2">
+				To exercise these rights, write to jmsabaris@sabatech.dev, providing sufficient identification. You may also file a complaint with the Spanish supervisory authority, the Agencia Española de Protección de Datos (www.aepd.es), especially if you consider that your rights have not been duly addressed.
 			</p>
 
-			<h2 class="text-2xl font-bold mb-4 text-white">6. Sus Derechos</h2>
-			<p class="text-gray-300 leading-relaxed mb-4">Bajo el RGPD, usted tiene derecho a:</p>
-			<ul class="list-disc list-inside text-gray-300 mb-6 space-y-2">
-				<li>Acceder a sus datos personales.</li>
-				<li>Solicitar corrección de sus datos.</li>
-				<li>Solicitar eliminación de sus datos.</li>
-				<li>Oponerse al procesamiento de sus datos.</li>
-				<li>Solicitar portabilidad de sus datos.</li>
-				<li>Retirar el consentimiento en cualquier momento.</li>
-			</ul>
-
-			<h2 class="text-2xl font-bold mb-4 text-white">7. Cookies</h2>
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="privacy.s7.h">7. No Analytics or Automated Decisions</h2>
+			<p class="text-gray-300 leading-relaxed mb-4" data-i18n="privacy.s7.p1">
+				This website does not use analytics services, advertising cookies, or trackers. SabaTech does not create profiles or make automated decisions, including profiling, based on your personal data.
+			</p>
 			<p class="text-gray-300 leading-relaxed mb-6">
-				Utilizamos cookies para mejorar su experiencia de navegación. Puede configurar su navegador para rechazar cookies, aunque esto puede afectar la funcionalidad de nuestro sitio. Consulte nuestra <a href="/cookies" class="text-teal-brand hover:text-teal-hover underline underline-offset-2">Cookie Policy</a> para más información.
+				<span data-i18n="privacy.s7.p2">The only data stored in your browser is your language preference, kept in the browser's local storage. For more details, see:</span>
+				<a href="/cookies" class="text-teal-brand hover:text-teal-hover underline underline-offset-2" data-i18n="privacy.s7.link">Cookies Policy</a>
 			</p>
 
-			<h2 class="text-2xl font-bold mb-4 text-white">8. Menores de Edad</h2>
-			<p class="text-gray-300 leading-relaxed mb-6">
-				Nuestros servicios no están destinados a menores de 18 años. No recopilamos conscientemente información personal de menores.
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="privacy.s8.h">8. Changes to This Policy</h2>
+			<p class="text-gray-300 leading-relaxed mb-6" data-i18n="privacy.s8.p">
+				SabaTech may update this privacy policy to reflect changes in the website or in the applicable regulations. Changes take effect when they are published on this page.
 			</p>
 
-			<h2 class="text-2xl font-bold mb-4 text-white">9. Cambios a esta Política</h2>
-			<p class="text-gray-300 leading-relaxed mb-6">
-				Podemos actualizar esta política de privacidad periódicamente. Le notificaremos cualquier cambio significativo mediante un aviso en nuestro sitio web o por correo electrónico.
-			</p>
-
-			<h2 class="text-2xl font-bold mb-4 text-white">10. Contacto</h2>
-			<p class="text-gray-300 leading-relaxed mb-6">
-				Para preguntas o inquietudes sobre esta política de privacidad o sus datos personales, contáctenos en:
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="privacy.s9.h">9. Contact</h2>
+			<p class="text-gray-300 leading-relaxed mb-4" data-i18n="privacy.s9.p">
+				For any question about this policy or the processing of your personal data:
 			</p>
 			<p class="text-gray-300 leading-relaxed">
-				<strong>Email:</strong> <a href="mailto:jmsabaris@sabatech.dev" class="text-teal-brand hover:text-teal-hover">jmsabaris@sabatech.dev</a>
+				<strong data-i18n="privacy.s9.label">Email:</strong> <a href="mailto:jmsabaris@sabatech.dev" class="text-teal-brand hover:text-teal-hover">jmsabaris@sabatech.dev</a>
 			</p>
 		</div>
 	</div>
