@@ -24,6 +24,58 @@ const DEFAULT_SUBJECT = 'New contact form message';
 
 const RESEND_ENDPOINT = 'https://api.resend.com/emails';
 
+// Rate limit: max sends reaching Resend per IP per window, enforced with the
+// Cloudflare Cache API (no dependencies, no keys). Fail open on cache errors.
+export const RATE_LIMIT_MAX_SENDS = 5;
+export const RATE_LIMIT_WINDOW_SECONDS = 3600;
+const RATE_LIMIT_CACHE_PREFIX = 'https://ratelimit.local/contact/';
+
+// Pure decision: count is the number of sends already recorded in the window.
+export function allowSend(count: number, limit: number): boolean {
+	return count < limit;
+}
+
+// Minimal Cache API shape used here (compatible with caches.default).
+export interface RateLimitStore {
+	match(key: string): Promise<Response | undefined>;
+	put(key: string, response: Response): Promise<void>;
+}
+
+/**
+ * Records one send for the IP and returns whether it is allowed. Any cache
+ * failure leaves the send through: the limiter must never take down the
+ * request path.
+ */
+export async function checkAndRecordSend(
+	ip: string,
+	store: RateLimitStore,
+): Promise<boolean> {
+	try {
+		const key = RATE_LIMIT_CACHE_PREFIX + ip;
+		const cached = await store.match(key);
+		let count = 0;
+		if (cached) {
+			const until = Number(cached.headers.get('x-ratelimit-until'));
+			if (Number.isFinite(until) && until > Date.now()) {
+				count = Number(cached.headers.get('x-ratelimit-count')) || 0;
+			}
+		}
+		if (!allowSend(count, RATE_LIMIT_MAX_SENDS)) return false;
+
+		const record = new Response(null, {
+			headers: {
+				'x-ratelimit-count': String(count + 1),
+				'x-ratelimit-until': String(Date.now() + RATE_LIMIT_WINDOW_SECONDS * 1000),
+				'cache-control': `public, max-age=${RATE_LIMIT_WINDOW_SECONDS}`,
+			},
+		});
+		await store.put(key, record);
+		return true;
+	} catch {
+		return true;
+	}
+}
+
 // Validación de email con regex
 function isValidEmail(email: string): boolean {
 	const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -139,6 +191,7 @@ export async function handleContactPost(
 	request: Request,
 	env: ContactEnv,
 	fetchImpl: typeof fetch = globalThis.fetch,
+	rateLimitStore?: RateLimitStore,
 ): Promise<Response> {
 	try {
 		let data: ContactPayload;
@@ -193,6 +246,28 @@ export async function handleContactPost(
 				503,
 				request,
 			);
+		}
+
+		// Per-IP rate limit, only on the path that actually sends email.
+		// Without a client IP the request is not limited.
+		const ip = request.headers.get('CF-Connecting-IP');
+		if (ip) {
+			const store =
+				rateLimitStore ??
+				(globalThis as Record<string, unknown>).caches as
+					| { default?: RateLimitStore }
+					| undefined;
+			const activeStore = store?.default ?? store;
+			if (activeStore && !(await checkAndRecordSend(ip, activeStore))) {
+				return jsonResponse(
+					{
+						error:
+							'Too many contact requests from this address. Please try again later or email jmsabaris@sabatech.dev directly.',
+					},
+					429,
+					request,
+				);
+			}
 		}
 
 		await sendViaResend(name, email, message, env, fetchImpl);
