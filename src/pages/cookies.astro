@@ -6,59 +6,53 @@ import Layout from "../layouts/Layout.astro";
 	<script id="i18n-page-translations" type="application/json" set:html={JSON.stringify({
 		en: {
 			"cookies.title": "Cookies Policy",
-			"cookies.updated": "Last updated: May 2026",
-			"cookies.intro": "This is the standard Spanish legal template. An official English translation will be provided for international clients upon request.",
+			"cookies.updated": "Last updated: December 2026",
+			"cookies.c1.h": "1. Cookies on This Website",
+			"cookies.c1.p": "This website does not use its own or third-party cookies, analytics services, or trackers. No tracking technology is set when you browse it.",
+			"cookies.c2.h": "2. Local Storage of Your Language Choice",
+			"cookies.c2.p": "The only data stored in your browser is your language preference, saved in the browser's local storage (localStorage) under the key sabatech-lang. This storage is strictly functional: it remembers whether you view the site in English or Spanish so that you do not have to choose again on every visit. Functional storage of this kind is exempt from the consent requirement that applies to cookies and similar technologies.",
+			"cookies.c3.h": "3. How to Delete It",
+			"cookies.c3.p": "You can delete this data at any time by using your browser's option to clear browsing data or site data while visiting this website. Your browser's help pages provide specific instructions:",
+			"cookies.c4.h": "4. Changes to This Policy",
+			"cookies.c4.p": "SabaTech may update this cookies policy to reflect changes in the website or in the applicable regulations. Changes take effect when they are published on this page.",
+			"cookies.c5.h": "5. Contact",
+			"cookies.c5.p": "For any question about this cookies policy:",
+			"cookies.c5.label": "Email:",
 		},
 		es: {
 			"cookies.title": "Política de Cookies",
-			"cookies.updated": "Última actualización: Mayo 2026",
-			"cookies.intro": "Plantilla legal estándar en español. Se proporcionará una traducción oficial al inglés para clientes internacionales bajo petición.",
+			"cookies.updated": "Última actualización: diciembre de 2026",
+			"cookies.c1.h": "1. Cookies en este sitio web",
+			"cookies.c1.p": "Este sitio web no utiliza cookies propias ni de terceros, ni servicios de analítica, ni rastreadores. Al navegar por él no se instala ninguna tecnología de seguimiento.",
+			"cookies.c2.h": "2. Almacenamiento local del idioma",
+			"cookies.c2.p": "El único dato que se guarda en su navegador es la preferencia de idioma, almacenada en el almacenamiento local del navegador (localStorage) bajo la clave sabatech-lang. Se trata de un almacenamiento estrictamente funcional: recuerda si usted navega el sitio en inglés o en español para que no tenga que elegirlo de nuevo en cada visita. Este tipo de almacenamiento funcional está exento del requisito de consentimiento que se aplica a las cookies y tecnologías similares.",
+			"cookies.c3.h": "3. Cómo eliminarlo",
+			"cookies.c3.p": "Puede eliminar este dato en cualquier momento utilizando la opción de su navegador para borrar los datos de navegación o los datos del sitio mientras visita esta web. Las páginas de ayuda de su navegador contienen instrucciones específicas:",
+			"cookies.c4.h": "4. Cambios en esta política",
+			"cookies.c4.p": "SabaTech puede actualizar esta política de cookies para reflejar cambios en el sitio web o en la normativa aplicable. Las modificaciones entran en vigor cuando se publican en esta página.",
+			"cookies.c5.h": "5. Contacto",
+			"cookies.c5.p": "Para cualquier cuestión sobre esta política de cookies:",
+			"cookies.c5.label": "Correo electrónico:",
 		}
 	})} />
 	<div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl py-16">
-		<h1 class="text-4xl font-bold mb-6 text-white" data-i18n="cookies.title">Política de Cookies</h1>
-		<p class="text-gray-400 mb-8" data-i18n="cookies.updated">Última actualización: Mayo 2026</p>
-		<p class="text-gray-400 mb-8 italic" data-i18n="cookies.intro">Plantilla legal estándar en español.</p>
+		<h1 class="text-4xl font-bold mb-6 text-white" data-i18n="cookies.title">Cookies Policy</h1>
+		<p class="text-gray-400 mb-8" data-i18n="cookies.updated">Last updated: December 2026</p>
 
 		<div class="prose prose-invert max-w-none">
-			<h2 class="text-2xl font-bold mb-4 text-white">1. ¿Qué son las Cookies?</h2>
-			<p class="text-gray-300 leading-relaxed mb-6">
-				Las cookies son pequeños archivos de texto que se almacenan en su dispositivo cuando visita un sitio web. Se utilizan para recordar sus preferencias y mejorar su experiencia de navegación.
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="cookies.c1.h">1. Cookies on This Website</h2>
+			<p class="text-gray-300 leading-relaxed mb-6" data-i18n="cookies.c1.p">
+				This website does not use its own or third-party cookies, analytics services, or trackers. No tracking technology is set when you browse it.
 			</p>
 
-			<h2 class="text-2xl font-bold mb-4 text-white">2. Tipos de Cookies que Utilizamos</h2>
-
-			<h3 class="text-xl font-semibold mb-3 text-white">2.1 Cookies Necesarias</h3>
-			<p class="text-gray-300 leading-relaxed mb-4">
-				Essenciales para el funcionamiento de nuestro sitio web. Incluyen cookies de autenticación y seguridad.
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="cookies.c2.h">2. Local Storage of Your Language Choice</h2>
+			<p class="text-gray-300 leading-relaxed mb-6" data-i18n="cookies.c2.p">
+				The only data stored in your browser is your language preference, saved in the browser's local storage (localStorage) under the key sabatech-lang. This storage is strictly functional: it remembers whether you view the site in English or Spanish so that you do not have to choose again on every visit. Functional storage of this kind is exempt from the consent requirement that applies to cookies and similar technologies.
 			</p>
-			<p class="text-gray-400 mb-6"><em>Duración: Sesión o 30 días</em></p>
 
-			<h3 class="text-xl font-semibold mb-3 text-white">2.2 Cookies Analíticas</h3>
-			<p class="text-gray-300 leading-relaxed mb-4">
-				Nos ayudan a entender cómo los visitantes utilizan nuestro sitio web, recopilando información de forma anónima sobre qué páginas visitan y con qué frecuencia.
-			</p>
-			<p class="text-gray-400 mb-6"><em>Duración: 30 días a 2 años</em></p>
-
-			<h3 class="text-xl font-semibold mb-3 text-white">2.3 Cookies de Funcionalidad</h3>
-			<p class="text-gray-300 leading-relaxed mb-4">
-				Permiten que el sitio web recuerde las elecciones que realiza (idioma, región) para proporcionarle funcionalidades mejoradas.
-			</p>
-			<p class="text-gray-400 mb-6"><em>Duración: 1 año</em></p>
-
-			<h2 class="text-2xl font-bold mb-4 text-white">3. Cookies de Terceros</h2>
-			<p class="text-gray-300 leading-relaxed mb-4">
-				Nuestro sitio web puede utilizar servicios de terceros que instalan cookies. Estos incluyen:
-			</p>
-			<ul class="list-disc list-inside text-gray-300 mb-6 space-y-2">
-				<li><strong>GitHub:</strong> Para mostrar repositorios y estadísticas de código.</li>
-				<li><strong>Twitter/X:</strong> Para contenido integrado de redes sociales.</li>
-				<li><strong>Google Fonts:</strong> Para cargar fuentes de tipografía.</li>
-			</ul>
-
-			<h2 class="text-2xl font-bold mb-4 text-white">4. Gestión de Cookies</h2>
-			<p class="text-gray-300 leading-relaxed mb-4">
-				Puede configurar su navegador para aceptar, rechazar o eliminar cookies. Consulte la ayuda de su navegador para obtener instrucciones específicas:
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="cookies.c3.h">3. How to Delete It</h2>
+			<p class="text-gray-300 leading-relaxed mb-4" data-i18n="cookies.c3.p">
+				You can delete this data at any time by using your browser's option to clear browsing data or site data while visiting this website. Your browser's help pages provide specific instructions:
 			</p>
 			<ul class="list-disc list-inside text-gray-300 mb-6 space-y-2">
 				<li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer" class="text-teal-brand hover:text-teal-hover">Chrome</a></li>
@@ -67,17 +61,17 @@ import Layout from "../layouts/Layout.astro";
 				<li><a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer" class="text-teal-brand hover:text-teal-hover">Safari</a></li>
 			</ul>
 
-			<h2 class="text-2xl font-bold mb-4 text-white">5. Actualizaciones a esta Política</h2>
-			<p class="text-gray-300 leading-relaxed mb-6">
-				Podemos actualizar esta política de cookies periódicamente. Le notificaremos cualquier cambio significativo mediante un aviso en nuestro sitio web.
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="cookies.c4.h">4. Changes to This Policy</h2>
+			<p class="text-gray-300 leading-relaxed mb-6" data-i18n="cookies.c4.p">
+				SabaTech may update this cookies policy to reflect changes in the website or in the applicable regulations. Changes take effect when they are published on this page.
 			</p>
 
-			<h2 class="text-2xl font-bold mb-4 text-white">6. Contacto</h2>
-			<p class="text-gray-300 leading-relaxed mb-6">
-				Para preguntas sobre esta política de cookies, contáctenos en:
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="cookies.c5.h">5. Contact</h2>
+			<p class="text-gray-300 leading-relaxed mb-4" data-i18n="cookies.c5.p">
+				For any question about this cookies policy:
 			</p>
 			<p class="text-gray-300 leading-relaxed">
-				<strong>Email:</strong> <a href="mailto:jmsabaris@sabatech.dev" class="text-teal-brand hover:text-teal-hover">jmsabaris@sabatech.dev</a>
+				<strong data-i18n="cookies.c5.label">Email:</strong> <a href="mailto:jmsabaris@sabatech.dev" class="text-teal-brand hover:text-teal-hover">jmsabaris@sabatech.dev</a>
 			</p>
 		</div>
 	</div>
