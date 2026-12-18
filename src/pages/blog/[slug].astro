@@ -4,6 +4,7 @@ import Section from "../../components/Section.astro";
 import Container from "../../components/Container.astro";
 import Button from "../../components/Button.astro";
 import Badge from "../../components/Badge.astro";
+import "../../styles/blog-post.css";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
@@ -15,7 +16,14 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const toc = (headings ?? []).filter((h: { depth: number }) => h.depth === 2);
+
+function getReadingTime(body: string) {
+  const words = body.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
+}
+const readingTime = getReadingTime(post.body ?? "");
 
 const postUrl = `https://sabatech.dev/blog/${post.id}`;
 const blogPostingJsonLd = {
@@ -41,7 +49,7 @@ const blogPostingJsonLd = {
 };
 
 function formatDate(date: Date) {
-  return date.toLocaleDateString("en-US", {
+  return date.toLocaleDateString("es-ES", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -55,14 +63,16 @@ const shareTitle = encodeURIComponent(post.data.title);
 <Layout title={`${post.data.title} — SabaTech Blog`} description={post.data.description} ogType="article" jsonLd={blogPostingJsonLd}>
   <Section variant="dark" padding="lg">
     <Container>
-      <article class="max-w-3xl mx-auto">
-        <header class="mb-12">
-          <div class="flex items-center gap-3 mb-4">
-            <time datetime={post.data.pubDate.toISOString()} class="text-slate-400 text-sm">
+      <article class="max-w-5xl mx-auto">
+        <header class="mb-12 max-w-3xl">
+          <div class="blog-meta mb-4">
+            <time datetime={post.data.pubDate.toISOString()}>
               {formatDate(post.data.pubDate)}
             </time>
-            <span class="text-slate-400" aria-hidden="true">·</span>
-            <span class="text-slate-400 text-sm"><span data-i18n="common.by">By</span> {post.data.author}</span>
+            <span class="blog-meta__dot" aria-hidden="true">·</span>
+            <span><span data-i18n="common.by">By</span> {post.data.author}</span>
+            <span class="blog-meta__dot" aria-hidden="true">·</span>
+            <span class="blog-reading-time">{readingTime} min de lectura</span>
           </div>
           <h1 class="text-3xl md:text-5xl font-extrabold text-slate-50 mb-4 leading-tight">
             {post.data.title}
@@ -75,16 +85,22 @@ const shareTitle = encodeURIComponent(post.data.title);
           </div>
         </header>
 
-        <div class="prose prose-invert prose-slate max-w-none
-          prose-headings:text-slate-50 prose-headings:font-bold
-          prose-p:text-slate-300 prose-p:leading-relaxed
-          prose-a:text-teal-brand prose-a:no-underline hover:prose-a:underline
-          prose-strong:text-slate-200
-          prose-code:text-teal-brand prose-code:bg-slate-800 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded
-          prose-pre:bg-slate-800 prose-pre:border prose-pre:border-slate-700
-          prose-li:text-slate-300
-          prose-blockquote:text-slate-400 prose-blockquote:border-teal-brand">
-          <Content />
+        <div class="blog-layout">
+          <div class="radar-article">
+            <Content />
+          </div>
+          {toc.length > 1 && (
+            <aside class="blog-toc" aria-label="Índice de contenidos">
+              <p class="blog-toc__title">En esta edición</p>
+              <nav>
+                <ul>
+                  {toc.map((h: { slug: string; text: string }) => (
+                    <li><a href={`#${h.slug}`}>{h.text}</a></li>
+                  ))}
+                </ul>
+              </nav>
+            </aside>
+          )}
         </div>
 
         <footer class="mt-12 pt-8 border-t border-slate-700">
