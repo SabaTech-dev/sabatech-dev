@@ -35,10 +35,25 @@ export function allowSend(count: number, limit: number): boolean {
 	return count < limit;
 }
 
-// Minimal Cache API shape used here (compatible with caches.default).
-export interface RateLimitStore {
-	match(key: string): Promise<Response | undefined>;
-	put(key: string, response: Response): Promise<void>;
+// Minimal Cache-like surface used by the rate limiter. The key accepts any
+// form the runtime cache takes (Request or URL string), typed unknown so the
+// module stays decoupled from platform types.
+export interface RateLimitCache {
+	match(key: unknown): Promise<Response | undefined>;
+	put(key: unknown, response: Response): Promise<void>;
+}
+
+// Either a Cache itself (what tests inject) or a CacheStorage-like object
+// exposing a default cache (what caches.default provides in Workers).
+export type RateLimitStore = RateLimitCache | { default: RateLimitCache };
+
+// Normalize both shapes to a single Cache-like value.
+function resolveStore(store?: RateLimitStore): RateLimitCache | undefined {
+	if (!store) return undefined;
+	if ('default' in store) return store.default;
+	// Runtime guard: some hosts expose a CacheStorage without .default.
+	if (typeof store.put !== 'function') return undefined;
+	return store;
 }
 
 /**
@@ -48,7 +63,7 @@ export interface RateLimitStore {
  */
 export async function checkAndRecordSend(
 	ip: string,
-	store: RateLimitStore,
+	store: RateLimitCache,
 ): Promise<boolean> {
 	try {
 		const key = RATE_LIMIT_CACHE_PREFIX + ip;
@@ -254,10 +269,8 @@ export async function handleContactPost(
 		if (ip) {
 			const store =
 				rateLimitStore ??
-				(globalThis as Record<string, unknown>).caches as
-					| { default?: RateLimitStore }
-					| undefined;
-			const activeStore = store?.default ?? store;
+				((globalThis as Record<string, unknown>).caches as RateLimitStore | undefined);
+			const activeStore = resolveStore(store);
 			if (activeStore && !(await checkAndRecordSend(ip, activeStore))) {
 				return jsonResponse(
 					{
