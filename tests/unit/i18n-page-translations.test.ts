@@ -89,23 +89,20 @@ for (const { name, file } of PAGES) {
 	});
 }
 
-test("owner placeholders are still visible on privacy and terms", (t) => {
-	const expected: Record<string, string[]> = {
-		"privacy/index.html": ["[TITULAR]", "[NIF]", "[DIRECCIÓN]"],
-		"terms/index.html": ["[TITULAR]"],
-	};
-	for (const [file, markers] of Object.entries(expected)) {
+test("owner is identified and no placeholder remains on privacy and terms", (t) => {
+	const owner = "Jose Manuel Sabarís García";
+	const files = ["privacy/index.html", "terms/index.html"];
+	for (const file of files) {
 		const path = join(process.cwd(), "dist", file);
 		if (!existsSync(path)) {
 			t.skip("dist not built yet (run npm run build)");
 			return;
 		}
 		const html = readFileSync(path, "utf8");
-		for (const marker of markers) {
-			assert.ok(
-				html.includes(marker),
-				`placeholder ${marker} missing in dist/${file}`,
-			);
-		}
+		assert.ok(html.includes(owner), `owner name missing in dist/${file}`);
+		assert.ok(
+			!/\[(TITULAR|NIF|DIRECCIÓN)\]/.test(html),
+			`placeholder marker left in dist/${file}`,
+		);
 	}
 });
