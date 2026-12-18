@@ -282,3 +282,18 @@ test('raw-html rule: raw html in title or description fails', () => {
   const r2 = validatePost(withDescHandler, { mode: 'archive' }) as Result;
   assert.ok(errorsFor(r2, 'raw-html').some((e: Issue) => e.message.includes('description')));
 });
+
+test('raw-html rule: a stray < in title or description fails (json-ld breakout)', () => {
+  const withAngle = VALID_STRICT.replace(
+    'title: "Radar Tecnológico: OpenCode 2.6 mata Electron"',
+    'title: "Radar Tecnológico: </script><script>alert(1)</script>"',
+  );
+  const r1 = validatePost(withAngle, { mode: 'new' }) as Result;
+  assert.ok(errorsFor(r1, 'raw-html').some((e: Issue) => e.message.includes('<')));
+  const withDescAngle = VALID_STRICT.replace(
+    'description: "Los movimientos del día en lenguajes, IA y seguridad, con fuentes verificadas. Edición del 18 de diciembre de 2026."',
+    'description: "Resumen con <algo> raro dentro."',
+  );
+  const r2 = validatePost(withDescAngle, { mode: 'archive' }) as Result;
+  assert.ok(errorsFor(r2, 'raw-html').some((e: Issue) => e.message.includes('<')));
+});

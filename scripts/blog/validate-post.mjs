@@ -211,6 +211,10 @@ export function validatePost(text, { mode }) {
     if (RAW_TAG_RE.test(value) || ON_ATTR_RE.test(value) || FRONT_SCHEME_RE.test(value)) {
       add('raw-html', fmLineOf(key), `HTML crudo o esquema peligroso en "${key}" del frontmatter`);
     }
+    // JSON-LD breakout: a bare `<` in frontmatter escapes the ld+json tag
+    if (value.includes('<')) {
+      add('raw-html', fmLineOf(key), `carácter "<" en "${key}" del frontmatter (riesgo de escape del JSON-LD)`);
+    }
   }
 
   // R7 TL;DR (strict only)

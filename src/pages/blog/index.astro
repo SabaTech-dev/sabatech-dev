@@ -6,6 +6,7 @@ import Card from "../../components/Card.astro";
 import Badge from "../../components/Badge.astro";
 import Button from "../../components/Button.astro";
 import { getCollection } from "astro:content";
+import { serializeJsonLd } from "../../lib/jsonld";
 
 const posts = (await getCollection("blog", ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
@@ -54,7 +55,7 @@ function formatDate(date: Date) {
 ---
 
 <Layout title="Blog — SabaTech" description="Technical articles on AI security, QA automation, DevSecOps, and multi-agent orchestration." jsonLd={blogGraphJsonLd}>
-  <script id="i18n-page-translations" type="application/json" set:html={JSON.stringify({
+  <script id="i18n-page-translations" type="application/json" set:html={serializeJsonLd({
     en: {
       "blog.title": "Blog",
       "blog.desc": "Technical insights on AI security, QA automation, DevSecOps, and multi-agent orchestration.",
