@@ -71,14 +71,18 @@ npx playwright test             # tests e2e
 
 ### Publicación del radar diario por pull request
 
-Cuando `main` esté protegido mediante ruleset, el radar diario (`scripts/publish-daily-radar.sh`) no debe hacer push directo a `main`. El flujo será:
+El comportamiento por defecto de `scripts/publish-daily-radar.sh` es el flujo por pull request (`PUBLISH_MODE=pr`): genera y valida el post, crea la rama `radar/<fecha>` en un worktree efímero, la sube y abre un pull request con `gh`. El checkout principal nunca cambia de rama. Con `PUBLISH_MODE=direct` se conserva el comportamiento anterior (commit y push directos a `main`) para quien lo pida expresamente.
 
-1. Crear una rama desde `main` (p. ej. `blog/radar-<fecha>`).
-2. Generar el post del día y hacer commit del nuevo `.md`.
-3. Subir la rama y abrir un pull request; el CI ejecuta los seis jobs sobre ella.
-4. Fusionar solo con el run en verde; Cloudflare Pages despliega al llegar a `main`.
+Automatización (`job automerge-radar` en `.github/workflows/ci.yml`): cuando el pull request procede de una rama `radar/*`, su autor es `SabaTech-dev` y los archivos cambiados son exclusivamente `src/content/blog/radar-tecnologico-*.md`, el job activa `gh pr merge --auto --merge`, que fusiona en cuanto el CI esté en verde; en cualquier otro caso no hace nada y registra en el log qué condición falló.
 
-Los checks obligatorios del ruleset de `main` deben ser los nombres exactos de los jobs: `codeql`, `e2e`, `integration`, `quality`, `sast`, `unit`.
+Qué necesita el repositorio para que la fusión automática espere al CI: un ruleset de rama sobre `main` que exija como checks obligatorios los seis nombres exactos de los jobs — `codeql`, `e2e`, `integration`, `quality`, `sast`, `unit` — y que bloquee la fusión mientras no estén en verde. Con `--auto`, GitHub confirma el pull request y lo fusiona automáticamente cuando esos checks pasan.
+
+Flujo detallado:
+
+1. El script genera el post del día en un temporal, lo valida en modo estricto y crea la rama `radar/<fecha>` desde `origin/main` en un worktree efímero.
+2. Hace commit del nuevo `.md` en esa rama y la sube.
+3. Abre el pull request (o enlaza el existente); el CI ejecuta los seis jobs sobre ella y `automerge-radar` la fusiona si cumple las condiciones.
+4. Cloudflare Pages despliega al llegar a `main`.
 
 ## 📦 Deployment
 
