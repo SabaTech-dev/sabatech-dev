@@ -1,0 +1,240 @@
+#!/usr/bin/env node
+// validate-post.mjs — Validates radar blog posts against docs/blog/radar-post-template.md.
+//
+// Usage:
+//   node scripts/blog/validate-post.mjs --new <post.md>      # strict, for new posts
+//   node scripts/blog/validate-post.mjs --archive <post.md>  # historical editions
+//
+// Exit codes: 0 valid · 1 validation errors · 2 usage/read error.
+// Pure functions are exported so tests can import them without the CLI.
+
+import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+
+const EMOJI_RE = /[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]/gu;
+const VERIFIED_RE = /\[VERIFICAD[AO][^\]]*\]/i;
+const WALL_MAX_CHARS = 300;
+const TLDR_MAX_ITEMS = 6;
+
+// Internal metadata that must never appear in a published post
+// (source: docs/blog/radar-post-template.md, rule "sin metadatos internos").
+const INTERNAL_METADATA_PATTERNS = [
+  { re: /autocli/i, label: 'autocli' },
+  { re: /jokerserver/i, label: 'Host interno (jokerserver)' },
+  { re: /\bcita-check\b/i, label: 'cita-check' },
+  { re: /\bweb_fetch\b/i, label: 'web_fetch' },
+  { re: /\bweb_search\b/i, label: 'web_search' },
+  { re: /^\s*(?:>\s*)?[*_]{0,2}\s*Generado\b/i, label: 'línea "Generado…"' },
+  { re: /\bcron [`'"]?tech-radar/i, label: 'nombre del cron interno' },
+];
+
+function lineLength(text) {
+  return text.length;
+}
+
+/** Parses the leading YAML-ish frontmatter of a markdown file (flat keys only). */
+export function parseFrontmatter(text) {
+  const block = parseFrontmatterBlock(text);
+  return block.data;
+}
+
+function parseFrontmatterBlock(text) {
+  const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
+  if (!match) return { data: {}, startLine: 0, endLine: 0, raw: '' };
+  const raw = match[1];
+  const lines = raw.split(/\r?\n/);
+  const data = {};
+  for (const line of lines) {
+    const m = /^([A-Za-z][\w-]*)\s*:\s*(.*)$/.exec(line);
+    if (m) data[m[1]] = m[2].trim().replace(/^"(.*)"$/, '$1');
+  }
+  const startLine = 1;
+  const endLine = text.slice(0, match.index).split(/\r?\n/).length + lines.length + 1;
+  return { data, startLine, endLine, raw };
+}
+
+function bodyAndOffset(text) {
+  const fm = parseFrontmatterBlock(text);
+  if (fm.endLine === 0) return { body: text, offset: 0 };
+  const rest = text.slice(text.indexOf('---', 3) + 3);
+  return { body: rest.replace(/^\r?\n/, ''), offset: fm.endLine };
+}
+
+function globalLineOf(offset, bodyOffset) {
+  // bodyOffset is 0-based index within body; frontmatter occupies offset lines.
+  return bodyOffset + offset + 1;
+}
+
+/** Strips markdown link destinations, leaving prose (inline code URLs stay visible and are flagged). */
+function visibleProse(line) {
+  return line.replace(/\]\([^)]*\)/g, ' ');
+}
+
+function hasEmoji(line) {
+  EMOJI_RE.lastIndex = 0;
+  return EMOJI_RE.test(line);
+}
+
+function isHeading(line) {
+  return /^#{1,6}\s/.test(line);
+}
+
+function isListItem(line) {
+  return /^\s*(?:[-*+]|\d+[.)])\s+/.test(line);
+}
+
+function isTableRow(line) {
+  return /^\s*\|/.test(line);
+}
+
+function isQuoteLine(line) {
+  return /^\s*>/.test(line);
+}
+
+/** Splits body into TL;DR heading line + its list items (list ends at next heading or prose paragraph). */
+function extractTldr(body) {
+  const lines = body.split(/\r?\n/);
+  const headingIdx = lines.findIndex((l) => /^##\s+TL;DR\b/.test(l));
+  if (headingIdx === -1) return null;
+  const items = [];
+  let i = headingIdx + 1;
+  let sawList = false;
+  for (; i < lines.length; i++) {
+    const line = lines[i];
+    if (isHeading(line)) break;
+    if (line.trim() === '') continue;
+    if (isListItem(line)) {
+      sawList = true;
+      items.push({ line, number: i + 1 });
+      continue;
+    }
+    break;
+  }
+  return { headingNumber: headingIdx + 1, sawList, items };
+}
+
+/**
+ * Validates a radar post.
+ * @param {string} text full file contents (frontmatter + body)
+ * @param {{ mode: 'new' | 'archive' }} opts mode `new` = strict, `archive` = historical editions
+ * @returns {{ ok: boolean, errors: Array<{rule:string,line:number,message:string}>, warnings: Array }}
+ */
+export function validatePost(text, { mode }) {
+  const strict = mode === 'new';
+  const errors = [];
+  const warnings = [];
+  const add = (rule, line, message) => errors.push({ rule, line, message });
+
+  const fmBlock = parseFrontmatterBlock(text);
+  const fm = fmBlock.data;
+  const fmLineOf = (key) => {
+    const idx = fmBlock.raw.split(/\r?\n/).findIndex((l) => new RegExp(`^${key}\\s*:`).test(l));
+    return idx === -1 ? 1 : idx + 2;
+  };
+
+  // R1 frontmatter
+  for (const key of ['title', 'description', 'pubDate']) {
+    if (!fm[key] || String(fm[key]).trim() === '') {
+      add('frontmatter', 1, `frontmatter sin campo "${key}" (o vacío)`);
+    }
+  }
+
+  // R2/R3 title rules
+  const title = String(fm.title ?? '');
+  if (title) {
+    if (hasEmoji(title)) add('title-emoji', fmLineOf('title'), 'el "title" del frontmatter contiene emojis');
+    if (VERIFIED_RE.test(title)) add('title-verified', fmLineOf('title'), 'el "title" contiene la etiqueta [VERIFICADA]');
+  }
+
+  const { body, offset } = bodyAndOffset(text);
+  const lines = body.split(/\r?\n/);
+
+  // R4/R5 headings + R10 metadata, line by line
+  lines.forEach((line, i) => {
+    const n = globalLineOf(i, offset);
+    if (isHeading(line)) {
+      if (hasEmoji(line)) add('heading-emoji', n, `encabezado con emojis: "${line.slice(0, 60).trim()}"`);
+      if (VERIFIED_RE.test(line)) add('heading-verified', n, 'encabezado con la etiqueta [VERIFICADA]');
+    }
+    for (const { re, label } of INTERNAL_METADATA_PATTERNS) {
+      if (re.test(line)) add('internal-metadata', n, `metadato interno (${label}): "${line.slice(0, 60).trim()}"`);
+    }
+  });
+
+  // R6 raw urls: strip links and inline code, then look for bare http(s) anywhere
+  lines.forEach((line, i) => {
+    const prose = visibleProse(line);
+    const m = /https?:\/\/\S*/.exec(prose);
+    if (m) add('raw-url', globalLineOf(i, offset), `URL cruda visible: "${m[0].slice(0, 60)}" (usa [texto](url))`);
+  });
+
+  // R7 TL;DR (strict only)
+  if (strict) {
+    const tldr = extractTldr(body);
+    if (!tldr) {
+      add('tldr', 1, 'falta la sección "## TL;DR"');
+    } else {
+      if (!tldr.sawList) add('tldr', tldr.headingNumber + offset, '"## TL;DR" no tiene lista de noticias');
+      if (tldr.items.length > TLDR_MAX_ITEMS) {
+        add('tldr', tldr.headingNumber + offset, `"## TL;DR" tiene ${tldr.items.length} viñetas (máximo ${TLDR_MAX_ITEMS})`);
+      }
+      for (const item of tldr.items) {
+        if (!/\]\(https?:\/\/[^)]+\)/.test(item.line)) {
+          add('tldr', item.number + offset, 'viñeta del TL;DR sin enlace [texto](url)');
+        }
+      }
+    }
+
+    // R8 closing: "Qué vigilar" section or italic signature line
+    const hasClosing = lines.some((l) => /^##\s+Qué vigilar/i.test(l));
+    const hasSignature = lines.some((l) => /^\*[^*]+\*\.?\s*$/.test(l) && /\]\(https?:\/\/|\bsabatech/i.test(l));
+    if (!hasClosing && !hasSignature) {
+      add('closing', lines.length, 'falta el cierre ("## Qué vigilar…") o la firma con enlace interno');
+    }
+
+    // R9 walls: list items that are text walls (skip tables and quotes)
+    lines.forEach((line, i) => {
+      if (isListItem(line) && !isTableRow(line) && !isQuoteLine(line) && lineLength(line) > WALL_MAX_CHARS) {
+        add('wall', globalLineOf(i, offset), `viñeta de ${lineLength(line)} caracteres (máximo ~${WALL_MAX_CHARS})`);
+      }
+    });
+  }
+
+  return { ok: errors.length === 0, errors, warnings };
+}
+
+function main() {
+  const args = process.argv.slice(2);
+  const mode = args.includes('--new') ? 'new' : args.includes('--archive') ? 'archive' : null;
+  const file = args.find((a) => !a.startsWith('--'));
+  if (!mode || !file) {
+    console.error('Uso: validate-post.mjs --new|--archive <post.md>');
+    process.exit(2);
+  }
+  let text;
+  try {
+    text = readFileSync(file, 'utf8');
+  } catch (err) {
+    console.error(`ERROR: no se puede leer ${file}: ${err.message}`);
+    process.exit(2);
+  }
+  const result = validatePost(text, { mode });
+  for (const e of result.errors) {
+    console.log(`${file}:${e.line}: [${e.rule}] ${e.message}`);
+  }
+  if (result.ok) {
+    console.log(`OK (${mode}): ${file}`);
+    process.exit(0);
+  }
+  console.log(`FALLO (${mode}): ${file} — ${result.errors.length} errores`);
+  process.exit(1);
+}
+
+// Only run CLI when executed directly (import as module keeps it side-effect free).
+const invokedAsScript = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (invokedAsScript) {
+  await main().catch((err) => {
+    console.error(err);
+    process.exit(2);
+  });
+}

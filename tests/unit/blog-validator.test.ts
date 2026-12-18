@@ -1,0 +1,232 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+// @ts-expect-error - plain .mjs module without type declarations
+import { validatePost, parseFrontmatter } from '../../scripts/blog/validate-post.mjs';
+
+interface Issue { rule: string; line: number; message: string }
+interface Result { ok: boolean; errors: Issue[]; warnings: Issue[] }
+
+function errorsFor(result: Result, rule: string): Issue[] {
+  return result.errors.filter((e: Issue) => e.rule === rule);
+}
+
+const VALID_STRICT = `---
+title: "Radar Tecnológico: OpenCode 2.6 mata Electron"
+description: "Los movimientos del día en lenguajes, IA y seguridad, con fuentes verificadas. Edición del 18 de diciembre de 2026."
+pubDate: "2026-12-18"
+author: "Alfred"
+tags: ["radar-tecnologico"]
+---
+
+La agenda del día la domina el desktop nativo y un parche de kernel urgente.
+
+## TL;DR
+- **OpenCode 2.6 mata Electron** — desktop nativo en Rust, [changelog oficial](https://opencode.ai/changelog/v2.6.0).
+- **Privesc en kTLS** — parchear ya, [aviso en oss-sec](https://seclists.org/oss-sec/2026/q4/1214).
+
+## Seguridad — privesc en kernel Linux
+
+> **Por qué importa:** cualquier servidor con el módulo cargado es root en minutos.
+
+Detalle técnico con números y versiones concretas.
+
+**Fuente:** [oss-sec](https://seclists.org/oss-sec/2026/q4/1214)
+
+## Qué vigilar mañana
+- Ventana de parcheo y métricas de despliegue.
+
+---
+*Radar Tecnológico diario de SabaTech — [sabatech.dev](https://sabatech.dev)*
+`;
+
+test('strict mode: a compliant post passes', () => {
+  const r = validatePost(VALID_STRICT, { mode: 'new' }) as Result;
+  assert.equal(r.ok, true, JSON.stringify(r.errors, null, 2));
+  assert.equal(r.errors.length, 0);
+});
+
+test('archive mode: a post without TL;DR or closing still passes', () => {
+  const post = `---
+title: "Radar Tecnológico — 10 de noviembre de 2026"
+description: "Edición del 10 de noviembre de 2026."
+pubDate: "2026-11-10"
+author: "Alfred"
+---
+
+Titulares con [enlace](https://example.com) y párrafos larguísimos que en modo
+estricto serían un muro pero en archive no se exigen.
+
+- Viñeta larga con más de trescientos caracteres para comprobar que el modo archive no la rechaza: ${'x'.repeat(320)}
+
+**Fuente:** [ejemplo](https://example.com)
+`;
+  const r = validatePost(post, { mode: 'archive' }) as Result;
+  assert.equal(r.ok, true, JSON.stringify(r.errors, null, 2));
+});
+
+test('archive mode still rejects raw urls, emoji headings and metadata', () => {
+  const post = `---
+title: "Radar Tecnológico — 10 de noviembre de 2026"
+description: "Edición del 10 de noviembre de 2026."
+pubDate: "2026-11-10"
+author: "Alfred"
+---
+
+## 🔝 Titulares del día
+- La fuente: https://example.com/noticia
+
+Generado 20:00 CET (cron tech-radar diario)
+`;
+  const r = validatePost(post, { mode: 'archive' }) as Result;
+  assert.equal(r.ok, false);
+  assert.ok(errorsFor(r, 'heading-emoji').length >= 1);
+  assert.ok(errorsFor(r, 'raw-url').length >= 1);
+  assert.ok(errorsFor(r, 'internal-metadata').length >= 1);
+});
+
+test('every error carries its own line number', () => {
+  const post = VALID_STRICT.replace('- **Privesc en kTLS** — parchear ya, [aviso en oss-sec](https://seclists.org/oss-sec/2026/q4/1214).', '- Privesc sin enlace');
+  const r = validatePost(post, { mode: 'new' }) as Result;
+  const tldr = errorsFor(r, 'tldr').find((e: Issue) => e.message.includes('enlace'));
+  assert.ok(tldr, 'expected a TL;DR item without link');
+  assert.ok(tldr.line > 12, `expected a real line number, got ${tldr.line}`);
+});
+
+test('frontmatter rule: missing fields fail', () => {
+  const post = `---
+title: "Radar Tecnológico"
+---
+
+Cuerpo con [enlace](https://example.com).
+`;
+  const r = validatePost(post, { mode: 'new' }) as Result;
+  assert.ok(errorsFor(r, 'frontmatter').length >= 1);
+  assert.ok(errorsFor(r, 'frontmatter').some((e: Issue) => e.message.includes('description')));
+});
+
+test('frontmatter rule: empty frontmatter block fails', () => {
+  const r = validatePost('# Sin frontmatter\n\ntexto\n', { mode: 'new' }) as Result;
+  assert.ok(errorsFor(r, 'frontmatter').length >= 1);
+});
+
+test('title-emoji rule: emojis in title fail in both modes', () => {
+  const post = VALID_STRICT.replace('title: "Radar Tecnológico: OpenCode 2.6 mata Electron"', 'title: "Radar Tecnológico: 🎯 titulares"');
+  for (const mode of ['new', 'archive'] as const) {
+    const r = validatePost(post, { mode }) as Result;
+    assert.ok(errorsFor(r, 'title-emoji').length === 1, `mode ${mode}`);
+  }
+});
+
+test('title-verified rule: [VERIFICADA] in title fails', () => {
+  const post = VALID_STRICT.replace('title: "Radar Tecnológico: OpenCode 2.6 mata Electron"', 'title: "Radar Tecnológico: OpenCode [VERIFICADA ✅]"');
+  const r = validatePost(post, { mode: 'new' }) as Result;
+  assert.ok(errorsFor(r, 'title-verified').length === 1);
+});
+
+test('heading-emoji rule: emoji in H2/H3 fails', () => {
+  const post = VALID_STRICT.replace('## Seguridad — privesc en kernel Linux', '## 🔒 Seguridad');
+  const r = validatePost(post, { mode: 'new' }) as Result;
+  assert.equal(errorsFor(r, 'heading-emoji').length, 1);
+});
+
+test('heading-verified rule: [VERIFICADA] in a heading fails', () => {
+  const post = VALID_STRICT.replace('## Seguridad — privesc en kernel Linux', '## Seguridad [VERIFICADA ✅]');
+  const r = validatePost(post, { mode: 'new' }) as Result;
+  assert.equal(errorsFor(r, 'heading-verified').length, 1);
+});
+
+test('raw-url rule: bare urls fail, markdown links and inline code pass', () => {
+  const post = `---
+title: "Radar"
+description: "d"
+pubDate: "2026-01-01"
+---
+
+Véase [el anuncio](https://go.dev/blog/jsonv2) y el campo \`https://no-es-un-enlace\`.
+
+## TL;DR
+- **Noticia** — [enlace](https://example.com)
+
+Cierre.
+`;
+  const r = validatePost(post, { mode: 'new' }) as Result;
+  // strict mode: even inline-code urls are flagged, but markdown links are not
+  assert.equal(errorsFor(r, 'raw-url').length, 1, JSON.stringify(errorsFor(r, 'raw-url')));
+  assert.ok(errorsFor(r, 'raw-url')[0].message.includes('no-es-un-enlace'));
+});
+
+test('raw-url rule: urls inside markdown link destinations are not flagged', () => {
+  const post = VALID_STRICT;
+  const r = validatePost(post, { mode: 'new' }) as Result;
+  assert.equal(errorsFor(r, 'raw-url').length, 0);
+});
+
+test('tldr rule (strict): missing TL;DR fails', () => {
+  const post = VALID_STRICT.replace(/## TL;DR[\s\S]*?\n\n## Seguridad/, '## Seguridad');
+  const r = validatePost(post, { mode: 'new' }) as Result;
+  assert.ok(errorsFor(r, 'tldr').some((e: Issue) => e.message.includes('TL;DR')));
+});
+
+test('tldr rule (strict): more than six bullets fails', () => {
+  const bullets = Array.from({ length: 7 }, (_v, i) => `- **Noticia ${i + 1}** — [enlace](https://example.com/${i + 1}).`).join('\n');
+  const post = VALID_STRICT.replace(
+    /## TL;DR\n(- .*\n)+/,
+    `## TL;DR\n${bullets}\n`,
+  );
+  const r = validatePost(post, { mode: 'new' }) as Result;
+  assert.ok(errorsFor(r, 'tldr').some((e: Issue) => e.message.includes('viñetas') || e.message.includes('bullets')));
+});
+
+test('tldr rule (strict): a bullet without a link fails', () => {
+  const post = VALID_STRICT.replace(
+    '- **Privesc en kTLS** — parchear ya, [aviso en oss-sec](https://seclists.org/oss-sec/2026/q4/1214).',
+    '- **Privesc en kTLS** — parchear ya, sin enlace.',
+  );
+  const r = validatePost(post, { mode: 'new' }) as Result;
+  assert.equal(errorsFor(r, 'tldr').length, 1);
+  assert.ok(errorsFor(r, 'tldr')[0].message.includes('enlace'));
+});
+
+test('closing rule (strict): no closing and no signature fails', () => {
+  const post = VALID_STRICT.replace(/## Qué vigilar mañana[\s\S]*$/, '');
+  const r = validatePost(post, { mode: 'new' }) as Result;
+  assert.ok(errorsFor(r, 'closing').length === 1);
+});
+
+test('closing rule (strict): signature alone passes', () => {
+  const post = VALID_STRICT.replace(/## Qué vigilar mañana[\s\S]*$/, '---\n*Radar Tecnológico diario de SabaTech — [sabatech.dev](https://sabatech.dev)*\n');
+  const r = validatePost(post, { mode: 'new' }) as Result;
+  assert.equal(errorsFor(r, 'closing').length, 0);
+});
+
+test('wall rule (strict): bullets over 300 chars fail', () => {
+  const post = VALID_STRICT.replace(
+    '- **Privesc en kTLS** — parchear ya, [aviso en oss-sec](https://seclists.org/oss-sec/2026/q4/1214).',
+    `- **Privesc en kTLS** — ${'detalle repetido '.repeat(24)}`,
+  );
+  const r = validatePost(post, { mode: 'new' }) as Result;
+  assert.equal(errorsFor(r, 'wall').length, 1);
+});
+
+test('internal-metadata rule: autocli, jokerserver, Generado, cita-check, web_fetch all fail', () => {
+  const snippets: [string, string][] = [
+    ['autocli', 'Fuentes vía autocli adapters'],
+    ['jokerserver', '**Host:** jokerserver'],
+    ['Generado', 'Generado 20:00 CET (cron tech-radar)'],
+    ['cita-check', 'enlaces verificados con cita-check'],
+    ['web_fetch', 'verificación primaria con web_fetch'],
+    ['cron tech-radar', '**Fuente:** cron `tech-radar` · 20:00'],
+  ];
+  for (const [name, line] of snippets) {
+    const post = VALID_STRICT.replace('Detalle técnico con números y versiones concretas.', line);
+    const r = validatePost(post, { mode: 'new' }) as Result;
+    assert.ok(errorsFor(r, 'internal-metadata').length >= 1, `expected ${name} to be flagged`);
+  }
+});
+
+test('parseFrontmatter: returns title, description and pubDate', () => {
+  const fm = parseFrontmatter(VALID_STRICT) as Record<string, string>;
+  assert.equal(fm.title, 'Radar Tecnológico: OpenCode 2.6 mata Electron');
+  assert.equal(fm.pubDate, '2026-12-18');
+  assert.ok(fm.description.length > 10);
+});
