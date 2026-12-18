@@ -12,6 +12,8 @@
     "check": "astro check",
     "test": "node --test \"tests/unit/**/*.test.ts\"",
     "test:e2e": "playwright test",
+    "test:blog-archive": "node scripts/blog/validate-post.mjs --archive src/content/blog/radar-tecnologico-*.md",
+    "test:blog-custody": "node scripts/ci/check-blog-custody.mjs dist",
     "deploy": "npm run build && rsync -a --delete dist/ /srv/sabatech.dev/www/ && sudo systemctl reload nginx",
     "astro": "astro"
   },
