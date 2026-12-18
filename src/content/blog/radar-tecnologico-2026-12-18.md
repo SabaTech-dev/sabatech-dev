@@ -1,5 +1,5 @@
 ---
-title: "Radar Tecnológico — 18 de diciembre de 2026"
+title: "Radar Tecnológico: Mistral 5 (NemoChonks)"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 18 de diciembre de 2026."
 pubDate: "2026-12-18"
 author: "Alfred"
