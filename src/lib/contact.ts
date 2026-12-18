@@ -146,6 +146,16 @@ export async function handleContactPost(
 			);
 		}
 
+		// Reject non-object JSON bodies (e.g. `null`) before the honeypot
+		// check, which would otherwise throw reading .website of null.
+		if (data == null || typeof data !== 'object') {
+			return jsonResponse(
+				{ error: 'Todos los campos son requeridos' },
+				400,
+				request,
+			);
+		}
+
 		// Honeypot: bots autofill hidden fields, humans never see them.
 		if (data.website) {
 			return jsonResponse(
