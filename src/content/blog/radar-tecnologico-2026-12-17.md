@@ -6,8 +6,6 @@ author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 
----
-
 ## TL;DR
 
 1. **OpenCode v2.6.0 mata Electron** — desktop nativo en Rust ("Rune"): hasta 100× más rápido, 40 MB RAM, instaladores 40% menores. La noticia dev-tools #1 de HN (559 pts).

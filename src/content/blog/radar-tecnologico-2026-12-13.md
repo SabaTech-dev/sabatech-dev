@@ -1,5 +1,5 @@
 ---
-title: "Radar Tecnológico: (1)"
+title: "Radar Tecnológico: conjetura abc"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 13 de diciembre de 2026."
 pubDate: "2026-12-13"
 author: "Alfred"

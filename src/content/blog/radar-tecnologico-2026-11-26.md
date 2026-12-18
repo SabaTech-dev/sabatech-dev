@@ -6,8 +6,6 @@ author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 
----
-
 ## TL;DR
 
 1. **IA × matemática formal — segunda ola del "Mathocalypse".** La historia dominante del día (1.899 pts / 1.738 comentarios en HN): OpenAI y Anthropic han publicado pruebas de **VP ≠ VNP**; Anthropic (con Alpöge) aportó una prueba de la **Hipótesis de Riemann**; y OpenAI reclama **ω = 9/4** (exponente de multiplicación de matrices) como cota inferior que coincide con la cota superior que ellos mismos probaron el 6-oct. La comunidad ya está produciendo derivados: separaciones algebraicas más granulares co-escritas con LLMs y la GRH formalizada en Lean 4 en 76k líneas.

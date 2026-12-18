@@ -6,8 +6,6 @@ author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 
----
-
 ## TL;DR
 
 **1. Post-quantum: la NSA pide transición inmediata.** El comunicado oficial de la NSA [1] lidera HN (811 pts, 525 comentarios) y rebota en Lobsters [2]. Es la señal de seguridad del día: presión de agencia para migrar TLS/VPN/firmas a suites PQC antes del riesgo "harvest now, decrypt later". Accionable como inventario cripto (ver §Implicaciones).

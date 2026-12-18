@@ -222,6 +222,14 @@ test('body H1 is removed', () => {
   assert.ok(out.includes('## Sección'));
 });
 
+test('leading and doubled horizontal rules are dropped (Astro swallows them)', () => {
+  const out = transformBody('\n---\n\n## TL;DR\n\n1. **A** — [x](https://example.com)\n\n---\n\n---\n\n## Siguiente\n\ntexto\n');
+  const lines = out.split('\n').filter((l: string) => l.trim() !== '');
+  assert.notEqual(lines[0], '---', `first non-blank line must not be a rule: ${lines[0]}`);
+  assert.ok(out.includes('## TL;DR'));
+  assert.ok(!out.includes('---\n\n---'));
+});
+
 test('content inside fenced code blocks is untouched', () => {
   const fence = '```\necho "install tls /bin/false" | sudo tee /etc/modprobe.d/x.conf\n```\n';
   const out = transformBody(fence + '\nFuente: https://example.com\n');
@@ -232,6 +240,14 @@ test('content inside fenced code blocks is untouched', () => {
 test('headline extraction: bold text wins, numbering is stripped', () => {
   const headline = extractHeadline('## TL;DR\n\n1. **OpenCode v2.6.0 mata Electron** — desktop nativo en Rust.\n2. **Segunda** — más.\n');
   assert.equal(headline, 'OpenCode v2.6.0 mata Electron');
+});
+
+test('headline extraction: enumeration markers and letterless bolds are rejected', () => {
+  const h = extractHeadline('## TL;DR\n\nEl domingo lo dominan: **(1)** el preprint sobre la **conjetura abc** arrasa en HN.\n');
+  assert.equal(h, 'conjetura abc');
+  const h2 = extractHeadline('## TL;DR\n\n1. **(1) la iteración acelerada de modelos flash agénticos** — detalle.\n');
+  assert.equal(h2, 'la iteración acelerada de modelos flash agénticos');
+  assert.equal(extractHeadline('## TL;DR\n\n1. **(1)** y **(2)**.\n'), null);
 });
 
 test('headline extraction: plain list item and heading variants', () => {

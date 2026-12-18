@@ -6,8 +6,6 @@ author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 
----
-
 ## TL;DR
 
 Jornada dominada por **IA ofensiva vs. defensiva**: Google lanza **Gemini Titanium** (modelo frontera de ciberdefensa) el mismo día que Krebs documenta cómo plataformas de ataque IA (ARTEX y forks) están detrás de una ola de brechas en EEUU, y Allstate reporta ataques "casi continuos" con herramientas IA. En modelos, **DeepSeek V4.1 Flash 1214** se cuela al top-5 de un benchmark de código real a precio de ganga ($0.13/tarea resuelta). En estándares, **MCP Apps** (interfaces HTML interactivas dentro de conversaciones IA) gana tracción y abre debate sobre el futuro del navegador.

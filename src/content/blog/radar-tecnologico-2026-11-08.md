@@ -6,8 +6,6 @@ author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 
----
-
 ## TL;DR
 
 El día está dominado por **tres señales fuertes**: (1) un movimiento de replanteamiento del ecosistema de coding agents — Goldman Sachs retira Claude Code de sus traders, un post de migración "Goodbye Claude, hello Pi" reventó HN (586 pts / 382 comentarios), y una auditoría de Apiiro destapó que el "Don't Ask Again" de Claude Code dejó **passwords en 1.122 archivos públicos de GitHub**; (2) el asedio a la barrera de RAM para LLMs locales — llama-modchip v2.4.0 clama ejecutar **DeepSeek-V4-Flash 284B en <59 GiB de RAM sin GPU**; y (3) la madurez de la infraestructura Linux al estilo clásico — systemd 263 acepta su primer código Rust, nspawn 3.0 habla el Docker Engine API y NetBSD 11.1 acaba de salir.

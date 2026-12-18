@@ -6,8 +6,6 @@ author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 
----
-
 ## TL;DR
 
 1. **Seguridad ofensiva en cadena** — TeamViewer publica cadena crítica de RCE remoto (TV-2026-1017) con mitigación server-side inmediata; en paralelo, Krebs reporta investigación de legisladores sobre seguridad de datos en empresas de verificación de identidad. Semana caliente para infraestructura de confianza remota.

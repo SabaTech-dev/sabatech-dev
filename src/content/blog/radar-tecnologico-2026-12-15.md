@@ -6,8 +6,6 @@ author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 
----
-
 ## TL;DR
 
 1. **OpenAI lanza Skydive** — interfaz agéntica de computer-use en el desktop de ChatGPT (macOS): convierte palabras en acciones a velocidad >10× el computer-use anterior, con overlay visual y control por voz. El tema del día (1.640 pts / 1.416 comentarios en HN).

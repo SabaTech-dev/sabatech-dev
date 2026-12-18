@@ -6,8 +6,6 @@ author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 
----
-
 ## TL;DR
 
 1. **Brecha en la CI de HashiCorp (HCSEC-2026-64), claves de firma de releases comprometidas.** HashiCorp detectó actividad potencialmente maliciosa en sus sistemas CI el 5-dic y publicó boletín el 7-dic 18:51 UTC; según análisis terciarios se habrían sustraído claves de firma. Es el post #1 de HN del día (~690 pts). Fuente: [discuss.hashicorp.com](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) · análisis: [phoenix.security](https://phoenix.security/hashicorp-ci-breach-hcsec-2026-64-release-signing-keys-stolen/)

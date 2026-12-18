@@ -6,8 +6,6 @@ author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 
----
-
 ## TL;DR
 
 1. **🧮 IA + matemática formal, hito histórico**: la comunidad Lean/Mathlib certificó (21-nov) la prueba de la **Hipótesis de Riemann** de Levent Alpöge — una librería Lean de **17 millones de líneas** asistida por Claude. 1183 pts / 977 comentarios en HN.

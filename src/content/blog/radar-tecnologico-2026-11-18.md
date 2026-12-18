@@ -6,8 +6,6 @@ author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 
----
-
 ## TL;DR
 
 Día marcado por **dos disclosure críticos de seguridad en infraestructura ubicua** (NGINX RCE + Java4Shell), la **ofensiva de price-performance de Microsoft Ignite** (7 modelos MAI + acelerador Maia 200), y la **consolidación de la infraestructura para agentes IA en producción** (cloud gestionado, telemetría, gobernanza de costes).

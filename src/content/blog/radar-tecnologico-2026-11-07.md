@@ -6,8 +6,6 @@ author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 
----
-
 ## TL;DR
 
 ### 1. Libghostty 1.0 — el terminal se convierte en librería (HN #11, 948pts · Lobsters #2)

@@ -245,24 +245,31 @@ export function extractHeadline(body) {
   const lines = body.split('\n');
   const headingIdx = lines.findIndex((l) => /^##\s+TL;DR\b/.test(l));
   if (headingIdx === -1) return null;
-  let fallback = null;
+  const candidates = [];
   for (let i = headingIdx + 1; i < lines.length; i++) {
     const line = lines[i];
     if (/^#{2}\s/.test(line)) break; // next H2 ends the block
     if (line.trim() === '') continue;
     const cleaned = stripEmojis(line).replace(/\[VERIFICAD[AO][^\]]*\]/gi, '');
     if (/^#{3,}\s/.test(cleaned)) {
-      return cleanHeadlineText(cleaned.replace(/^#{3,}\s+/, ''));
+      candidates.push(cleaned.replace(/^#{3,}\s+/, ''));
+    } else if (isListItem(cleaned)) {
+      candidates.push(cleaned.replace(/^\s*(?:[-*+]|\d+[.)])\s+/, ''));
     }
-    if (isListItem(cleaned)) {
-      return cleanHeadlineText(cleaned.replace(/^\s*(?:[-*+]|\d+[.)])\s+/, ''));
-    }
-    if (fallback === null) {
-      const bold = /\*\*([^*]+)\*\*/.exec(cleaned);
-      if (bold) fallback = bold[1];
+    for (const bold of cleaned.matchAll(/\*\*([^*]+)\*\*/g)) {
+      candidates.push(bold[1]);
     }
   }
-  return fallback === null ? null : cleanHeadlineText(fallback);
+  for (const candidate of candidates) {
+    const text = cleanHeadlineText(candidate);
+    if (isSaneHeadline(text)) return text;
+  }
+  return null;
+}
+
+// A usable headline needs at least a few letters ("(1)" or "2026" are not titles).
+function isSaneHeadline(text) {
+  return ((text.match(/[a-záéíóúñü]/gi) ?? []).length >= 3);
 }
 
 function cleanHeadlineText(text) {
@@ -270,6 +277,7 @@ function cleanHeadlineText(text) {
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // links → text
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/^\s*\d+[.)]\s*/, '')
+    .replace(/^\s*\(\d+\)\s*/, '') // enumeration markers like "(1)"
     .split(/\s+—\s+|\s+–\s+/)[0]
     .replace(/\s*\*\*$/, '')
     .replace(/[.:!¡¿?*\s]+$/, '')
@@ -350,6 +358,13 @@ export function transformBody(body) {
 
     // leading blank lines (left by removals) never survive the output
     if (out.length === 0 && line.trim() === '') continue;
+
+    // a horizontal rule as first body element (or doubled) confuses the page
+    // render: Astro swallows everything up to the next `---` after frontmatter
+    if (/^---\s*$/.test(line)) {
+      const lastNonBlank = [...out].reverse().find((l) => l.trim() !== '');
+      if (out.length === 0 || lastNonBlank === '---') continue;
+    }
 
     // 6. body H1 removal (the page template renders the H1)
     if (/^#\s/.test(line)) continue;

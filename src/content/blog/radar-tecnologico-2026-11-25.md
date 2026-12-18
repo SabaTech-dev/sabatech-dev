@@ -6,8 +6,6 @@ author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 
----
-
 ## TL;DR
 
 1. **IA produce investigación matemática formal (y hay que verificarla):** Google Research publicó hoy 6 papers matemáticos generados íntegramente por **Cogentic** (agente basado en Gemini 4), con el paper estrella afirmando factorización de enteros con cota probada `L_N[1/3, 105]`. Las formalizaciones Lean 4 **no son públicas aún** y no hay peer review — la comunidad (257 comentarios en HN) pide verificación antes de celebrar.

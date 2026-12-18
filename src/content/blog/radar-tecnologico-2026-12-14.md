@@ -1,11 +1,9 @@
 ---
-title: "Radar Tecnológico: (1) la iteración acelerada de modelos flash agénticos"
+title: "Radar Tecnológico: la iteración acelerada de modelos flash agénticos"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 14 de diciembre de 2026."
 pubDate: "2026-12-14"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
----
-
 ---
 
 ## TL;DR

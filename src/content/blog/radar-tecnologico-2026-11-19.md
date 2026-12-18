@@ -6,8 +6,6 @@ author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 
----
-
 ## TL;DR
 
 1. **🔐 Ola "X2Shell/X2Root": 3 RCEs por corrupción de memoria en 72h.** Java4Shell (OpenJDK, CVE-2026-114938), ruby2ßhell (Ruby/Rails, GHSA-34m4-m9fh-gqp5) y nginx2root (nginx, CVE-2026-123007 + 4 más). El naming hereda de Log4Shell y la mecánica es común: bugs de memoria en código de runtime "seguro" (decodificador Base64, conversión de casing de strings, parser HTTP) explotables pre-autenticación.

@@ -6,8 +6,6 @@ author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 
----
-
 ## TL;DR
 
 1. **Heretic se archiva: "Farewell"** — p-e-w archiva el repo de Heretic (abliteración de modelos open-source: quitar refusals/alignment). El maintainer cierra sin nombrar sucesor y deja un manifiesto: el control sobre los modelos pasa de ser tema de *Free Speech* a tema de *Free Thought*. Comunidad discutiendo continuidad en Discord/Matrix. Máximo del día en HN: 855 pts / 362 comentarios.

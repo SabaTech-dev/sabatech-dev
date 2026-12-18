@@ -84,7 +84,7 @@ function formatDate(date: Date) {
           <div>
             {monthGroups.map((group) => (
               <section class="blog-month" aria-label={group.label}>
-                <h2 class="blog-month__title capitalize">{group.label}</h2>
+                <h2 class="blog-month__title">{group.label}</h2>
                 <div class="grid gap-6">
                   {group.posts.map((post) => (
                     <a href={`/blog/${post.id}`} class="block group">

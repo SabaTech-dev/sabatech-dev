@@ -6,8 +6,6 @@ author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 
----
-
 ## TL;DR
 
 1. **Qwen4-Max lanzado hoy mismo:** Alibaba saca su modelo insignia (2.4T parámetros, contexto 1M tokens) con claim de superar a GPT-6.1-Sol y Claude Opus 5.5 en coding; #1 del día en HN (815 pts). El lanzamiento se acompaña de salvaguardas de seguridad como argumento comercial.
