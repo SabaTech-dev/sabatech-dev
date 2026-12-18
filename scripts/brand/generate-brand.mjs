@@ -17,7 +17,7 @@
  * Requires: devDependencies (sharp, @fontsource-variable/*) installed and a
  * Chromium binary (Playwright cache, override with CHROME_BIN).
  */
-import { mkdirSync, writeFileSync, existsSync, readdirSync } from "node:fs";
+import { mkdirSync, writeFileSync, existsSync, readdirSync, mkdtempSync, rmSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
@@ -276,29 +276,46 @@ const ogHtml = `<!doctype html>
 
 async function writeOg() {
 	const chrome = findChromium();
-	const tmp = tmpdir();
-	const htmlPath = join(tmp, "sabatech-og.html");
+	const tmpDir = mkdtempSync(join(tmpdir(), "sabatech-brand-"));
+	const htmlPath = join(tmpDir, "og.html");
 	const pngPath = join(publicDir, "og-image.png");
 	writeFileSync(htmlPath, ogHtml);
 
-	if (!chrome) {
-		console.warn("No Chromium found; og-image NOT regenerated. Set CHROME_BIN and rerun.");
-		return;
-	}
-	execFileSync(chrome, [
-		"--headless=new",
-		"--no-sandbox",
-		"--disable-gpu",
-		"--hide-scrollbars",
-		"--force-device-scale-factor=1",
-		"--window-size=1200,630",
-		"--virtual-time-budget=10000",
-		`--screenshot=${pngPath}`,
-		`file://${htmlPath}`,
-	], { stdio: "pipe" });
+	try {
+		if (!chrome) {
+			console.warn("No Chromium found; og-image NOT regenerated. Set CHROME_BIN and rerun.");
+			return;
+		}
+		// Chromium needs --no-sandbox when running as root. Some distros
+		// (Ubuntu 23.10+ with unprivileged user namespaces disabled by
+		// AppArmor) also fail with the sandbox as non-root; retry once with
+		// --no-sandbox in that case so the script still works there.
+		const asRoot = typeof process.getuid === "function" && process.getuid() === 0;
+		const runChromium = (flags) => execFileSync(chrome, [
+			"--headless=new",
+			...flags,
+			"--disable-gpu",
+			"--hide-scrollbars",
+			"--force-device-scale-factor=1",
+			"--window-size=1200,630",
+			"--virtual-time-budget=10000",
+			`--screenshot=${pngPath}`,
+			`file://${htmlPath}`,
+		], { stdio: "pipe" });
 
-	await sharp(pngPath).jpeg({ quality: 90 }).toFile(join(publicDir, "og-image.jpg"));
-	console.log("og-image.png / og-image.jpg written (1200x630)");
+		try {
+			runChromium(asRoot ? ["--no-sandbox"] : []);
+		} catch (err) {
+			if (asRoot) throw err;
+			console.warn("Chromium failed with its sandbox; retrying with --no-sandbox.");
+			runChromium(["--no-sandbox"]);
+		}
+
+		await sharp(pngPath).jpeg({ quality: 90 }).toFile(join(publicDir, "og-image.jpg"));
+		console.log("og-image.png / og-image.jpg written (1200x630)");
+	} finally {
+		rmSync(tmpDir, { recursive: true, force: true });
+	}
 }
 
 if (!process.argv.includes("--skip-og")) {
