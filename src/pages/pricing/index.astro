@@ -29,6 +29,7 @@ import Badge from "../../components/Badge.astro";
 			"pricing.calc.annualCost": "Annual cost",
 			"pricing.calc.savings": "You save",
 			"pricing.calc.discountNote": "(20% off)",
+			"pricing.calc.perYear": "/year",
 			"pricing.calc.plan.starter": "Starter — €29/dev/month",
 			"pricing.calc.plan.pro": "Pro — €59/dev/month",
 			"pricing.pro.title": "Professional Services",
@@ -42,6 +43,7 @@ import Badge from "../../components/Badge.astro";
 			"pricing.pro.pilot.desc": "Managed QA pilot program — we run your testing pipeline end-to-end for 90 days with full reporting and onboarding.",
 			"pricing.pro.pilot.cta": "Start Pilot",
 			"pricing.pro.managed.badge": "Annual",
+			"pricing.pro.managed.perDev": "/dev/year",
 			"pricing.pro.managed.title": "Managed Security",
 			"pricing.pro.managed.desc": "Ongoing security operations with continuous monitoring, threat response, and quarterly reviews by our expert team.",
 			"pricing.pro.managed.cta": "Contact Sales",
@@ -101,6 +103,7 @@ import Badge from "../../components/Badge.astro";
 			"pricing.calc.annualCost": "Coste anual",
 			"pricing.calc.savings": "Ahorras",
 			"pricing.calc.discountNote": "(20% dto.)",
+			"pricing.calc.perYear": "/año",
 			"pricing.calc.plan.starter": "Starter — €29/dev/mes",
 			"pricing.calc.plan.pro": "Pro — €59/dev/mes",
 			"pricing.pro.title": "Servicios Profesionales",
@@ -114,6 +117,7 @@ import Badge from "../../components/Badge.astro";
 			"pricing.pro.pilot.desc": "Programa piloto de QA gestionado — gestionamos tu pipeline de testing end-to-end durante 90 días con informes completos y onboarding.",
 			"pricing.pro.pilot.cta": "Iniciar Piloto",
 			"pricing.pro.managed.badge": "Anual",
+			"pricing.pro.managed.perDev": "/dev/año",
 			"pricing.pro.managed.title": "Seguridad Gestionada",
 			"pricing.pro.managed.desc": "Operaciones de seguridad continuas con monitorización, respuesta a amenazas y revisiones trimestrales por nuestro equipo de expertos.",
 			"pricing.pro.managed.cta": "Contactar Ventas",
@@ -342,7 +346,7 @@ import Badge from "../../components/Badge.astro";
 						</div>
 						<div class="flex justify-between items-center">
 							<span class="text-slate-400" data-i18n="pricing.calc.savings">You save</span>
-							<span id="calc-savings" class="text-lg font-semibold text-code-green">€345/year</span>
+							<span class="text-lg font-semibold text-code-green"><span id="calc-savings">€345</span><span data-i18n="pricing.calc.perYear">/year</span></span>
 						</div>
 					</div>
 				</div>
@@ -392,7 +396,7 @@ import Badge from "../../components/Badge.astro";
 				<h3 class="text-xl font-bold text-slate-50 mb-2" data-i18n="pricing.pro.managed.title">Managed Security</h3>
 				<div class="mb-4">
 					<span class="text-3xl font-bold text-teal-brand">€497</span>
-					<span class="text-slate-400 ml-1">/dev/year</span>
+					<span class="text-slate-400 ml-1" data-i18n="pricing.pro.managed.perDev">/dev/year</span>
 				</div>
 				<p class="text-slate-400 mb-6" data-i18n="pricing.pro.managed.desc">Ongoing security operations with continuous monitoring, threat response, and quarterly reviews by our expert team.</p>
 				<Button variant="outline" href="/contact" class="w-full"><span data-i18n="pricing.pro.managed.cta">Contact Sales</span></Button>
@@ -490,7 +494,7 @@ import Badge from "../../components/Badge.astro";
 
 		monthlyEl.textContent = `€${monthlyTotal.toLocaleString()}`;
 		annualEl.textContent = `€${annualTotal.toLocaleString()}`;
-		savingsEl.textContent = `€${savings.toLocaleString()}/year`;
+		savingsEl.textContent = `€${savings.toLocaleString()}`;
 	}
 
 	teamInput?.addEventListener("input", calculate);
