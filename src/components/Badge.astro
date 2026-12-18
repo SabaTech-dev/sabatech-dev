@@ -3,12 +3,15 @@ interface Props {
 	variant?: "default" | "primary" | "success" | "warning" | "error" | "info";
 	size?: "sm" | "md";
 	class?: string;
+	// Pass-through for arbitrary attributes (e.g. data-i18n, aria-*, id)
+	[key: string]: unknown;
 }
 
 const {
 	variant = "default",
 	size = "md",
 	class: className,
+	...rest
 } = Astro.props;
 
 const baseClasses = "inline-flex items-center rounded-full font-medium";
@@ -30,6 +33,6 @@ const sizeClasses = {
 const combinedClasses = `${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} ${className || ""}`;
 ---
 
-<span class={combinedClasses}>
+<span class={combinedClasses} {...rest}>
 	<slot />
 </span>

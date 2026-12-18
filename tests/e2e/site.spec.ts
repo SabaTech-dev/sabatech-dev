@@ -69,13 +69,19 @@ test('language toggle switches ES/EN, updates <html lang> and keeps the console 
   const homeLink = page.locator('[data-i18n="nav.home"]').first();
   await expect(homeLink).toHaveText('Home');
 
+  // Button/Badge roots must carry data-i18n too (props pass-through regression)
+  const heroCta = page.locator('[data-i18n="home.hero.cta1"]').first();
+  await expect(heroCta).toHaveText('Start Free Audit');
+
   await langToggle.click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   await expect(homeLink).toHaveText('Inicio');
+  await expect(heroCta).toHaveText('Iniciar Auditoría Gratuita');
 
   await langToggle.click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(homeLink).toHaveText('Home');
+  await expect(heroCta).toHaveText('Start Free Audit');
 
   expect(errors, 'console errors during language toggle').toEqual([]);
 });
