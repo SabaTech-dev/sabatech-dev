@@ -3,13 +3,17 @@
 # y lo publica (commit + push → Cloudflare Pages deploy automático).
 #
 # Uso: publish-daily-radar.sh [YYYY-MM-DD]
-# PUBLISH_MODE=pr  — en vez de publicar en main, crea la rama radar/<fecha> y
-#                    abre un pull request con gh (revisión antes de publicar).
-# Exit codes: 0 publicado/ya existía · 1 sin reporte · 2 error de git · 3 post inválido (validación)
+# PUBLISH_MODE=pr  — en vez de publicar en main, crea la rama radar/<fecha> en un
+#                    worktree efímero y abre un pull request con gh (revisión antes
+#                    de publicar).
+# PUBLISH_REPO_DIR / PUBLISH_RADAR_DIR — sobrescriben los directorios por defecto
+#                    (solo para pruebas en seco; el comportamiento por defecto no cambia).
+# Exit codes: 0 publicado/ya existía · 1 sin reporte · 2 error de git ·
+#             3 post inválido (validación) · 5 rebase en conflicto
 set -euo pipefail
 
-REPO_DIR="/srv/repos/sabatech.dev"
-RADAR_DIR="/home/joker/.openclaw/workspace/reports/cron/tech-radar"
+REPO_DIR="${PUBLISH_REPO_DIR:-/srv/repos/sabatech.dev}"
+RADAR_DIR="${PUBLISH_RADAR_DIR:-/home/joker/.openclaw/workspace/reports/cron/tech-radar}"
 DATE="${1:-$(date +%F)}"
 
 # Resolver reporte: fecha pedida o la más reciente disponible (hasta 3 días atrás)
@@ -71,7 +75,19 @@ BODY="$(awk '
   { print }
 ' "$SRC" | sed '/./,$!d' )"
 
-cat > "$DEST" <<HDR
+# El post se genera en un temporal y se valida AHÍ; solo si pasa la validación
+# se mueve a su sitio (audit M4: sin post huérfano tras un fallo de validación).
+POST_TMP="$(mktemp)"
+WT=""
+cleanup() {
+  rm -f "$POST_TMP"
+  if [ -n "$WT" ] && git -C "$REPO_DIR" worktree list 2>/dev/null | grep -q "$WT"; then
+    git -C "$REPO_DIR" worktree remove --force "$WT" >/dev/null 2>&1 || true
+  fi
+}
+trap cleanup EXIT
+
+cat > "$POST_TMP" <<HDR
 ---
 title: "$TITLE"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del $FECHA_ES."
@@ -80,15 +96,13 @@ author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 HDR
-printf '%s\n' "$BODY" >> "$DEST"
-
-echo "POST_WRITTEN: $DEST"
+printf '%s\n' "$BODY" >> "$POST_TMP"
 
 # Validación estricta (docs/blog/radar-post-template.md): si el post no cumple,
-# no se commitea nada y se sale con código 3 mostrando los fallos.
+# no se escribe nada en el repositorio y se sale con código 3 con los fallos.
 VALIDATOR="$REPO_DIR/scripts/blog/validate-post.mjs"
 if [ -f "$VALIDATOR" ]; then
-  if ! VALIDATION="$(node "$VALIDATOR" --new "$DEST")"; then
+  if ! VALIDATION="$(node "$VALIDATOR" --new "$POST_TMP")"; then
     echo "VALIDATION_FAILED: el post no cumple la plantilla (docs/blog/radar-post-template.md):"
     printf '%s\n' "$VALIDATION"
     exit 3
@@ -97,6 +111,9 @@ if [ -f "$VALIDATOR" ]; then
 else
   echo "WARNING: validador no encontrado en $VALIDATOR (¿aún sin fusionar?); se continúa sin validar"
 fi
+
+mv "$POST_TMP" "$DEST"
+echo "POST_WRITTEN: $DEST"
 
 cd "$REPO_DIR"
 
