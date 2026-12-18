@@ -391,31 +391,38 @@ export function validatePost(text, { mode }) {
 function main() {
   const args = process.argv.slice(2);
   const mode = args.includes('--new') ? 'new' : args.includes('--archive') ? 'archive' : null;
-  const file = args.find((a) => !a.startsWith('--'));
-  if (!mode || !file) {
-    console.error('Uso: validate-post.mjs --new|--archive <post.md>');
+  const files = args.filter((a) => !a.startsWith('--'));
+  if (!mode || files.length === 0) {
+    console.error('Uso: validate-post.mjs --new|--archive <post.md> [mas posts...]');
     process.exit(2);
   }
-  let text;
-  try {
-    text = readFileSync(file, 'utf8');
-  } catch (err) {
-    console.error(`ERROR: no se puede leer ${file}: ${err.message}`);
-    process.exit(2);
+  // Every file is validated: a run over the whole archive must fail if any
+  // single edition fails, so the CI cannot pass on the first file alone.
+  let failed = 0;
+  for (const file of files) {
+    let text;
+    try {
+      text = readFileSync(file, 'utf8');
+    } catch (err) {
+      console.error(`ERROR: no se puede leer ${file}: ${err.message}`);
+      process.exit(2);
+    }
+    const result = validatePost(text, { mode });
+    for (const e of result.errors) {
+      console.log(`${file}:${e.line}: [${e.rule}] ${e.message}`);
+    }
+    for (const w of result.warnings) {
+      console.log(`${file}:${w.line}: AVISO [${w.rule}] ${w.message}`);
+    }
+    if (result.ok) {
+      if (files.length === 1) console.log(`OK (${mode}): ${file}`);
+    } else {
+      failed += 1;
+      console.log(`FALLO (${mode}): ${file} — ${result.errors.length} errores`);
+    }
   }
-  const result = validatePost(text, { mode });
-  for (const e of result.errors) {
-    console.log(`${file}:${e.line}: [${e.rule}] ${e.message}`);
-  }
-  for (const w of result.warnings) {
-    console.log(`${file}:${w.line}: AVISO [${w.rule}] ${w.message}`);
-  }
-  if (result.ok) {
-    console.log(`OK (${mode}): ${file}`);
-    process.exit(0);
-  }
-  console.log(`FALLO (${mode}): ${file} — ${result.errors.length} errores`);
-  process.exit(1);
+  if (files.length > 1) console.log(`${mode}: ${files.length} artículos, ${failed} con errores`);
+  process.exit(failed === 0 ? 0 : 1);
 }
 
 // Only run CLI when executed directly (import as module keeps it side-effect free).
