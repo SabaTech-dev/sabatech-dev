@@ -5,7 +5,7 @@
 // 3. the article body must not contain script/onerror/javascript: payloads.
 //
 // Usage: node scripts/ci/check-blog-custody.mjs [distDir]   (needs origin/main)
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 
 const distDir = process.argv[2] ?? 'dist';
@@ -19,7 +19,16 @@ function cleanUrl(url) {
 }
 
 let issues = 0;
+// Strict filename allowlist: slugs come from the filesystem and feed a git
+// argument, so anything outside this shape is skipped (CodeQL #10).
+const SAFE_SLUG_RE = /^[a-z0-9][a-z0-9.-]*$/i;
+
 for (const slug of slugs) {
+  if (!SAFE_SLUG_RE.test(slug)) {
+    console.log(`${slug}: nombre de archivo no válido, se omite`);
+    issues += 1;
+    continue;
+  }
   const page = readFileSync(`${distDir}/blog/${slug}/index.html`, 'utf8');
 
   // 2. no broken nested destination links
@@ -31,15 +40,16 @@ for (const slug of slugs) {
   }
 
   // 1. every origin/main URL must be present in the rendered page (hrefs carry
-  //    &amp; entities, so compare against an entity-decoded copy)
+  //    HTML entities, so compare against an entity-decoded copy — decoded in a
+  //    single pass, never twice)
   let src;
   try {
-    src = execSync(`git show origin/main:src/content/blog/${slug}.md`, { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
+    src = execFileSync('git', ['show', `origin/main:src/content/blog/${slug}.md`], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
   } catch {
     console.log(`${slug}: sin fuente en origin/main, se omite la custodia de URLs`);
     continue;
   }
-  const pageDecoded = page.replace(/&amp;/g, '&').replace(/&#x26;/g, '&');
+  const pageDecoded = page.replace(/&amp;|&#x26;/g, '&');
   const urls = [...src.matchAll(/https?:\/\/[^\s<>")\]]+/g)].map((m) => cleanUrl(m[0]));
   for (const url of new Set(urls)) {
     if (!pageDecoded.includes(url)) {
