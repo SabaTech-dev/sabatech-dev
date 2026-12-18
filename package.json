@@ -9,6 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --test \"tests/unit/**/*.test.ts\"",
+    "test:e2e": "playwright test",
     "deploy": "npm run build && rsync -a --delete dist/ /srv/sabatech.dev/www/ && sudo systemctl reload nginx",
     "astro": "astro"
   },
@@ -23,5 +26,11 @@
   "allowScripts": {
     "esbuild@0.27.7": true,
     "sharp@0.34.5": true
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "typescript": "^6.0.3"
   }
 }
