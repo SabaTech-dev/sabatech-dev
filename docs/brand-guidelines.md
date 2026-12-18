@@ -1,149 +1,94 @@
-# SabaTech Brand Guidelines
+# SabaTech — Manual de identidad visual
 
-## Logo
+> Identidad vigente: **P1 Deep Tech Cyan+** y **T1 Space Grotesk + Inter**, con el logotipo **L1 Escudo-circuito**. Aprobadas por el dueño el 18-dic-2026. Este documento sustituye a la identidad anterior (negro y rojo).
 
-### Primary Logo
-**File:** `public/brand/logo.svg`
-**Usage:** Landing page, website header, marketing materials
+## 1. Logotipo — «L1 Escudo-circuito»
 
-### Icon Only
-**File:** `public/brand/logo-icon.svg`
-**Usage:** App icons, social media avatars, small spaces
+Una **S trazada como pista de circuito impreso** (segmentos ortogonales con pads circulares en sus extremos) dentro de un **escudo de contorno sutil**. Representa protección (escudo) e ingeniería (pista de circuito).
 
-### Wordmark Only
-**File:** `public/brand/logo-wordmark.svg`
-**Usage:** When text is preferred, minimal contexts
+### Versiones
 
-### Favicon
-**File:** `public/favicon.svg`
-**Usage:** Browser tabs, bookmarks
+| Archivo | Variante | Uso |
+|---------|----------|-----|
+| `public/brand/logo.svg` | Horizontal (icono + «SabaTech») | Cabecera web, marketing |
+| `public/brand/logo-icon.svg` | Solo icono | Avatares, iconos de app, espacios reducidos |
+| `public/brand/logo-wordmark.svg` | Solo texto «SabaTech» | Contextos mínimos, firmas |
+| `public/brand/logo-mono-light.svg` | Monocromo claro (`#e6edf7`) | Sobre fondos oscuros |
+| `public/brand/logo-mono-dark.svg` | Monocromo oscuro (`#0a1220`) | Sobre fondos claros |
+| `public/favicon.svg` | Favicon simplificado | Pestañas, marcadores (legible desde 16 px) |
+| `public/favicon.ico` | Favicon multi-tamaño (16/32/48) | Navegadores clásicos |
+| `public/og-image.png` / `.jpg` | Imagen para compartir (1200×630) | Open Graph / Twitter Cards |
 
-### Logo Usage Rules
-- **Minimum size:** 24px height for icon-only, 32px for full logo
-- **Aspect ratio:** Always maintain original proportions
-- **Color variations:**
-  - Default: Black (#0a0a0a) + Red (#e63946)
-  - White (on dark backgrounds): White (#ffffff) + Red (#e63946)
-  - Grayscale: Black (#0a0a0a) + Dark Gray (#404040)
-- **White space:** Maintain minimum 1x logo height around all sides
-- **Do not:** Stretch, distort, rotate, or add effects
-- **Do not:** Change colors (except approved variations above)
-- **Do not:** Add additional elements or text
+### Reglas de uso
 
-## Colors
+- **Tamaño mínimo:** 16 px de altura para el icono y el favicon; 24 px para el logotipo horizontal.
+- **Respiro:** dejar como mínimo el altura del icono libre alrededor.
+- **Prohibido:** deformar, rotar, recolorar fuera de las variantes aprobadas, añadir sombras o elementos, separar los pads de la pista.
+- El componente `src/components/Logo.astro` es la forma canónica de usarlo en el sitio (variantes `icon-only`, `horizontal`, `stacked`).
+- La palabra «SabaTech» de los SVG independientes usa la pila `Space Grotesk Variable → Space Grotesk → Inter → sans-serif`; en el sitio siempre se renderiza con la fuente de marca.
 
-### Primary Colors
+### Regeneración
 
-| Name | Hex | RGB | Usage |
-|------|-----|-----|-------|
-| Primary Black | `#0a0a0a` | rgb(10, 10, 10) | Logo, headings, primary UI elements |
-| Primary Red | `#e63946` | rgb(230, 57, 70) | Accents, CTAs, highlights |
+Todo el material de marca se regenera desde el repositorio:
 
-### Secondary Colors
-
-| Name | Hex | RGB | Usage |
-|------|-----|-----|-------|
-| Primary Red Hover | `#c62828` | rgb(198, 40, 40) | CTAs on hover, active states |
-| Primary Red Light | `rgba(230, 57, 70, 0.1)` | — | Background accents, subtle highlights |
-| White | `#ffffff` | rgb(255, 255, 255) | Text on dark backgrounds, backgrounds |
-
-### Neutral Colors
-
-| Name | Hex | Usage |
-|------|-----|-------|
-| Gray 900 | `#0a0a0a` | Primary black |
-| Gray 800 | `#1a1a1a` | Dark backgrounds |
-| Gray 700 | `#2a2a2a` | Borders, dividers |
-| Gray 600 | `#404040` | Muted text |
-| Gray 400 | `#808080` | Disabled states |
-| Gray 200 | `#c0c0c0` | Light borders |
-| Gray 50 | `#f5f5f5` | Light backgrounds |
-
-## Typography
-
-### Font Families
-
-| Font Family | Usage |
-|-------------|--------|
-| **Inter** | Primary font for body text, UI elements, and headings |
-| **Space Grotesk** | Display font for large headlines (optional, future use) |
-| **DM Mono** | Monospace font for code and technical content (optional) |
-
-### Font Loading
-```html
-<!-- Google Fonts - Inter -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+```bash
+node scripts/brand/generate-brand.mjs            # SVGs + favicon.ico + og-image
+node scripts/brand/generate-brand.mjs --skip-og  # sin og-image (no requiere Chromium)
 ```
 
-### Type Scale
+El script usa `sharp` (ICO/PNG/JPEG) y un Chromium headless (PNG de la og-image, con las fuentes reales). Con `CHROME_BIN` se puede indicar otro binario. La geometría del icono está duplicada a propósito en `Logo.astro` y en el script; mantener ambas sincronizadas.
 
-| Usage | Font Size | Weight | Line Height |
-|--------|------------|---------|-------------|
-| Hero Heading | 48-72px (text-5xl to text-7xl) | Bold (700-800) | Tight (1.0-1.1) |
-| Section Heading | 30-48px (text-3xl to text-5xl) | Bold (700) | Tight (1.1-1.2) |
-| Subheading | 20-24px (text-xl to text-2xl) | Semibold (600) | Snug (1.25-1.3) |
-| Body | 16-18px (text-base to text-lg) | Regular (400) | Normal (1.5-1.6) |
-| Small | 14px (text-sm) | Regular (400) | Normal (1.5) |
-| Caption | 12px (text-xs) | Medium (500) | Tight (1.25) |
+## 2. Color — paleta «P1 Deep Tech Cyan+»
 
-### Typography Rules
-- **Headings:** Use Bold (700) for primary, Semibold (600) for secondary
-- **Body text:** Regular (400) with increased line height for readability
-- **Captions:** Medium (500) to improve readability at small sizes
-- **Color contrast:** Always maintain WCAG AA contrast ratios (4.5:1 for text)
+### Valores oficiales (fuente canónica: `src/styles/tokens.css`)
 
-## Spacing
+| Token | Hex | Uso | Contraste sobre fondo |
+|-------|-----|-----|-----------------------|
+| `--color-bg` | `#0a1220` | Fondo de página | — |
+| `--color-surface` | `#101c2e` | Superficies, tarjetas | texto 14,5:1 |
+| `--color-surface-2` | `#16273d` | Superficies elevadas/hover | — |
+| `--color-border` | `#263450` | Bordes y líneas | — |
+| `--color-text` | `#e6edf7` | Texto principal | **15,9:1** |
+| `--color-text-secondary` | `#9ba3ae` | Texto secundario | **7,36:1** |
+| `--color-primary` | `#00d4ff` | Primario: CTA, enlaces, iconos | 10,6:1 |
+| `--color-primary-hover` | `#00b4dd` | Hover del primario | 7,7:1 |
+| `--color-text-on-primary` | `#0a1220` | Texto sobre rellenos primarios | **10,6:1** |
+| `--color-ai` | `#7c3aed` | Violeta de IA: rellenos, badges, bordes | — |
+| `--color-ai-text` | `#a78bfa` | Violeta legible como texto | **6,9:1** |
+| `--color-success` | `#34d399` | Éxito | 9,8:1 |
+| `--color-warning` | `#f59e0b` | Aviso | — |
+| `--color-danger` | `#ef4444` | Error/seguridad | — |
 
-Use the 4px scale (Tailwind default):
-- `space-1`: 4px
-- `space-2`: 8px
-- `space-3`: 12px
-- `space-4`: 16px
-- `space-6`: 24px
-- `space-8`: 32px
-- `space-12`: 48px
-- `space-16`: 64px
+### Reglas
 
-## Border Radius
+- El **violeta está reservado a la parte de IA** (productos y secciones de agentes). Nunca como color dominante ni como texto en su valor `#7c3aed` (3,3:1); para texto usar siempre `--color-ai-text`.
+- El primario `#00d4ff` es el color de acción. El texto sobre rellenos primarios es siempre el fondo `#0a1220`.
+- Los alias históricos se mantienen como nombres (`midnight` = fondo, `saba-teal` = primario, `white` = texto, `ai-lime`/`lime-ai` = ahora el verde de éxito) para no romper las utilidades existentes.
+- La rampa por defecto de Tailwind (slate, cyan, blue, …) está **repintada con valores P1** en `src/styles/global.css`; `text-slate-400`, `bg-slate-800`, `text-cyan-400`, etc. ya pintan con la nueva paleta. No introducir hex a mano en `src/`: los tests (`tests/unit/brand-no-legacy-colors.test.ts`) lo impiden.
 
-| Size | Value | Usage |
-|------|-------|-------|
-| sm | 4px | Small buttons, badges |
-| md | 6px | Cards, inputs |
-| lg | 8px | Large buttons |
-| xl | 12px | Featured cards |
-| full | 9999px | Pills, full rounded |
+### Contraste verificado por test
 
-## Component Styling
+`tests/unit/brand-contrast.test.ts` lee los valores reales de los tokens y exige ≥ 4,5:1 para: texto sobre fondo, texto secundario sobre fondo, texto de botón sobre primario y texto sobre superficie, además del violeta como texto y la coherencia entre `tokens.css` y `global.css`.
 
-### Buttons
-- **Primary:** Black background, white text, red accent on hover
-- **Secondary:** Gray background, white text, darker gray on hover
-- **Outline:** Transparent background, border, fill on hover
-- **Ghost:** Transparent background, gray text, dark background on hover
+## 3. Tipografía — «T1 Space Grotesk + Inter»
 
-### Cards
-- **Default:** Dark gray border, black background
-- **Elevated:** Shadow on hover
-- **Featured:** Red border, enhanced shadow
+| Rol | Familia | Token |
+|-----|---------|-------|
+| Titulares (display) | Space Grotesk Variable (300–700) | `--font-display` |
+| Texto (body) | Inter Variable (100–900) | `--font-sans` |
+| Código | JetBrains Mono Variable (100–800) | `--font-mono` |
 
-## Voice & Tone
+- **Autoalojadas** con los paquetes `@fontsource-variable/*` (devDependencies). Solo se declaran los subconjuntos **latin y latin-ext** con `unicode-range`, y `font-display: swap`. No hay ninguna petición a Google Fonts; la CSP del sitio sirve las fuentes desde `'self'`.
+- Los titulares aplican Space Grotesk de forma global (regla base en `global.css` para `h1`–`h6`); los componentes pueden forzarla con `font-display`.
+- Licencias: las tres familias son SIL OFL; la licencia viaja dentro de cada paquete `@fontsource-variable`.
+- Verificación: `tests/unit/brand-fonts.test.ts` y `grep -ri "fonts.googleapis" dist/` tras el build (debe dar cero resultados).
 
-### Brand Voice
-- **Professional:** Expert, knowledgeable, credible
-- **Direct:** Clear, concise, actionable
-- **Technical:** Precise, detailed, evidence-based
-- **Security-focused:** Cautious, thorough, comprehensive
+## 4. Aplicaciones
 
-### Writing Guidelines
-- Use active voice ("We audit your agents" vs "Your agents are audited")
-- Be specific ("OWASP ASI compliance" vs "Security standards")
-- Avoid jargon where possible, or explain it
-- Include data and evidence when possible
-- Keep it scannable with clear headings and lists
+- **Web:** fondo `#0a1220`, superficies `#101c2e`, bordes `#263450`; CTA primarios en cian con texto oscuro; violeta solo en secciones de IA.
+- **Imagen para compartir:** regenerar con el script (usa el logotipo, el titular real de la home y la paleta P1).
+- **Documentos y slides:** usar las variantes monocromas cuando el fondo no sea el de marca.
 
 ---
 
-*Last Updated: 2026-05-08*
+*Mantenido por: Coder Agent · Última actualización: 2026-12-18*

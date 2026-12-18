@@ -4,7 +4,9 @@ import assert from "node:assert/strict";
 import {
 	handleContactPost,
 	handleContactOptions,
+	allowSend,
 	type ContactEnv,
+	type RateLimitStore,
 } from "../../src/lib/contact.ts";
 
 const ENDPOINT = "https://www.sabatech.dev/api/contact";
@@ -83,6 +85,23 @@ test("rejects invalid email format with 400", async () => {
 	assert.equal(res.status, 400);
 });
 
+test("rejects non-string fields with 400 instead of crashing with 502", async () => {
+	const res = await handleContactPost(
+		postRequest({
+			name: ["ab", "cd"],
+			email: VALID_BODY.email,
+			message: Array(12).fill("word"),
+		}),
+		{},
+	);
+	assert.equal(res.status, 400);
+});
+
+test("rejects a JSON null body with 400 instead of crashing with 502", async () => {
+	const res = await handleContactPost(postRequest("null"), {});
+	assert.equal(res.status, 400);
+});
+
 test("rejects submissions that fill the honeypot field with 400", async () => {
 	const res = await handleContactPost(
 		postRequest({ ...VALID_BODY, website: "http://spam.example" }),
@@ -95,6 +114,7 @@ test("responds 503 with email_not_configured code when RESEND_API_KEY is missing
 	const { calls, impl } = fakeFetch(200, {});
 	const res = await handleContactPost(postRequest(VALID_BODY), {}, impl);
 	assert.equal(res.status, 503);
+	assert.equal(res.headers.get("x-content-type-options"), "nosniff");
 	const json = await res.json();
 	assert.equal(json.code, "email_not_configured");
 	assert.ok(json.error);
@@ -186,4 +206,89 @@ test("preflight OPTIONS returns 204 with allowed methods", () => {
 		res.headers.get("access-control-allow-origin"),
 		ORIGIN,
 	);
+});
+
+function rateLimitEntry(count: number, ttlMs = 3600_000): Response {
+	return new Response(null, {
+		headers: {
+			"x-ratelimit-count": String(count),
+			"x-ratelimit-until": String(Date.now() + ttlMs),
+		},
+	});
+}
+
+function fakeStore(
+	entries: Map<string, Response> = new Map(),
+	failMatch = false,
+) {
+	const puts: Array<{ key: string; response: Response }> = [];
+	const store: RateLimitStore = {
+		match: async (key: string) => {
+			if (failMatch) throw new Error("cache down");
+			return entries.get(key);
+		},
+		put: async (key: string, response: Response) => {
+			puts.push({ key, response });
+			entries.set(key, response);
+		},
+	};
+	return { store, puts };
+}
+
+function ipRequest(body: unknown = VALID_BODY, ip = "203.0.113.7") {
+	return postRequest(body, { "CF-Connecting-IP": ip });
+}
+
+test("allowSend allows sends up to the limit and blocks beyond it", () => {
+	assert.equal(allowSend(0, 5), true);
+	assert.equal(allowSend(4, 5), true);
+	assert.equal(allowSend(5, 5), false);
+	assert.equal(allowSend(2, 3), true);
+	assert.equal(allowSend(3, 3), false);
+});
+
+test("429 after 5 sends from the same IP; Resend is not called", async () => {
+	const { store } = fakeStore(
+		new Map([["https://ratelimit.local/contact/203.0.113.7", rateLimitEntry(5)]]),
+	);
+	const { calls, impl } = fakeFetch(200, { id: "x" });
+	const res = await handleContactPost(ipRequest(), envWithKey(), impl, store);
+	assert.equal(res.status, 429);
+	const json = await res.json();
+	assert.ok(json.error);
+	assert.equal(calls.length, 0);
+});
+
+test("a send below the limit is recorded in the cache", async () => {
+	const { store, puts } = fakeStore();
+	const { impl } = fakeFetch(200, { id: "x" });
+	const res = await handleContactPost(ipRequest(), envWithKey(), impl, store);
+	assert.equal(res.status, 200);
+	assert.equal(puts.length, 1);
+	const recorded = puts[0].response;
+	assert.equal(recorded.headers.get("x-ratelimit-count"), "1");
+	const until = Number(recorded.headers.get("x-ratelimit-until"));
+	assert.ok(until > Date.now() + 55 * 60 * 1000);
+});
+
+test("cache failures never block a legitimate send (fail open)", async () => {
+	const { store } = fakeStore(new Map(), true);
+	const { impl } = fakeFetch(200, { id: "x" });
+	const res = await handleContactPost(ipRequest(), envWithKey(), impl, store);
+	assert.equal(res.status, 200);
+});
+
+test("requests without CF-Connecting-IP are not rate limited", async () => {
+	const alwaysFull: RateLimitStore = {
+		match: async () => rateLimitEntry(5),
+		put: async () => {},
+	};
+	const { impl } = fakeFetch(200, { id: "x" });
+	const res = await handleContactPost(
+		postRequest(VALID_BODY),
+		envWithKey(),
+		impl,
+		alwaysFull,
+	);
+	assert.equal(res.status, 200);
 });

@@ -5,6 +5,16 @@ Todos los cambios notables de este proyecto se documentarán en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/spec/v2.0.0.html).
 
+## [Unreleased] - 2026-12-18
+
+### Added / Changed (identidad visual P1 Deep Tech Cyan+)
+
+- **Paleta P1 Deep Tech Cyan+**: fondo `#0a1220`, superficie `#101c2e`, primario `#00d4ff`, violeta de IA `#7c3aed` (texto `#a78bfa`), éxito `#34d399`, texto `#e6edf7`/`#9ba3ae`. Tokens canónicos en `src/styles/tokens.css`; la escala por defecto de Tailwind (slate/cyan/blue/…) repintada en `src/styles/global.css` sin tocar markup.
+- **Tipografía T1**: Space Grotesk (titulares) + Inter (texto) + JetBrains Mono (código), autoalojadas con `@fontsource-variable` (latin/latin-ext, `font-display: swap`); eliminada la carga desde Google Fonts y endurecida la CSP (`font-src 'self'`).
+- **Logotipo «L1 Escudo-circuito»**: S como pista de circuito con pads dentro de un escudo sutil. Variantes icono/horizontal/wordmark/monocromas + favicon simplificado (legible a 16 px). Assets regenerables con `scripts/brand/generate-brand.mjs`; `favicon.ico` y `og-image.png/jpg` regenerados.
+- **Tests de marca**: `tests/unit/brand-contrast.test.ts` (contraste WCAG AA sobre los tokens reales), `tests/unit/brand-fonts.test.ts` (autoalojado + CSP), `tests/unit/brand-no-legacy-colors.test.ts` (cero hex de la identidad anterior en `src/`).
+- **Docs**: `docs/brand-guidelines.md` y `docs/design-system.md` reescritos con la identidad nueva; README actualizado.
+
 ## [Unreleased] - 2026-06-14
 
 ### Accessibility (WCAG 2.2 AA)
