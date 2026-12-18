@@ -286,8 +286,28 @@ test('jokerserver prose items are removed whole, news items stay', () => {
   const out = transformBody(body);
   assert.ok(!out.includes('orjson en jokerserver'));
   assert.ok(out.includes('**Noticia real**'));
-  assert.ok(out.includes('https://example.com/a'));
+  assert.ok(hasExactUrl(out, 'https://example.com/a'), out);
 });
+
+// Exact URL validation (CodeQL #9/#8): no substring checks on URLs — parse and
+// compare protocol, host and href.
+function hasExactUrl(text: string, expected: string): boolean {
+  let want: URL;
+  try {
+    want = new URL(expected);
+  } catch {
+    return false;
+  }
+  for (const m of text.matchAll(/https?:\/\/[^\s<>")\]]+/g)) {
+    try {
+      const got = new URL(m[0]);
+      if (got.protocol === want.protocol && got.host === want.host && got.href === want.href) return true;
+    } catch {
+      // not a parseable URL; keep looking
+    }
+  }
+  return false;
+}
 
 test('internal port sentences are scrubbed, news figures and urls kept', () => {
   const out1 = transformBody('1. **Fin del "un modelo para todo"** — el caso confirma la consolidación del model routing: modelos pequeños (~98% más baratos) para clasificación. Directamente aplicable a nuestra flota (LiteLLM routing ya hace esto entre :8009/:8002).');
@@ -295,7 +315,7 @@ test('internal port sentences are scrubbed, news figures and urls kept', () => {
   assert.ok(!out1.includes(':8009'));
   assert.ok(!out1.includes('Directamente aplicable'));
   const out2 = transformBody('- **AI gateways en producción**: comparativa LiteLLM (Rust) vs Bifrost ([dev.to](https://dev.to/hadil/litellm-rust-vs-bifrost)) — directo aplicable a nuestra puerta LiteLLM :4000.');
-  assert.ok(out2.includes('https://dev.to/hadil/litellm-rust-vs-bifrost'));
+  assert.ok(hasExactUrl(out2, 'https://dev.to/hadil/litellm-rust-vs-bifrost'), out2);
   assert.ok(out2.includes('comparativa LiteLLM (Rust) vs Bifrost'));
   assert.ok(!out2.includes(':4000'));
   assert.ok(!out2.includes('directo aplicable'));
