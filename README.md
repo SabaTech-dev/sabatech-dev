@@ -24,10 +24,14 @@ Agencia de tecnología especializada en desarrollo de software, seguridad inform
 
 ## 🎨 Branding
 
-- **Color principal (fondo):** `#0F172A` (midnight blue)
-- **Color acento:** `#06B6D4` (saba teal)
-- **Color secundario:** `#84CC16` (AI lime)
-- **Tipografía:** Inter (sans/display), JetBrains Mono (mono)
+Identidad **P1 Deep Tech Cyan+** (aprobada el 18-dic-2026). Detalle completo en [`docs/brand-guidelines.md`](docs/brand-guidelines.md).
+
+- **Color de fondo:** `#0a1220` (deep tech navy) · **Superficie:** `#101c2e`
+- **Color primario:** `#00d4ff` (deep tech cyan) · **Hover:** `#00b4dd`
+- **Acento IA:** `#7c3aed` (violeta, reservado a secciones de IA; texto `#a78bfa`)
+- **Texto:** `#e6edf7` / secundario `#9ba3ae` · **Éxito:** `#34d399`
+- **Tipografía:** Space Grotesk (titulares), Inter (texto), JetBrains Mono (código) — autoalojadas vía `@fontsource-variable`, subconjuntos latin/latin-ext
+- **Logotipo:** «L1 Escudo-circuito» — S como pista de PCB con pads dentro de un escudo (`public/brand/`, regenerable con `node scripts/brand/generate-brand.mjs`)
 - **Nombre profesional:** SabaTech
 - **Gaming/Personal:** Joker
 
@@ -103,7 +107,7 @@ Ver documentación en `CLOUDFLARE_PAGES_SETUP.md` para configuración inicial.
 ---
 
 **Mantenido por:** DevOps Agent
-**Última actualización:** 2026-06-14
+**Última actualización:** 2026-12-18
 
 ## ♿ Accesibilidad (WCAG AA)
 
@@ -119,9 +123,9 @@ El sitio cumple con WCAG 2.2 AA en todas las rutas:
 
 ## ⚡ Rendimiento
 
-- Font preload con patrón non-blocking (media=print → swap)
-- Cache-Control headers inmutables para assets con hash (1 año)
-- Preconnect a Google Fonts (fonts.googleapis.com, fonts.gstatic.com)
-- CSP con preload-src para recursos críticos
+- Fuentes autoalojadas vía `@fontsource-variable` (solo latin/latin-ext, `font-display: swap`); sin peticiones a Google Fonts
+- Cache-Control headers inmutables para assets con hash (1 año), incluidas `/fonts/*` si se sirven con ese prefijo
+- CSP con `font-src 'self'` (sin orígenes de terceros para fuentes)
+- Primarios estáticos: el sitio es 100% estático tras el build
 
 Ver `AUDIT-REPORT.md` para el reporte completo de Unlighthouse.

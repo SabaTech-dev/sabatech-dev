@@ -53,7 +53,7 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0F172A" />
+    <meta name="theme-color" content="#0a1220" />
     <meta name="color-scheme" content="dark" />
     <meta name="description" content={description} />
     <meta name="author" content="SabaTech" />
@@ -73,19 +73,12 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <!-- Fonts — preconnect + async load to avoid render-blocking. font-display:swap is in the query string. -->
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" />
-    </noscript>
+    <!-- Fonts are self-hosted via @fontsource-variable (declared in src/styles/global.css,
+         latin + latin-ext subsets only, font-display: swap). No external font requests. -->
 
-    <!-- CSP: preload-src is not a valid directive and was removed. prefetch-src is also deprecated, so it is intentionally omitted. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'" />
+    <!-- CSP: this equals the header policy in public/_headers minus the directives a <meta>
+         cannot carry (frame-ancestors, sandbox, report-uri). Enforced by tests/unit/csp-meta.test.ts. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'" />
 
     <title>{title}</title>
 
@@ -111,29 +104,29 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
           </div>
 
           <!-- Desktop Nav -->
-          <ul class="hidden lg:flex items-center gap-1">
-            <li><a href="/" data-i18n="nav.home" class="px-3 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">Home</a></li>
-            <li><a href="/qa-framework" data-i18n="nav.qa-framework" class="px-3 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">QA Framework</a></li>
-            <li><a href="/security" data-i18n="nav.security" class="px-3 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">Security</a></li>
-            <li><a href="/saba-agent-os" class="px-3 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">Saba-Agent-OS</a></li>
-            <li><a href="/asistente-conversacional" data-i18n="nav.asistente" class="px-3 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">Voz IA</a></li>
-            <li><a href="/saba-llm-auto-train" data-i18n="nav.llm-autotrain" class="px-3 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">LLM Auto-Train</a></li>
-            <li><a href="/pricing" data-i18n="nav.pricing" class="px-3 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">Pricing</a></li>
-            <li><a href="/about" data-i18n="nav.about" class="px-3 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">About</a></li>
-            <li><a href="/team" data-i18n="nav.team" class="px-3 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">Team</a></li>
-            <li><a href="/jose" data-i18n="nav.jose" class="px-3 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">Jose</a></li>
-            <li><a href="/blog" data-i18n="nav.blog" class="px-3 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">Blog</a></li>
-            <li class="ml-2 flex items-center gap-2">
+          <ul class="hidden lg:flex items-center gap-0.5 whitespace-nowrap">
+            <li><a href="/" data-i18n="nav.home" class="px-1.5 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">Home</a></li>
+            <li><a href="/qa-framework" data-i18n="nav.qa-framework" class="px-1.5 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">QA Framework</a></li>
+            <li><a href="/security" data-i18n="nav.security" class="px-1.5 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">Security</a></li>
+            <li><a href="/saba-agent-os" class="px-1.5 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">Saba-Agent-OS</a></li>
+            <li><a href="/asistente-conversacional" data-i18n="nav.asistente" class="px-1.5 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">Voz IA</a></li>
+            <li><a href="/saba-llm-auto-train" data-i18n="nav.llm-autotrain" class="px-1.5 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">LLM Auto-Train</a></li>
+            <li><a href="/pricing" data-i18n="nav.pricing" class="px-1.5 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">Pricing</a></li>
+            <li><a href="/about" data-i18n="nav.about" class="px-1.5 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">About</a></li>
+            <li><a href="/team" data-i18n="nav.team" class="px-1.5 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">Team</a></li>
+            <li><a href="/jose" data-i18n="nav.jose" class="px-1.5 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">Jose</a></li>
+            <li><a href="/blog" data-i18n="nav.blog" class="px-1.5 py-2 text-sm text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand">Blog</a></li>
+            <li class="ml-1 flex items-center gap-1.5">
               <!-- Language Toggle -->
               <button
                 id="lang-toggle"
                 type="button"
-                class="px-2.5 py-1.5 text-xs font-bold text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors border border-slate-700"
+                class="px-2 py-1.5 text-xs font-bold text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors border border-slate-700"
                 aria-label="Switch language: EN | ES"
               >
                 EN | ES
               </button>
-              <a href="/contact" data-i18n="nav.startAudit" class="px-5 py-2 bg-teal-brand hover:bg-teal-hover text-midnight font-semibold rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand focus-visible:ring-offset-2 focus-visible:ring-offset-midnight">
+              <a href="/contact" data-i18n="nav.startAudit" class="px-3 py-2 text-sm bg-teal-brand hover:bg-teal-hover text-midnight font-semibold rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand focus-visible:ring-offset-2 focus-visible:ring-offset-midnight">
                 Start Free Audit
               </a>
             </li>
