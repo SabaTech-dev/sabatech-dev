@@ -461,6 +461,22 @@ test('headline extraction: plain list item and heading variants', () => {
   assert.equal(extractHeadline('## Tema del día\n\nhistoria\n'), null);
 });
 
+test('headline extraction: raw report headline blocks work without a TL;DR heading', () => {
+  // Raw daily reports name the headlines block "Resumen ejecutivo", "Titulares
+  // del día", etc. (the transformer renames it to TL;DR). The title rule must
+  // find the headline in that block too, so the publisher and the transformer
+  // share the same derivation.
+  const raw = '## 🎯 Resumen ejecutivo (tendencias del día)\n\n1. **OpenCode v2.6.0 mata Electron** — desktop nativo en Rust, la noticia #1 de HN.\n2. **Mistral 5** — open weight con NVIDIA.\n';
+  assert.equal(extractHeadline(raw), 'OpenCode v2.6.0 mata Electron');
+  assert.equal(buildTitle(raw, '2026-12-17'), 'Radar Tecnológico: OpenCode v2.6.0 mata Electron');
+  const raw2 = '## Titulares del día\n\n- **Mistral 5 (NemoChonks)** — Nano de 95B y Flash de 422B.\n';
+  assert.equal(buildTitle(raw2, '2026-12-18'), 'Radar Tecnológico: Mistral 5 (NemoChonks)');
+});
+
+test('headline extraction: non-headline first sections still yield no headline', () => {
+  assert.equal(extractHeadline('## Open weight — historia\n\ncontexto\n'), null);
+});
+
 test('title: short headline gets the colon format, long falls back to date-only', () => {
   const t1 = buildTitle('## TL;DR\n\n1. **OpenCode v2.6.0 mata Electron** — más.\n', '2026-12-17');
   assert.equal(t1, 'Radar Tecnológico: OpenCode v2.6.0 mata Electron');

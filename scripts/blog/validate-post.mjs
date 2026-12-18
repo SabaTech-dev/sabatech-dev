@@ -14,6 +14,7 @@ import { pathToFileURL } from 'node:url';
 const EMOJI_RE = /[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]/gu;
 const VERIFIED_RE = /\[VERIFICAD[AO][^\]]*\]/i;
 const WALL_MAX_CHARS = 300;
+const WALL_PARAGRAPH_MAX_CHARS = 600;
 const TLDR_MAX_ITEMS = 6;
 
 // Internal metadata that must never appear in a published post
@@ -274,6 +275,114 @@ export function validatePost(text, { mode }) {
         add('wall', globalLineOf(i, offset), `viñeta de ${lineLength(line)} caracteres (máximo ~${WALL_MAX_CHARS})`);
       }
     });
+
+    // R9b walls: a context paragraph over ~600 chars inside a story. Prose
+    // paragraphs are consecutive non-blank lines that are not headings, list
+    // items, tables, quotes or fences. The lead (before TL;DR) and the closing
+    // section are exempt: only stories carry "2-3 sentences of context".
+    {
+      let inFencePara = false;
+      let seenTldr = false;
+      let inClosing = false;
+      let paraStart = -1;
+      let paraLen = 0;
+      const endParagraph = () => {
+        paraStart = -1;
+        paraLen = 0;
+      };
+      lines.forEach((line, i) => {
+        if (/^\s*```/.test(line)) {
+          inFencePara = !inFencePara;
+          endParagraph();
+          return;
+        }
+        if (inFencePara) return;
+        if (isHeading(line)) {
+          if (/^##\s/.test(line)) {
+            seenTldr = seenTldr || /^##\s+TL;DR\b/.test(line);
+            inClosing = /^##\s+Qué vigilar/i.test(line);
+          }
+          endParagraph();
+          return;
+        }
+        if (line.trim() === '' || isListItem(line) || isTableRow(line) || isQuoteLine(line)) {
+          endParagraph();
+          return;
+        }
+        if (!seenTldr || inClosing) return;
+        if (paraStart === -1) {
+          paraStart = i;
+          paraLen = 0;
+        }
+        paraLen += lineLength(line) + 1;
+        if (paraLen > WALL_PARAGRAPH_MAX_CHARS) {
+          add('wall', globalLineOf(paraStart, offset), `párrafo de ${paraLen} caracteres (máximo ~${WALL_PARAGRAPH_MAX_CHARS})`);
+          endParagraph();
+        }
+      });
+    }
+
+    // R11 section-without-heading: a list of news bullets that appears after a
+    // paragraph with no H2/H3 heading anywhere above it — content floating
+    // before the first heading. The TL;DR list lives under its own heading.
+    {
+      let seenH2H3 = false;
+      let proseSeen = false;
+      let listRunFlagged = false;
+      lines.forEach((line, i) => {
+        if (isHeading(line)) {
+          if (/^#{2,3}\s/.test(line)) seenH2H3 = true;
+          listRunFlagged = false;
+          return;
+        }
+        if (line.trim() === '') return;
+        if (isListItem(line)) {
+          if (!seenH2H3 && proseSeen && !listRunFlagged) {
+            add('section-without-heading', globalLineOf(i, offset), 'lista de viñetas de noticias sin encabezado de sección (no hay ningún H2/H3 antes de esta lista)');
+            listRunFlagged = true;
+          }
+          return;
+        }
+        proseSeen = true;
+        listRunFlagged = false;
+      });
+    }
+
+    // Warning (not an error): the "Señales rápidas" table should be sorted by
+    // descending traction. One warning per table, at the first inversion.
+    {
+      let i = 0;
+      while (i < lines.length) {
+        if (isTableRow(lines[i]) && /tracción/i.test(lines[i])) {
+          let prev = null;
+          let warned = false;
+          let j = i + 1;
+          for (; j < lines.length && isTableRow(lines[j]); j++) {
+            const cells = lines[j].split('|').slice(1, -1).map((c) => c.trim());
+            if (cells.every((c) => /^:?-+:?$/.test(c))) continue;
+            const traction = cells[1] ?? '';
+            const numMatch = /\d[\d.,' ]*/.exec(traction);
+            if (!numMatch) {
+              prev = null;
+              continue;
+            }
+            const value = parseInt(numMatch[0].replace(/[.,'\s]/g, ''), 10);
+            if (!warned && prev !== null && value > prev) {
+              warnings.push({
+                rule: 'signals-order',
+                line: globalLineOf(j, offset),
+                message: `la tabla de señales no está ordenada por tracción descendente (${value} tras ${prev})`,
+              });
+              warned = true;
+            }
+            prev = value;
+          }
+          i = j;
+          continue;
+        }
+        i++;
+      }
+    }
   }
 
   return { ok: errors.length === 0, errors, warnings };
@@ -282,28 +391,38 @@ export function validatePost(text, { mode }) {
 function main() {
   const args = process.argv.slice(2);
   const mode = args.includes('--new') ? 'new' : args.includes('--archive') ? 'archive' : null;
-  const file = args.find((a) => !a.startsWith('--'));
-  if (!mode || !file) {
-    console.error('Uso: validate-post.mjs --new|--archive <post.md>');
+  const files = args.filter((a) => !a.startsWith('--'));
+  if (!mode || files.length === 0) {
+    console.error('Uso: validate-post.mjs --new|--archive <post.md> [mas posts...]');
     process.exit(2);
   }
-  let text;
-  try {
-    text = readFileSync(file, 'utf8');
-  } catch (err) {
-    console.error(`ERROR: no se puede leer ${file}: ${err.message}`);
-    process.exit(2);
+  // Every file is validated: a run over the whole archive must fail if any
+  // single edition fails, so the CI cannot pass on the first file alone.
+  let failed = 0;
+  for (const file of files) {
+    let text;
+    try {
+      text = readFileSync(file, 'utf8');
+    } catch (err) {
+      console.error(`ERROR: no se puede leer ${file}: ${err.message}`);
+      process.exit(2);
+    }
+    const result = validatePost(text, { mode });
+    for (const e of result.errors) {
+      console.log(`${file}:${e.line}: [${e.rule}] ${e.message}`);
+    }
+    for (const w of result.warnings) {
+      console.log(`${file}:${w.line}: AVISO [${w.rule}] ${w.message}`);
+    }
+    if (result.ok) {
+      if (files.length === 1) console.log(`OK (${mode}): ${file}`);
+    } else {
+      failed += 1;
+      console.log(`FALLO (${mode}): ${file} — ${result.errors.length} errores`);
+    }
   }
-  const result = validatePost(text, { mode });
-  for (const e of result.errors) {
-    console.log(`${file}:${e.line}: [${e.rule}] ${e.message}`);
-  }
-  if (result.ok) {
-    console.log(`OK (${mode}): ${file}`);
-    process.exit(0);
-  }
-  console.log(`FALLO (${mode}): ${file} — ${result.errors.length} errores`);
-  process.exit(1);
+  if (files.length > 1) console.log(`${mode}: ${files.length} artículos, ${failed} con errores`);
+  process.exit(failed === 0 ? 0 : 1);
 }
 
 // Only run CLI when executed directly (import as module keeps it side-effect free).

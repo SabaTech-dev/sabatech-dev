@@ -54,7 +54,7 @@ function formatDate(date: Date) {
 }
 ---
 
-<Layout title="Blog — SabaTech" description="Technical articles on AI security, QA automation, DevSecOps, and multi-agent orchestration." jsonLd={blogGraphJsonLd}>
+<Layout title="Blog — SabaTech" description="Technical articles on AI security, QA automation, DevSecOps, and multi-agent orchestration." jsonLd={blogGraphJsonLd} defaultLang="es">
   <script id="i18n-page-translations" type="application/json" set:html={serializeJsonLd({
     en: {
       "blog.title": "Blog",
@@ -62,6 +62,7 @@ function formatDate(date: Date) {
       "blog.empty": "No posts yet. Check back soon!",
       "blog.subscribe": "Subscribe to receive updates on AI security and QA automation.",
       "blog.getNotified": "Get Notified",
+      "blog.rss": "Or subscribe to the RSS feed",
     },
     es: {
       "blog.title": "Blog",
@@ -69,6 +70,7 @@ function formatDate(date: Date) {
       "blog.empty": "Aún no hay posts. ¡Vuelve pronto!",
       "blog.subscribe": "Suscríbete para recibir novedades sobre seguridad IA y automatización QA.",
       "blog.getNotified": "Recibir Avisos",
+      "blog.rss": "O suscríbete al feed RSS",
     },
   })} />
   <Section variant="dark" padding="lg">
@@ -126,6 +128,11 @@ function formatDate(date: Date) {
           <Button variant="primary" size="lg" href="mailto:jmsabaris@sabatech.dev">
             <span data-i18n="blog.getNotified">Get Notified</span>
           </Button>
+          <p class="text-slate-400 mt-4 text-sm">
+            <a href="/blog/rss.xml" class="text-teal-brand hover:text-teal-hover transition-colors underline-offset-2 hover:underline">
+              <span data-i18n="blog.rss">Or subscribe to the RSS feed</span>
+            </a>
+          </p>
         </div>
       </div>
     </Container>

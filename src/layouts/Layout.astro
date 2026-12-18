@@ -11,6 +11,9 @@ interface Props {
   ogType?: string;
   canonicalUrl?: string;
   jsonLd?: object;
+  /** Server-rendered language used when the visitor has no stored preference.
+   * The site defaults to "en"; the blog (content written in Spanish) passes "es". */
+  defaultLang?: string;
 }
 
 const {
@@ -20,6 +23,7 @@ const {
   ogType = "website",
   canonicalUrl,
   jsonLd,
+  defaultLang = "en",
 } = Astro.props;
 
 const siteUrl = "https://www.sabatech.dev";
@@ -48,7 +52,7 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
 ---
 
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang={defaultLang} class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -59,6 +63,7 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
     <meta name="description" content={description} />
     <meta name="author" content="SabaTech" />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title="SabaTech Blog" href="/blog/rss.xml" />
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
@@ -400,8 +405,13 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
       // Expose globally so third-party scripts (e.g. ContactForm) can access
       window.__sabatechTranslations = translations;
 
+      // Language the page was server-rendered with ("en" site-wide, "es" on the
+      // blog, whose content is written in Spanish). Visitors with no stored
+      // preference get the server default; a stored preference always wins.
+      const SERVER_LANG = document.documentElement.lang || "en";
+
       function getCurrentLang(): string {
-        return localStorage.getItem(LANG_KEY) || "en";
+        return localStorage.getItem(LANG_KEY) || SERVER_LANG;
       }
 
       function setLang(lang: string): void {
@@ -455,6 +465,12 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
       const currentLang = getCurrentLang();
       if (currentLang !== "en") {
         applyTranslations(currentLang);
+      }
+      // Keep <html lang> in sync with the effective language even when the
+      // stored preference matches the (English) rendered strings, e.g. a
+      // visitor reading the Spanish-rendered blog with a stored "en".
+      if (document.documentElement.lang !== currentLang) {
+        document.documentElement.lang = currentLang;
       }
       updateToggleButton(currentLang);
 

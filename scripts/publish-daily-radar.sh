@@ -61,15 +61,14 @@ case $mon in
 esac
 FECHA_ES="$day de $mes de $year"
 
-# Título: primera línea H2 significativa (excluye TL;DR de la plantilla editorial) tras el resumen o fallback genérico
-H2="$(awk '/^## /{sub(/^## /,""); if ($0 !~ /^TL;DR/) { print; exit } }' "$SRC")"
-if [ -n "$H2" ]; then
-  TITLE="Radar Tecnológico — $FECHA_ES: $H2"
-else
+# Título: la MISMA regla que el transformador (docs/blog/radar-post-template.md §5):
+# "Radar Tecnológico: <titular del día>" (primera entrada del bloque de titulares,
+# tope 72) o "Radar Tecnológico — <fecha>" si no hay titular o no cabe.
+TITLE="$(node "$REPO_DIR/scripts/blog/transform-archive.mjs" --title --pubdate "$DATE" "$SRC" 2>/dev/null)" || TITLE=""
+if [ -z "$TITLE" ]; then
+  echo "WARNING: sin titular derivable; título de solo fecha" >&2
   TITLE="Radar Tecnológico — $FECHA_ES"
 fi
-# Limitar longitud del título (SEO: ~65 chars visibles)
-if [ ${#TITLE} -gt 100 ]; then TITLE="Radar Tecnológico — $FECHA_ES"; fi
 # Escapar comillas y barras para no romper el escalar YAML del frontmatter (audit L6)
 TITLE="${TITLE//\\/\\\\}"
 TITLE="${TITLE//\"/\\\"}"

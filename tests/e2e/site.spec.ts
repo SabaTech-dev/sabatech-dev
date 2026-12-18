@@ -59,6 +59,73 @@ test('blog post reachable from the blog index with clean console and no serious 
   await expectNoSeriousAxeViolations(page);
 });
 
+test('the blog feed is discoverable: head link site-wide, visible link on /blog, feed served', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('/blog');
+
+  const headLink = page.locator('head link[rel="alternate"][type="application/rss+xml"]');
+  await expect(headLink).toHaveCount(1);
+  await expect(headLink).toHaveAttribute('href', '/blog/rss.xml');
+
+  // The Suscríbete block links the feed, localized like the rest of the page.
+  const feedLink = page.locator('a[href="/blog/rss.xml"]');
+  await expect(feedLink).toBeVisible();
+  await expect(feedLink).toHaveText(/RSS/i);
+
+  // The feed itself responds at the documented URL.
+  const res = await page.request.get('/blog/rss.xml');
+  expect(res.status()).toBe(200);
+
+  // Discoverable site-wide, not only on /blog.
+  await page.goto('/');
+  await expect(page.locator('head link[rel="alternate"][type="application/rss+xml"]')).toHaveCount(1);
+
+  expect(errors, 'console errors while checking feed discoverability').toEqual([]);
+});
+
+test('blog pages default to Spanish for first-time visitors and honor the stored preference', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+
+  // First visit without a stored preference: Spanish UI, lang="es".
+  await page.goto('/blog');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await expect(page.locator('[data-i18n="nav.home"]').first()).toHaveText('Inicio');
+  await expect(page.locator('[data-i18n="common.by"]').first()).toHaveText('Por');
+
+  // A stored "en" preference wins over the Spanish default.
+  await page.evaluate(() => localStorage.setItem('sabatech-lang', 'en'));
+  await page.goto('/blog');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('[data-i18n="nav.home"]').first()).toHaveText('Home');
+
+  // A stored "es" preference keeps the page in Spanish.
+  await page.evaluate(() => localStorage.setItem('sabatech-lang', 'es'));
+  await page.goto('/blog');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await expect(page.locator('[data-i18n="nav.home"]').first()).toHaveText('Inicio');
+
+  // The toggle keeps working both ways from the Spanish default.
+  await page.locator('#lang-toggle').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('[data-i18n="nav.home"]').first()).toHaveText('Home');
+  await page.locator('#lang-toggle').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await expect(page.locator('[data-i18n="nav.home"]').first()).toHaveText('Inicio');
+
+  expect(errors, 'console errors on blog language default').toEqual([]);
+});
+
+test('blog article pages default to Spanish too, with the Por Alfred signature', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('/blog');
+  const firstPostLink = page.locator('a[href^="/blog/"]:not([href$=".xml"])').first();
+  const postUrl = await firstPostLink.getAttribute('href');
+  await page.goto(postUrl!);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await expect(page.locator('[data-i18n="common.by"]').first()).toHaveText('Por');
+  expect(errors, `console errors on ${postUrl} language default`).toEqual([]);
+});
+
 test('language toggle switches ES/EN, updates <html lang> and keeps the console clean', async ({ page }) => {
   const errors = trackConsoleErrors(page);
   await page.goto('/');

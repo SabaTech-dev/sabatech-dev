@@ -15,6 +15,9 @@
 // Usage:
 //   node scripts/blog/transform-archive.mjs <post.md>            # print result
 //   node scripts/blog/transform-archive.mjs <post.md> --write    # write in place
+//   node scripts/blog/transform-archive.mjs --title [--pubdate YYYY-MM-DD] <body.md>
+//     # print only the §5 title ("Radar Tecnológico: <headline>") for a body;
+//     # the daily publisher calls this so both share one title rule.
 //
 // The transformation is idempotent and pure functions are exported for tests.
 
@@ -310,10 +313,14 @@ function isHeading(line) {
   return /^#{1,6}\s/.test(line);
 }
 
-/** Extracts the headline of the day from the TL;DR block (§5). */
+/** Extracts the headline of the day from the TL;DR block (§5).
+ * Raw daily reports name the block "Resumen ejecutivo", "Titulares del día",
+ * etc. before the transformer renames it to TL;DR: those headings are matched
+ * with the same HEADLINES_RE the rename uses, so the title rule is identical
+ * for raw reports and transformed posts. */
 export function extractHeadline(body) {
   const lines = body.split('\n');
-  const headingIdx = lines.findIndex((l) => /^##\s+TL;DR\b/.test(l));
+  const headingIdx = lines.findIndex((l) => /^##\s+TL;DR\b/.test(l) || (isHeading(l) && HEADLINES_RE.test(cleanHeading(l))));
   if (headingIdx === -1) return null;
   const candidates = [];
   for (let i = headingIdx + 1; i < lines.length; i++) {
@@ -548,6 +555,25 @@ export function transformBody(body) {
 
 function main() {
   const args = process.argv.slice(2);
+  if (args.includes('--title')) {
+    const pubDateFlag = args.includes('--pubdate') ? args[args.indexOf('--pubdate') + 1] : undefined;
+    const flags = new Set(['--title', '--pubdate']);
+    if (pubDateFlag !== undefined) flags.add(pubDateFlag);
+    const files = args.filter((a) => !flags.has(a));
+    if (files.length !== 1) {
+      console.error('Uso: transform-archive.mjs --title [--pubdate YYYY-MM-DD] <body.md>');
+      process.exit(2);
+    }
+    const text = readFileSync(files[0], 'utf8');
+    const pubDate = pubDateFlag ?? /(?:^|\n)pubDate:\s*"?([^"\n]+)"?/.exec(text)?.[1]?.trim();
+    const title = buildTitle(text, pubDate);
+    if (!title) {
+      console.error('ERROR: no title derivable (no headline block and no usable pubDate)');
+      process.exit(1);
+    }
+    console.log(title);
+    return;
+  }
   const write = args.includes('--write');
   const files = args.filter((a) => !a.startsWith('--'));
   if (files.length === 0) {

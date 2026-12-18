@@ -347,3 +347,90 @@ test('raw-html rule: a stray < in title or description fails (json-ld breakout)'
   const r2 = validatePost(withDescAngle, { mode: 'archive' }) as Result;
   assert.ok(errorsFor(r2, 'raw-html').some((e: Issue) => e.message.includes('<')));
 });
+
+test('wall rule (strict): a context paragraph over ~600 chars inside a story fails', () => {
+  const long = `Contexto largo de la historia: ${'detalle repetido '.repeat(40)}`;
+  assert.ok(long.length > 600);
+  const post = VALID_STRICT.replace('Detalle técnico con números y versiones concretas.', long);
+  const r = validatePost(post, { mode: 'new' }) as Result;
+  assert.equal(errorsFor(r, 'wall').length, 1, JSON.stringify(errorsFor(r, 'wall')));
+  assert.ok(errorsFor(r, 'wall')[0].message.includes('párrafo'));
+  // Historical editions are not rewritten: archive mode keeps accepting it.
+  const ra = validatePost(post, { mode: 'archive' }) as Result;
+  assert.equal(errorsFor(ra, 'wall').length, 0);
+  // Just under the limit passes.
+  const shortPost = VALID_STRICT.replace(
+    'Detalle técnico con números y versiones concretas.',
+    `Contexto largo de la historia: ${'detalle repetido '.repeat(33)}`,
+  );
+  const rs = validatePost(shortPost, { mode: 'new' }) as Result;
+  assert.equal(errorsFor(rs, 'wall').length, 0, JSON.stringify(errorsFor(rs, 'wall')));
+});
+
+test('wall rule (strict): a long paragraph in the closing section is exempt', () => {
+  const post = VALID_STRICT.replace(
+    '- Ventana de parcheo y métricas de despliegue.',
+    `Qué observar mañana con calma: ${'detalle repetido '.repeat(40)}`,
+  );
+  const r = validatePost(post, { mode: 'new' }) as Result;
+  assert.equal(errorsFor(r, 'wall').length, 0, JSON.stringify(errorsFor(r, 'wall')));
+});
+
+test('section-without-heading (strict): news bullets after the lead with no H2/H3 above fail', () => {
+  const floating = `---
+title: "Radar Tecnológico: prueba"
+description: "Edición de prueba."
+pubDate: "2026-12-18"
+---
+
+Lead del día con el gancho editorial.
+
+- **Noticia suelta** — [enlace](https://example.com).
+- **Segunda noticia** — [enlace](https://example.com/2).
+
+## TL;DR
+- **Noticia principal** — [enlace](https://example.com/3).
+
+## Qué vigilar mañana
+- Métrica a observar.
+
+---
+*Radar Tecnológico diario de SabaTech — [sabatech.dev](https://sabatech.dev)*
+`;
+  const r = validatePost(floating, { mode: 'new' }) as Result;
+  const hits = errorsFor(r, 'section-without-heading');
+  assert.equal(hits.length, 1, JSON.stringify(hits));
+  // The TL;DR list sits under a heading and must not be flagged.
+  const compliant = validatePost(VALID_STRICT, { mode: 'new' }) as Result;
+  assert.equal(errorsFor(compliant, 'section-without-heading').length, 0);
+  // Archive mode: historical editions keep their shape, no error.
+  const ra = validatePost(floating, { mode: 'archive' }) as Result;
+  assert.equal(errorsFor(ra, 'section-without-heading').length, 0);
+});
+
+test('signals-order warning: an unsorted Señales rápidas table warns without failing', () => {
+  const unsorted = VALID_STRICT.replace(
+    /## Qué vigilar mañana[\s\S]*$/,
+    `## Señales rápidas
+
+| Señal | Tracción | Lectura |
+|---|---|---|
+| [A](https://example.com/a) | 500 pts ↑ | a. |
+| [B](https://example.com/b) | 120 pts ↑ | b. |
+| [C](https://example.com/c) | 300 pts ↑ | c. |
+
+## Qué vigilar mañana
+- Ventana de parcheo y métricas de despliegue.
+`,
+  );
+  const r = validatePost(unsorted, { mode: 'new' }) as Result;
+  assert.equal(r.ok, true, 'a warning must not fail the post');
+  assert.equal(errorsFor(r, 'signals-order').length, 0, 'signals-order is a warning, not an error');
+  assert.ok(r.warnings.some((w) => w.rule === 'signals-order'), JSON.stringify(r.warnings));
+  const sorted = unsorted.replace('| [C](https://example.com/c) | 300 pts ↑ | c. |', '| [C](https://example.com/c) | 110 pts ↑ | c. |');
+  const r2 = validatePost(sorted, { mode: 'new' }) as Result;
+  assert.ok(!r2.warnings.some((w) => w.rule === 'signals-order'));
+  // No signals table, no warning (the compliant fixture has none).
+  const base = validatePost(VALID_STRICT, { mode: 'new' }) as Result;
+  assert.ok(!base.warnings.some((w) => w.rule === 'signals-order'));
+});

@@ -46,9 +46,9 @@ El `<h1>` y la fecha los pone la plantilla del blog (`src/pages/blog/[slug].astr
 ## 2. Reglas de formato (no negociables)
 
 1. **URLs nunca visibles en crudo.** Todo enlace como `[texto significativo](url)`. El texto del enlace dice qué es (nombre del medio o de la noticia), nunca «aquí» ni «fuente».
-2. **Viñetas ≤ 2 líneas (~300 caracteres).** Si una viñeta necesita más, se convierte en párrafo con su «Por qué importa» aparte.
+2. **Viñetas ≤ 2 líneas (~300 caracteres) y párrafos de contexto ≤ ~600 caracteres.** Si una viñeta necesita más, se convierte en párrafo con su «Por qué importa» aparte. Un párrafo más largo es un muro: se divide o se pasa a viñetas.
 3. **Máximo 1 nivel de anidación** en listas.
-4. **Títulos de sección = frases temáticas** («OpenCode 2.6 abandona Electron»), nunca genéricos («Noticias», «Otros») ni con etiquetas internas.
+4. **Títulos de sección = frases temáticas** («OpenCode 2.6 abandona Electron»), nunca genéricos («Noticias», «Otros») ni con etiquetas internas. Toda lista de viñetas de noticias va dentro de una sección con encabezado `H2`/`H3`: nada de listas sueltas antes del primer encabezado.
 5. **Negrita con criterio:** solo el dato clave de cada párrafo (números, versiones, nombres propios).
 6. **Tablas de 3 columnas coherentes**, enlaces en la primera columna. Si los datos no encajan en tabla, viñetas.
 7. **Emojis:** máximo 1 por sección y solo en TL;DR o cierre. Cero emojis en encabezados `H2`/`H3` ni en el campo `title` del frontmatter.
@@ -60,6 +60,8 @@ El `<h1>` y la fecha los pone la plantilla del blog (`src/pages/blog/[slug].astr
 
 - ❌ `Fuente: https://...` con URL cruda.
 - ❌ Viñetas de 5+ líneas (muros de texto).
+- ❌ Párrafos de contexto de 600+ caracteres dentro de una historia (muros).
+- ❌ Listas de noticias fuera de una sección con encabezado (sin ningún `H2`/`H3` por encima).
 - ❌ Encabezados con emojis en cadena (🎯🤖🛠️ en cada sección).
 - ❌ Encabezados genéricos sin jerarquía narrativa.
 - ❌ Tesis personales dentro de una noticia (van en «Por qué importa» o en el cierre).
@@ -80,12 +82,15 @@ El `<h1>` y la fecha los pone la plantilla del blog (`src/pages/blog/[slug].astr
 | `raw-url` | ninguna URL cruda visible fuera de `[texto](url)`. |
 | `tldr` | existe `## TL;DR` con ≤ 6 viñetas, cada una en una línea con enlace. |
 | `closing` | existe cierre (`## Qué vigilar…`) o firma en cursiva con enlace interno. |
-| `wall` | ninguna viñeta supera ~300 caracteres. |
+| `wall` | ninguna viñeta supera ~300 caracteres ni ningún párrafo de contexto dentro de una historia supera ~600 (el lead y la sección de cierre quedan fuera de la regla). |
+| `section-without-heading` | toda lista de viñetas de noticias va dentro de una sección con encabezado `H2`/`H3`; no hay listas sueltas antes del primer encabezado. |
 | `internal-metadata` | ninguna línea con `autocli`, `jokerserver`, crons, «Generado…», `cita-check`, `web_fetch`/`web_search`. |
+
+Aviso (no error, no afecta al código de salida): `signals-order` señala que la tabla «Señales rápidas» no está ordenada por tracción descendente.
 
 `--archive` (ediciones históricas ya transformadas): aplica todas las reglas anteriores **excepto** `tldr`, `closing` y `wall`, que exigen contenido que el archivo histórico no tiene y que no se puede añadir sin reescribir noticias.
 
-Salida: un mensaje por fallo con número de línea; código de salida `1` si hay errores, `0` si el post es válido.
+Salida: un mensaje por fallo con número de línea (los avisos se imprimen con la marca `AVISO` y no afectan al resultado); código de salida `1` si hay errores, `0` si el post es válido.
 
 ## 5. Título del post
 
@@ -112,8 +117,9 @@ Las transformaciones son idempotentes y conservan el contenido: toda URL del ori
 - [ ] Lead de gancho presente (sin encabezado).
 - [ ] TL;DR ≤ 6 viñetas, una línea cada una, con enlaces inline.
 - [ ] Cada historia: contexto → «Por qué importa» → fuente con enlace markdown.
+- [ ] Párrafos de contexto ≤ ~600 caracteres; sin listas de noticias fuera de sección.
 - [ ] 0 URLs crudas visibles.
 - [ ] Encabezados-frase, sin badges ni emojis.
-- [ ] Tabla de señales con columnas Señal / Tracción / Lectura.
+- [ ] Tabla de señales con columnas Señal / Tracción / Lectura, ordenada por tracción descendente.
 - [ ] Cierre «Qué vigilar mañana» + firma con enlaces internos.
 - [ ] `node scripts/blog/validate-post.mjs --new <post.md>` sin errores.
