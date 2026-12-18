@@ -74,8 +74,6 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
     <meta name="twitter:image" content={ogImageUrl} />
 
     <!-- Fonts — preconnect + async load to avoid render-blocking. font-display:swap is in the query string. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
@@ -280,7 +278,7 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
       // i18n client-side language switching
       const LANG_KEY = "sabatech-lang";
 
-      const translations = {
+      const translations: Record<"en" | "es", Record<string, string>> = {
         en: {
           "banner.portfolio-notice": "\u26a0\ufe0f This website is a personal portfolio showcasing my technical capabilities. SabaTech is a brand name, not a legal entity.",
           "nav.home": "Home",

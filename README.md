@@ -40,6 +40,42 @@ Agencia de tecnología especializada en desarrollo de software, seguridad inform
 | `npm run build` | Build para producción |
 | `npm run preview` | Previsualizar build localmente |
 
+## 🔧 Integración continua (CI)
+
+El workflow `.github/workflows/ci.yml` ejecuta estos jobs en cada push a `main` y en cada pull request (SAST y CodeQL también cada semana):
+
+| Job | Qué comprueba |
+|-----|---------------|
+| `quality` | Chequeo de tipos con `astro check` |
+| `unit` | Tests unitarios con `npm test` (`tests/unit/**/*.test.ts`, `node --test`) |
+| `integration` | Build de producción y verificación de `dist/` con `scripts/ci/check-dist.mjs`: enlaces internos, sitemap, robots.txt, JSON-LD válido, un solo `h1` por página, `_headers` presente y sitio servible |
+| `e2e` | Recorrido con Playwright + axe (Chromium): inicio, página de servicio, post del blog, cambio de idioma ES/EN, cero errores de consola y sin violaciones axe `serious`/`critical` |
+| `sast` | Secretos con gitleaks, análisis estático con semgrep (`p/javascript`, `p/typescript`, `p/owasp-top-ten`) y `npm audit --audit-level=high` |
+| `codeql` | Análisis de seguridad CodeQL (`javascript-typescript`) con subida a Code Scanning |
+
+### Ejecutar en local
+
+```bash
+npm ci                          # dependencias
+npm run check                   # astro check
+npm test                        # tests unitarios
+npm run build                   # build de producción
+node scripts/ci/check-dist.mjs dist   # verificación de dist/
+npx playwright install chromium       # solo la primera vez
+npx playwright test             # tests e2e
+```
+
+### Publicación del radar diario por pull request
+
+Cuando `main` esté protegido mediante ruleset, el radar diario (`scripts/publish-daily-radar.sh`) no debe hacer push directo a `main`. El flujo será:
+
+1. Crear una rama desde `main` (p. ej. `blog/radar-<fecha>`).
+2. Generar el post del día y hacer commit del nuevo `.md`.
+3. Subir la rama y abrir un pull request; el CI ejecuta los seis jobs sobre ella.
+4. Fusionar solo con el run en verde; Cloudflare Pages despliega al llegar a `main`.
+
+Los checks obligatorios del ruleset de `main` deben ser los nombres exactos de los jobs: `codeql`, `e2e`, `integration`, `quality`, `sast`, `unit`.
+
 ## 📦 Deployment
 
 ### Automático
