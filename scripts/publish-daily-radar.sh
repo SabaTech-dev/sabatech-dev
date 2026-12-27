@@ -75,6 +75,8 @@ TITLE="${TITLE//\"/\\\"}"
 
 # Cuerpo: quitar H1 original y todo lo que venga del footer interno
 BODY="$(awk '
+  NR==1 && /^---[ \t]*\r?$/ { en_fm=1; next }
+  en_fm { if (/^---[ \t]*\r?$/) en_fm=0; next }
   /^# / && !visto_h1 { visto_h1=1; next }
   /^## cita-check/ { exit }
   /^📄 Reporte completo/ { exit }
