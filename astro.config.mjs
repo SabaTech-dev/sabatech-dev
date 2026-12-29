@@ -1,4 +1,5 @@
 // @ts-check
+import { existsSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
@@ -20,7 +21,20 @@ export default defineConfig({
   },
   integrations: [
     mdx(),
-    sitemap(),
+    sitemap({
+      // ponytail: only blog posts carry per-URL lastmod, from their frontmatter.
+      serialize(item) {
+        const slug = /^https:\/\/www\.sabatech\.dev\/blog\/([^/]+)\/?$/.exec(item.url)?.[1];
+        if (!slug) return item;
+        const file = new URL(`./src/content/blog/${slug}.md`, import.meta.url);
+        if (!existsSync(file)) return item;
+        const fm = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(file, 'utf8'))?.[1] ?? '';
+        const date = /^updatedDate:\s*"?([^"\r\n]+)"?/m.exec(fm)?.[1]
+          ?? /^pubDate:\s*"?([^"\r\n]+)"?/m.exec(fm)?.[1];
+        if (date) item.lastmod = new Date(date).toISOString();
+        return item;
+      },
+    }),
   ],
   vite: {
     plugins: [tailwindcss()],
