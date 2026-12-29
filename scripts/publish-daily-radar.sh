@@ -41,6 +41,16 @@ DEST="$REPO_DIR/src/content/blog/$SLUG.md"
 DEST_EN="$REPO_DIR/src/content/blog/en/$SLUG.md"
 EN_SRC="$RADAR_DIR/$DATE.en.md"
 EN_BACKFILL=0
+
+# Descripción: primera frase del párrafo de entrada del informe (≤ 160 caracteres).
+# El guard de títulos rechaza la descripción boilerplate, así que cada edición lleva la suya.
+derive_description() {
+  awk 'NR == 1 && $0 == "---" { fm = 1; next } fm && $0 == "---" { fm = 0; next } !fm && NF && $0 !~ /^#/ && $0 !~ /^[-*>|]/ && $0 !~ /^\*/ { print; exit }' "$1" \
+    | sed -E 's/^[[:space:]]+//; s/\*\*//g; s/\[([^]]+)\]\([^)]*\)/\1/g; s/[[:space:]]+$//' \
+    | awk '{ if (match($0, /[.!?] /)) print substr($0, 1, RSTART); else print $0 }' \
+    | awk '{ if (length($0) > 160) { s = substr($0, 1, 157); sub(/[[:space:]]*[^[:space:]]*$/, "", s); print s "…" } else print $0 }'
+}
+yaml_escape() { local v="$1"; v="${v//\\/\\\\}"; v="${v//\"/\\\"}"; printf '%s' "$v"; }
 if [ -f "$DEST" ]; then
   if [ ! -f "$DEST_EN" ] && [ -f "$EN_SRC" ]; then
     EN_BACKFILL=1
@@ -89,15 +99,6 @@ if [ "$EN_BACKFILL" != "1" ]; then
   [ -z "$DESC_ES" ] && { echo "ERROR: sin párrafo de entrada del que derivar la descripción" >&2; exit 3; }
 fi
 
-# Descripción: primera frase del párrafo de entrada del informe (≤ 160 caracteres).
-# El guard de títulos rechaza la descripción boilerplate, así que cada edición lleva la suya.
-derive_description() {
-  awk 'NF && $0 !~ /^#/ && $0 !~ /^[-*>|]/ && $0 !~ /^\*/ { print; exit }' "$1" \
-    | sed -E 's/^[[:space:]]+//; s/\*\*//g; s/\[([^]]+)\]\([^)]*\)/\1/g; s/[[:space:]]+$//' \
-    | awk '{ if (match($0, /[.!?] /)) print substr($0, 1, RSTART); else print $0 }' \
-    | awk '{ if (length($0) > 160) { s = substr($0, 1, 157); sub(/[[:space:]]*[^[:space:]]*$/, "", s); print s "…" } else print $0 }'
-}
-yaml_escape() { local v="$1"; v="${v//\\/\\\\}"; v="${v//\"/\\\"}"; printf '%s' "$v"; }
 
 EN_PENDING=0
 if [ -f "$EN_SRC" ]; then

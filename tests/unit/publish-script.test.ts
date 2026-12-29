@@ -15,7 +15,7 @@ const SLUG = `radar-tecnologico-${DATE}`;
 const ES_REPORT = `---
 date: 2027-01-15
 ---
-# Radar Tecnológico — 30 de diciembre de 2026
+# Radar Tecnológico — 15 de enero de 2027
 
 La agenda del día la marca un lanzamiento de compilador y un parche de seguridad.
 
@@ -41,7 +41,7 @@ Rust 1.95 reduce los tiempos de compilación incremental en un 30 %.
 const EN_REPORT = `---
 date: 2027-01-15
 ---
-# Tech Radar — December 30, 2026
+# Tech Radar — January 15, 2027
 
 The day's agenda is led by a compiler release and a security patch.
 
@@ -104,10 +104,10 @@ test('PUBLISH_DRY_RUN builds and validates both ES and EN posts when the English
     const esText = readFileSync(es, 'utf8');
     const enText = readFileSync(en, 'utf8');
     assert.match(esText, /^title: "Radar Tecnológico: Rust 1\.95 acelera los builds"/m);
-    assert.match(esText, /Edición del 30 de diciembre de 2026/);
+    assert.match(esText, /La agenda del día la marca un lanzamiento de compilador y un parche de seguridad/);
     assert.match(enText, /^title: "Tech Radar: Rust 1\.95 speeds up builds"/m);
     assert.match(enText, /^lang: "en"/m);
-    assert.match(enText, /Edition of December 30, 2026/);
+    assert.match(enText, /The day.s agenda is led by a compiler release and a security patch/);
     assert.match(enText, /^## TL;DR$/m);
     assert.match(enText, /^> \*\*Why it matters:\*\*/m);
     assert.match(enText, /^## What to watch tomorrow$/m);
@@ -134,8 +134,8 @@ test('PUBLISH_DRY_RUN emits an em-dash English date title when the English repor
       .find((p) => p.endsWith(`src/content/blog/en/${SLUG}.md`));
     assert.ok(en, `missing EN post:\n${r.stdout}`);
     const enText = readFileSync(en, 'utf8');
-    assert.match(enText, /^title: "Tech Radar — December 30, 2026"$/m);
-    assert.ok(!enText.includes('Tech Radar: December 30, 2026'), 'no colon date title');
+    assert.match(enText, /^title: "Tech Radar — January 15, 2027"$/m);
+    assert.ok(!enText.includes('Tech Radar: January 15, 2027'), 'no colon date title');
     const vEn = spawnSync(process.execPath, [VALIDATOR, '--new', '--lang', 'en', en], { encoding: 'utf8' });
     assert.equal(vEn.status, 0, `EN validation failed: ${vEn.stdout}${vEn.stderr}`);
   });
