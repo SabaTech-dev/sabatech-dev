@@ -14,33 +14,39 @@ const { action = "/api/contact", method = "POST" } = Astro.props;
 		<label for="name" class="block text-sm font-medium text-slate-300 mb-2" data-i18n="common.form.name">
 			Name
 		</label>
-	<input
-		type="text"
-		id="name"
-		name="name"
-		required
-		autocomplete="name"
-		aria-required="true"
-		class="w-full px-4 py-3 bg-slate-800 border border-input-border rounded-lg text-slate-50 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-brand focus:border-transparent"
-		placeholder="Your name"
-		data-i18n-placeholder="common.form.namePlaceholder"
-	/>
+		<input
+			type="text"
+			id="name"
+			name="name"
+			required
+			autocomplete="name"
+			aria-required="true"
+			aria-invalid="false"
+			aria-describedby="name-error"
+			class="w-full px-4 py-3 bg-slate-800 border border-input-border rounded-lg text-slate-50 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-brand focus:border-transparent"
+			placeholder="Your name"
+			data-i18n-placeholder="common.form.namePlaceholder"
+		/>
+		<span id="name-error" role="alert" class="text-sm text-sec-red mt-1 hidden" data-i18n="common.form.nameError"></span>
 	</div>
 
 	<div>
 		<label for="email" class="block text-sm font-medium text-slate-300 mb-2" data-i18n="common.form.email">
 			Email
 		</label>
-	<input
-		type="email"
-		id="email"
-		name="email"
-		required
-		autocomplete="email"
-		aria-required="true"
-		class="w-full px-4 py-3 bg-slate-800 border border-input-border rounded-lg text-slate-50 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-brand focus:border-transparent"
-		placeholder="you@company.com"
-	/>
+		<input
+			type="email"
+			id="email"
+			name="email"
+			required
+			autocomplete="email"
+			aria-required="true"
+			aria-invalid="false"
+			aria-describedby="email-error"
+			class="w-full px-4 py-3 bg-slate-800 border border-input-border rounded-lg text-slate-50 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-brand focus:border-transparent"
+			placeholder="you@company.com"
+		/>
+		<span id="email-error" role="alert" class="text-sm text-sec-red mt-1 hidden" data-i18n="common.form.emailError"></span>
 	</div>
 
 	<div>
@@ -52,10 +58,14 @@ const { action = "/api/contact", method = "POST" } = Astro.props;
 			name="message"
 			rows="5"
 			required
-			class="w-full px-4 py-3 bg-slate-800 border border-input-border rounded-lg text-slate-50 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-brand focus:border-transparent resize-none"
+			aria-required="true"
+			aria-invalid="false"
+			aria-describedby="message-error"
+			class="w-full px-4 py-3 bg-slate-800 border border-input-border rounded-lg text-slate-50 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-brand focus:border-transparent resize-none"
 			placeholder="How can we help you?"
 			data-i18n-placeholder="common.form.messagePlaceholder"
 		/>
+		<span id="message-error" role="alert" class="text-sm text-sec-red mt-1 hidden" data-i18n="common.form.messageError"></span>
 	</div>
 
 	<!-- Honeypot: hidden from humans, autofilled by bots -->
@@ -67,7 +77,7 @@ const { action = "/api/contact", method = "POST" } = Astro.props;
 	<Button type="submit" variant="primary" size="lg" class="w-full">
 		<span data-i18n="common.form.send">Send Message</span>
 	</Button>
-	<p id="form-status" role="status" aria-live="polite" class="text-sm text-center mt-4 hidden"></p>
+	<p id="form-status" role="alert" aria-live="assertive" class="text-sm text-center mt-4 hidden"></p>
 </form>
 
 <script is:inline>
@@ -85,6 +95,9 @@ const { action = "/api/contact", method = "POST" } = Astro.props;
 				"common.form.networkError": "Network error. Please check your connection and try again.",
 				"common.form.fallback": "The email service is temporarily unavailable. Send your message directly:",
 				"common.form.fallbackLink": "Open email app",
+				"common.form.nameError": "Please enter your name (2 to 100 characters).",
+				"common.form.emailError": "Please enter a valid email address.",
+				"common.form.messageError": "Please enter a message (10 to 2000 characters).",
 			},
 			es: {
 				"common.sending": "Enviando...",
@@ -93,28 +106,70 @@ const { action = "/api/contact", method = "POST" } = Astro.props;
 				"common.form.networkError": "Error de red. Comprueba tu conexión e inténtalo de nuevo.",
 				"common.form.fallback": "El servicio de correo no está disponible temporalmente. Envía tu mensaje directamente:",
 				"common.form.fallbackLink": "Abrir aplicación de correo",
+				"common.form.nameError": "Indica tu nombre (entre 2 y 100 caracteres).",
+				"common.form.emailError": "Indica una dirección de correo electrónico válida.",
+				"common.form.messageError": "Escribe un mensaje (entre 10 y 2000 caracteres).",
 			},
 		};
 
+		const fields = ['name', 'email', 'message'].map((name) => ({
+			name,
+			el: form.querySelector('#' + name),
+			err: document.getElementById(name + '-error'),
+		}));
+
 		function getCurrentLang() {
-			return localStorage.getItem(LANG_KEY) || "en";
+			return localStorage.getItem(LANG_KEY) || document.documentElement.lang || "en";
 		}
 		function t(key) {
 			const lang = getCurrentLang();
-			const dict = translations[lang] || translations.en;
-			return dict[key] || key;
+			const global = window.__sabatechTranslations && window.__sabatechTranslations[lang];
+			return (global && global[key]) || translations[lang]?.[key] || translations.en[key] || key;
 		}
 
-		// Also support data-i18n-placeholder attributes
+		function setFieldError(field, show) {
+			if (!field.el || !field.err) return;
+			field.el.setAttribute('aria-invalid', String(show));
+			field.err.classList.toggle('hidden', !show);
+			if (show) field.err.textContent = t('common.form.' + field.name + 'Error');
+		}
+
+		function clearFieldErrors() {
+			fields.forEach((field) => setFieldError(field, false));
+		}
+
+		fields.forEach((field) => {
+			field.el?.addEventListener('input', () => setFieldError(field, false));
+		});
+
 		function applyFormTranslations() {
 			const lang = getCurrentLang();
 			form.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
 				const key = el.getAttribute('data-i18n-placeholder');
-				// Read from global translations if available, otherwise fallback
-				if (key && window.__sabatechTranslations && window.__sabatechTranslations[lang] && window.__sabatechTranslations[lang][key]) {
+				if (key && window.__sabatechTranslations?.[lang]?.[key]) {
 					el.placeholder = window.__sabatechTranslations[lang][key];
 				}
 			});
+			fields.forEach((field) => {
+				if (field.el?.getAttribute('aria-invalid') === 'true') setFieldError(field, true);
+			});
+		}
+
+		function validateLocally(data) {
+			const invalid = new Set();
+			if ((data.name || '').trim().length < 2 || (data.name || '').trim().length > 100) invalid.add('name');
+			if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((data.email || '').trim())) invalid.add('email');
+			if ((data.message || '').trim().length < 10 || (data.message || '').trim().length > 2000) invalid.add('message');
+			fields.forEach((field) => setFieldError(field, invalid.has(field.name)));
+			if (invalid.size) {
+				if (statusEl) {
+					statusEl.textContent = t('common.form.error');
+					statusEl.className = 'text-sm text-center mt-4 text-sec-red';
+				}
+				form.querySelector('#' + [...invalid][0])?.focus();
+				return false;
+			}
+			return true;
 		}
 
 		form.addEventListener('submit', async (e) => {
@@ -123,24 +178,26 @@ const { action = "/api/contact", method = "POST" } = Astro.props;
 			const submitText = submitBtn ? submitBtn.querySelector('[data-i18n]') : null;
 			const originalText = submitText ? submitText.textContent : '';
 
+			const formData = new FormData(form);
+			const data = Object.fromEntries(formData.entries());
+			if (!validateLocally(data)) return;
+
 			try {
 				if (submitText) {
 					submitBtn.disabled = true;
 					submitText.textContent = t('common.sending');
 				}
 
-				const formData = new FormData(form);
-				const data = Object.fromEntries(formData.entries());
-
 				const res = await fetch('/api/contact', {
 					method: 'POST',
 					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify(data),
+					body: JSON.stringify({ ...data, lang: document.documentElement.lang || 'en' }),
 				});
 
 				const result = await res.json();
 
 				if (res.ok) {
+					clearFieldErrors();
 					if (statusEl) {
 						statusEl.textContent = result.message || t('common.form.success');
 						statusEl.className = 'text-sm text-center mt-4 text-code-green';
@@ -163,6 +220,9 @@ const { action = "/api/contact", method = "POST" } = Astro.props;
 						statusEl.append(text, link);
 					}
 				} else {
+					if (/nombre|name/i.test(result.error || '')) setFieldError(fields[0], true);
+					if (/email|correo/i.test(result.error || '')) setFieldError(fields[1], true);
+					if (/mensaje|message/i.test(result.error || '')) setFieldError(fields[2], true);
 					if (statusEl) {
 						statusEl.textContent = result.error || t('common.form.error');
 						statusEl.className = 'text-sm text-center mt-4 text-sec-red';

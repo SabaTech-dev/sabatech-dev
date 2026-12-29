@@ -4,10 +4,8 @@ import Section from "../../components/Section.astro";
 import Card from "../../components/Card.astro";
 import Button from "../../components/Button.astro";
 import Badge from "../../components/Badge.astro";
----
 
-<Layout title="Saba-Agent-OS — AI Orchestration OS" description="Saba-Agent-OS is an open-source operating system for AI agents. Multi-agent orchestration, persistent memory, security pipelines, and feedback loops for your AI workforce.">
-  <script id="i18n-page-translations" type="application/json" set:html={JSON.stringify({
+const i18n: Record<"en" | "es", Record<string, string>> = {
     en: {
       "sabaos.badge": "Agent OS — v1.0",
       "sabaos.hero.title1": "Saba-Agent-OS",
@@ -60,7 +58,8 @@ import Badge from "../../components/Badge.astro";
       "sabaos.pricing.free.cta": "Get Core (MIT)",
       "sabaos.pricing.premium.title": "Premium Pack",
       "sabaos.pricing.premium.desc": "Production-ready",
-      "sabaos.pricing.premium.price": "$199",
+      "sabaos.pricing.premium.price": "€189",
+      "sabaos.pricing.premium.license": "one-time license",
       "sabaos.pricing.premium.f1": "Everything in Core",
       "sabaos.pricing.premium.f2": "Security audit pipeline",
       "sabaos.pricing.premium.f3": "Advanced memory (Engram)",
@@ -105,7 +104,7 @@ import Badge from "../../components/Badge.astro";
       "sabaos.layer5.title": "Capa 5: Command Center",
       "sabaos.layer5.desc": "Dashboard en tiempo real. Visualización de pipelines. Estado de agentes. Cola de tareas. Todo en un lugar.",
       "sabaos.layer6.title": "Capa 6: Production",
-      "sabaos.layer6.desc": "Coolify + GitHub Actions + runners auto-gestionados. Deploy con un click con procedencia SLSA L1.",
+      "sabaos.layer6.desc": "Coolify + GitHub Actions + runners auto-gestionados. Despliegue con un clic con procedencia SLSA L1.",
       "sabaos.layer7.title": "Capa 7: Feedback Loop",
       "sabaos.layer7.desc": "Cada output → Engram → Mejora continua. El sistema mejora con cada ciclo.",
       "sabaos.metrics.agents": "Agentes",
@@ -135,7 +134,8 @@ import Badge from "../../components/Badge.astro";
       "sabaos.pricing.free.cta": "Obtener Core (MIT)",
       "sabaos.pricing.premium.title": "Premium Pack",
       "sabaos.pricing.premium.desc": "Listo para producción",
-      "sabaos.pricing.premium.price": "$199",
+      "sabaos.pricing.premium.price": "189 €",
+      "sabaos.pricing.premium.license": "/ licencia única",
       "sabaos.pricing.premium.f1": "Todo en Core",
       "sabaos.pricing.premium.f2": "Pipeline de auditoría de seguridad",
       "sabaos.pricing.premium.f3": "Memoria avanzada (Engram)",
@@ -158,7 +158,12 @@ import Badge from "../../components/Badge.astro";
       "sabaos.cta.cta1": "Descargar Core (MIT)",
       "sabaos.cta.cta2": "Conseguir Premium Pack"
     }
-  })} />
+};
+
+---
+
+<Layout title="Saba-Agent-OS — AI Orchestration OS" description="Saba-Agent-OS is an open-source operating system for AI agents. Multi-agent orchestration, persistent memory, security pipelines, and feedback loops for your AI workforce.">
+  <script id="i18n-page-translations" type="application/json" set:html={JSON.stringify(i18n)} />
 
   <!-- Hero -->
   <Section variant="gradient" padding="xl">
@@ -211,10 +216,10 @@ import Badge from "../../components/Badge.astro";
           <div class="flex-1">
             <div class="flex items-center gap-3 mb-1">
               <span class="text-sm font-mono text-slate-400">L{layer.l}</span>
-              <h3 class="text-lg font-bold text-slate-50" data-i18n={layer.title}>Layer {layer.l}</h3>
+              <h3 class="text-lg font-bold text-slate-50" data-i18n={layer.title}>{i18n.es[layer.title]}</h3>
               <Badge variant="success" class="text-xs">{layer.status}</Badge>
             </div>
-            <p class="text-slate-400 text-sm" data-i18n={layer.desc}>{layer.desc}</p>
+            <p class="text-slate-400 text-sm" data-i18n={layer.desc}>{i18n.es[layer.desc]}</p>
           </div>
         </div>
       ))}
@@ -314,8 +319,8 @@ import Badge from "../../components/Badge.astro";
           <h3 class="text-2xl font-bold text-slate-50 mb-2" data-i18n="sabaos.pricing.premium.title">Premium Pack</h3>
           <p class="text-slate-400 mb-4" data-i18n="sabaos.pricing.premium.desc">Production-ready</p>
           <div class="flex items-baseline gap-1 mb-6">
-            <span class="text-4xl font-bold text-slate-50">$199</span>
-            <span class="text-slate-400" data-i18n="common.oneTime">/one-time</span>
+            <span class="text-4xl font-bold text-slate-50" data-i18n="sabaos.pricing.premium.price">€189</span>
+            <span class="text-slate-400" data-i18n="sabaos.pricing.premium.license">one-time license</span>
           </div>
           <ul class="space-y-3 mb-8 flex-grow">
             <li class="flex items-start gap-3 text-slate-400"><svg aria-hidden="true" class="w-5 h-5 text-teal-brand mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg><span data-i18n="sabaos.pricing.premium.f1">Everything in Core</span></li>

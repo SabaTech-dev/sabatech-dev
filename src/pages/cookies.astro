@@ -2,7 +2,11 @@
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="Política de Cookies - SabaTech">
+<Layout
+  title="Política de Cookies - SabaTech"
+  description="Política de cookies de SabaTech: sin cookies de seguimiento ni analítica, solo almacenamiento local de la preferencia de idioma y cómo eliminarlo."
+  defaultLang="es"
+>
 	<script id="i18n-page-translations" type="application/json" set:html={JSON.stringify({
 		en: {
 			"cookies.title": "Cookies Policy",
@@ -36,23 +40,23 @@ import Layout from "../layouts/Layout.astro";
 		}
 	})} />
 	<div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl py-16">
-		<h1 class="text-4xl font-bold mb-6 text-white" data-i18n="cookies.title">Cookies Policy</h1>
-		<p class="text-gray-400 mb-8" data-i18n="cookies.updated">Last updated: December 2026</p>
+		<h1 class="text-4xl font-bold mb-6 text-white" data-i18n="cookies.title">Política de Cookies</h1>
+		<p class="text-gray-400 mb-8" data-i18n="cookies.updated">Última actualización: diciembre de 2026</p>
 
 		<div class="prose prose-invert max-w-none">
-			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="cookies.c1.h">1. Cookies on This Website</h2>
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="cookies.c1.h">1. Cookies en este sitio web</h2>
 			<p class="text-gray-300 leading-relaxed mb-6" data-i18n="cookies.c1.p">
-				This website does not use its own or third-party cookies, analytics services, or trackers. No tracking technology is set when you browse it.
+				Este sitio web no utiliza cookies propias ni de terceros, ni servicios de analítica, ni rastreadores. Al navegar por él no se instala ninguna tecnología de seguimiento.
 			</p>
 
-			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="cookies.c2.h">2. Local Storage of Your Language Choice</h2>
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="cookies.c2.h">2. Almacenamiento local del idioma</h2>
 			<p class="text-gray-300 leading-relaxed mb-6" data-i18n="cookies.c2.p">
-				The only data stored in your browser is your language preference, saved in the browser's local storage (localStorage) under the key sabatech-lang. This storage is strictly functional: it remembers whether you view the site in English or Spanish so that you do not have to choose again on every visit. Functional storage of this kind is exempt from the consent requirement that applies to cookies and similar technologies.
+				El único dato que se guarda en su navegador es la preferencia de idioma, almacenada en el almacenamiento local del navegador (localStorage) bajo la clave sabatech-lang. Se trata de un almacenamiento estrictamente funcional: recuerda si usted navega el sitio en inglés o en español para que no tenga que elegirlo de nuevo en cada visita. Este tipo de almacenamiento funcional está exento del requisito de consentimiento que se aplica a las cookies y tecnologías similares.
 			</p>
 
-			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="cookies.c3.h">3. How to Delete It</h2>
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="cookies.c3.h">3. Cómo eliminarlo</h2>
 			<p class="text-gray-300 leading-relaxed mb-4" data-i18n="cookies.c3.p">
-				You can delete this data at any time by using your browser's option to clear browsing data or site data while visiting this website. Your browser's help pages provide specific instructions:
+				Puede eliminar este dato en cualquier momento utilizando la opción de su navegador para borrar los datos de navegación o los datos del sitio mientras visita esta web. Las páginas de ayuda de su navegador contienen instrucciones específicas:
 			</p>
 			<ul class="list-disc list-inside text-gray-300 mb-6 space-y-2">
 				<li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer" class="text-teal-brand hover:text-teal-hover">Chrome</a></li>
@@ -61,17 +65,17 @@ import Layout from "../layouts/Layout.astro";
 				<li><a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer" class="text-teal-brand hover:text-teal-hover">Safari</a></li>
 			</ul>
 
-			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="cookies.c4.h">4. Changes to This Policy</h2>
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="cookies.c4.h">4. Cambios en esta política</h2>
 			<p class="text-gray-300 leading-relaxed mb-6" data-i18n="cookies.c4.p">
-				SabaTech may update this cookies policy to reflect changes in the website or in the applicable regulations. Changes take effect when they are published on this page.
+				SabaTech puede actualizar esta política de cookies para reflejar cambios en el sitio web o en la normativa aplicable. Las modificaciones entran en vigor cuando se publican en esta página.
 			</p>
 
-			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="cookies.c5.h">5. Contact</h2>
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="cookies.c5.h">5. Contacto</h2>
 			<p class="text-gray-300 leading-relaxed mb-4" data-i18n="cookies.c5.p">
-				For any question about this cookies policy:
+				Para cualquier cuestión sobre esta política de cookies:
 			</p>
 			<p class="text-gray-300 leading-relaxed">
-				<strong data-i18n="cookies.c5.label">Email:</strong> <a href="mailto:jmsabaris@sabatech.dev" class="text-teal-brand hover:text-teal-hover">jmsabaris@sabatech.dev</a>
+				<strong data-i18n="cookies.c5.label">Correo electrónico:</strong> <a href="mailto:jmsabaris@sabatech.dev" class="text-teal-brand hover:text-teal-hover">jmsabaris@sabatech.dev</a>
 			</p>
 		</div>
 	</div>

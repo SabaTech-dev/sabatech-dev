@@ -77,10 +77,10 @@ for (const { name, file } of PAGES) {
 
 		const used = extractUsedKeys(html);
 		assert.ok(used.length > 0, "page uses data-i18n attributes");
-		// nav.*, footer.* and common.* come from the global dictionary in
-		// src/layouts/Layout.astro and are out of scope for page dictionaries.
+		// nav.*, footer.*, common.* and a11y.* come from the global dictionary
+		// in src/layouts/Layout.astro and are out of scope for page dictionaries.
 		const pageScoped = used.filter(
-			(k) => !/^(nav|footer|common)\./.test(k),
+			(k) => !/^(nav|footer|common|a11y)\./.test(k),
 		);
 		const missingEn = pageScoped.filter((k) => !enKeys.has(k));
 		const missingEs = pageScoped.filter((k) => !esKeys.has(k));

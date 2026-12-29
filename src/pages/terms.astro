@@ -2,7 +2,11 @@
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="Términos de Servicio - SabaTech">
+<Layout
+  title="Términos de Servicio - SabaTech"
+  description="Términos de servicio de SabaTech: condiciones de uso del sitio, servicios descritos, propiedad intelectual, limitación de responsabilidad y ley aplicable."
+  defaultLang="es"
+>
 	<script id="i18n-page-translations" type="application/json" set:html={JSON.stringify({
 		en: {
 			"terms.title": "Terms of Service",
@@ -12,7 +16,7 @@ import Layout from "../layouts/Layout.astro";
 			"terms.s1.p": "These terms of service (the \"Terms\") govern access to and use of the website sabatech.dev (the \"Site\"), through which SabaTech presents its services. Browsing the Site or submitting the contact form implies acceptance of these Terms. If you do not agree with them, please do not use the Site.",
 			"terms.s2.h": "2. Services Described",
 			"terms.s2.p1": "SabaTech provides consulting services in quality assurance (QA), AI security, and multi-agent system orchestration, as described on the Site. The Site has an informational purpose: the hiring of any service is carried out through a specific agreement between the parties, which includes:",
-			"terms.s2.li1": "Security audits for AI systems (OWASP AI ASI compliance).",
+			"terms.s2.li1": "Security audits for AI systems (OWASP Top 10 for Agentic Applications 2026).",
 			"terms.s2.li2": "Implementation of QA automation frameworks.",
 			"terms.s2.li3": "Design and architecture of multi-agent system orchestration.",
 			"terms.s2.li4": "Technical and strategic consulting in AI security.",
@@ -43,7 +47,7 @@ import Layout from "../layouts/Layout.astro";
 			"terms.s1.p": "Estos términos de servicio (los «Términos») regulan el acceso y el uso del sitio web sabatech.dev (el «Sitio»), a través del cual SabaTech presenta sus servicios. La navegación por el Sitio o el envío del formulario de contacto implican la aceptación de estos Términos. Si no está de acuerdo con ellos, no utilice el Sitio.",
 			"terms.s2.h": "2. Servicios descritos",
 			"terms.s2.p1": "SabaTech presta servicios de consultoría en aseguramiento de la calidad (QA), seguridad de IA y orquestación de sistemas multiagente, tal y como se describen en el Sitio. El Sitio tiene una finalidad informativa: la contratación de cualquier servicio se realiza mediante un encargo específico entre las partes, que incluye:",
-			"terms.s2.li1": "Auditorías de seguridad para sistemas de IA (OWASP AI ASI compliance).",
+			"terms.s2.li1": "Auditorías de seguridad para sistemas de IA (OWASP Top 10 for Agentic Applications 2026).",
 			"terms.s2.li2": "Implementación de frameworks de automatización QA.",
 			"terms.s2.li3": "Diseño y arquitectura de orquestación para multi-agent systems.",
 			"terms.s2.li4": "Consultoría técnica y estratégica en seguridad de IA.",
@@ -68,72 +72,72 @@ import Layout from "../layouts/Layout.astro";
 		}
 	})} />
 	<div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl py-16">
-		<h1 class="text-4xl font-bold mb-6 text-white" data-i18n="terms.title">Terms of Service</h1>
-		<p class="text-gray-400 mb-8" data-i18n="terms.updated">Last updated: December 2026</p>
+		<h1 class="text-4xl font-bold mb-6 text-white" data-i18n="terms.title">Términos de Servicio</h1>
+		<p class="text-gray-400 mb-8" data-i18n="terms.updated">Última actualización: diciembre de 2026</p>
 
-		<p class="text-gray-300 mb-8" data-i18n="terms.identity">SabaTech is the trade name under which Jose Manuel Sabarís García provides the services described on this site; it is not a legal entity separate from its owner.</p>
+		<p class="text-gray-300 mb-8" data-i18n="terms.identity">SabaTech es el nombre comercial con el que Jose Manuel Sabarís García presta los servicios descritos en este sitio; no constituye una entidad jurídica distinta de su titular.</p>
 
 		<div class="prose prose-invert max-w-none">
-			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="terms.s1.h">1. Purpose and Acceptance</h2>
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="terms.s1.h">1. Objeto y aceptación</h2>
 			<p class="text-gray-300 leading-relaxed mb-6" data-i18n="terms.s1.p">
-				These terms of service (the "Terms") govern access to and use of the website sabatech.dev (the "Site"), through which SabaTech presents its services. Browsing the Site or submitting the contact form implies acceptance of these Terms. If you do not agree with them, please do not use the Site.
+				Estos términos de servicio (los «Términos») regulan el acceso y el uso del sitio web sabatech.dev (el «Sitio»), a través del cual SabaTech presenta sus servicios. La navegación por el Sitio o el envío del formulario de contacto implican la aceptación de estos Términos. Si no está de acuerdo con ellos, no utilice el Sitio.
 			</p>
 
-			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="terms.s2.h">2. Services Described</h2>
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="terms.s2.h">2. Servicios descritos</h2>
 			<p class="text-gray-300 leading-relaxed mb-4" data-i18n="terms.s2.p1">
-				SabaTech provides consulting services in quality assurance (QA), AI security, and multi-agent system orchestration, as described on the Site. The Site has an informational purpose: the hiring of any service is carried out through a specific agreement between the parties, which includes:
+				SabaTech presta servicios de consultoría en aseguramiento de la calidad (QA), seguridad de IA y orquestación de sistemas multiagente, tal y como se describen en el Sitio. El Sitio tiene una finalidad informativa: la contratación de cualquier servicio se realiza mediante un encargo específico entre las partes, que incluye:
 			</p>
 			<ul class="list-disc list-inside text-gray-300 mb-6 space-y-2">
-				<li data-i18n="terms.s2.li1">Security audits for AI systems (OWASP AI ASI compliance).</li>
-				<li data-i18n="terms.s2.li2">Implementation of QA automation frameworks.</li>
-				<li data-i18n="terms.s2.li3">Design and architecture of multi-agent system orchestration.</li>
-				<li data-i18n="terms.s2.li4">Technical and strategic consulting in AI security.</li>
+				<li data-i18n="terms.s2.li1">Auditorías de seguridad para sistemas de IA (OWASP Top 10 for Agentic Applications 2026).</li>
+				<li data-i18n="terms.s2.li2">Implementación de frameworks de automatización QA.</li>
+				<li data-i18n="terms.s2.li3">Diseño y arquitectura de orquestación para multi-agent systems.</li>
+				<li data-i18n="terms.s2.li4">Consultoría técnica y estratégica en seguridad de IA.</li>
 			</ul>
 
-			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="terms.s3.h">3. Permitted Use</h2>
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="terms.s3.h">3. Uso permitido</h2>
 			<p class="text-gray-300 leading-relaxed mb-6" data-i18n="terms.s3.p">
-				You agree to use the Site lawfully and in a way that does not harm the Site or third parties. In particular, you must not attempt to disrupt the operation of the Site, access it by unauthorized means, or use its contents for purposes other than learning about and requesting the services offered.
+				Usted se compromete a utilizar el Sitio de forma lícita y sin causar perjuicio al Sitio ni a terceros. En particular, no debe intentar alterar el funcionamiento del Sitio, acceder a él por medios no autorizados ni emplear sus contenidos para fines distintos de conocer y solicitar los servicios ofrecidos.
 			</p>
 
-			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="terms.s4.h">4. Intellectual Property</h2>
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="terms.s4.h">4. Propiedad intelectual</h2>
 			<p class="text-gray-300 leading-relaxed mb-4" data-i18n="terms.s4.p1">
-				The contents of the Site (texts, design, logos, source code, and other materials) belong to Jose Manuel Sabarís García or, where applicable, to their respective owners, and may not be reproduced, distributed, or modified without authorization.
+				Los contenidos del Sitio (textos, diseño, logotipos, código fuente y demás materiales) pertenecen a Jose Manuel Sabarís García o, en su caso, a sus respectivos titulares, y no pueden ser reproducidos, distribuidos ni modificados sin autorización.
 			</p>
 			<p class="text-gray-300 leading-relaxed mb-6" data-i18n="terms.s4.p2">
-				The intellectual property over the deliverables produced within a hired engagement is governed by the specific agreement signed for that engagement.
+				La propiedad intelectual sobre los entregables producidos en el marco de un encargo contratado se rige por el acuerdo específico suscrito para ese encargo.
 			</p>
 
-			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="terms.s5.h">5. Informative Nature of Contents and Pricing</h2>
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="terms.s5.h">5. Carácter orientativo de los contenidos y de los precios</h2>
 			<p class="text-gray-300 leading-relaxed mb-6" data-i18n="terms.s5.p">
-				The contents and service descriptions on the Site are provided for information purposes only and do not constitute a contractual offer. The prices that may be shown on the Site are indicative: the binding document for any engagement is the quotation or proposal accepted in writing by both parties.
+				Los contenidos y las descripciones de los servicios del Sitio se facilitan con finalidad informativa y no constituyen una oferta contractual. Los precios que puedan mostrarse en el Sitio son orientativos: el documento vinculante para cualquier encargo es el presupuesto o la propuesta aceptados por escrito por ambas partes.
 			</p>
 
-			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="terms.s6.h">6. Limitation of Liability</h2>
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="terms.s6.h">6. Limitación de responsabilidad</h2>
 			<p class="text-gray-300 leading-relaxed mb-6" data-i18n="terms.s6.p">
-				To the maximum extent permitted by law, SabaTech is not liable for indirect or consequential damages arising from access to or use of the Site, nor for errors or omissions in its contents, nor for interruptions or unavailability of the service caused by third parties or force majeure.
+				En la máxima medida permitida por la ley, SabaTech no responde de los daños indirectos o consecuentes derivados del acceso o uso del Sitio, de los errores u omisiones en sus contenidos ni de las interrupciones o indisponibilidad del servicio causadas por terceros o por fuerza mayor.
 			</p>
 
-			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="terms.s7.h">7. Links to Third Parties</h2>
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="terms.s7.h">7. Enlaces a terceros</h2>
 			<p class="text-gray-300 leading-relaxed mb-6" data-i18n="terms.s7.p">
-				The Site may include links to third-party websites or profiles (for example, professional networks). SabaTech does not control their contents and is not responsible for them; their own terms and privacy policies apply.
+				El Sitio puede incluir enlaces a sitios web o perfiles de terceros (por ejemplo, redes profesionales). SabaTech no controla sus contenidos y no responde de ellos; les resultan aplicables sus propios términos y políticas de privacidad.
 			</p>
 
-			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="terms.s8.h">8. Modifications</h2>
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="terms.s8.h">8. Modificaciones</h2>
 			<p class="text-gray-300 leading-relaxed mb-6" data-i18n="terms.s8.p">
-				SabaTech may update these Terms to reflect changes in the Site or in its services. Changes take effect when they are published on this page.
+				SabaTech puede actualizar estos Términos para reflejar cambios en el Sitio o en sus servicios. Las modificaciones entran en vigor cuando se publican en esta página.
 			</p>
 
-			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="terms.s9.h">9. Governing Law and Jurisdiction</h2>
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="terms.s9.h">9. Ley aplicable y jurisdicción</h2>
 			<p class="text-gray-300 leading-relaxed mb-6" data-i18n="terms.s9.p">
-				These Terms are governed by Spanish law. Where the user acts as a consumer, the courts determined by the applicable consumer protection regulations shall have jurisdiction; in any other case, the parties submit to the courts of the controller's domicile.
+				Estos Términos se rigen por la legislación española. Cuando el usuario actúe en calidad de consumidor, será competente el juzgado o tribunal que determine la normativa de consumo aplicable; en cualquier otro caso, las partes se someten a los juzgados y tribunales del domicilio del responsable.
 			</p>
 
-			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="terms.s10.h">10. Contact</h2>
+			<h2 class="text-2xl font-bold mb-4 text-white" data-i18n="terms.s10.h">10. Contacto</h2>
 			<p class="text-gray-300 leading-relaxed mb-4" data-i18n="terms.s10.p">
-				For any question about these Terms of Service:
+				Para cualquier cuestión sobre estos Términos de Servicio:
 			</p>
 			<p class="text-gray-300 leading-relaxed">
-				<strong data-i18n="terms.s10.label">Email:</strong> <a href="mailto:jmsabaris@sabatech.dev" class="text-teal-brand hover:text-teal-hover">jmsabaris@sabatech.dev</a>
+				<strong data-i18n="terms.s10.label">Correo electrónico:</strong> <a href="mailto:jmsabaris@sabatech.dev" class="text-teal-brand hover:text-teal-hover">jmsabaris@sabatech.dev</a>
 			</p>
 		</div>
 	</div>

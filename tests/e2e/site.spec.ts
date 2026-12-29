@@ -152,3 +152,123 @@ test('language toggle switches ES/EN, updates <html lang> and keeps the console 
 
   expect(errors, 'console errors during language toggle').toEqual([]);
 });
+
+test('toggle works in both directions on a Spanish-rendered page (/jose) and follows <html lang>', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('/jose');
+  await page.evaluate(() => localStorage.setItem('sabatech-lang', 'en'));
+  await page.goto('/jose');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('[data-i18n="nav.home"]').first()).toHaveText('Home');
+  await expect(page.locator('[data-i18n="jose.hero.desc"]')).toContainText('10+ years of experience, 5+ leading critical projects');
+
+  await page.locator('#lang-toggle').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await expect(page.locator('[data-i18n="nav.home"]').first()).toHaveText('Inicio');
+  await expect(page.locator('[data-i18n="jose.hero.desc"]')).toContainText('más de 10 años de experiencia, 5+ liderando proyectos críticos');
+
+  await page.evaluate(() => localStorage.setItem('sabatech-lang', 'es'));
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await expect(page.locator('[data-i18n="nav.home"]').first()).toHaveText('Inicio');
+  await page.locator('#lang-toggle').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('[data-i18n="nav.home"]').first()).toHaveText('Home');
+  expect(errors, 'console errors on /jose and / toggle').toEqual([]);
+});
+
+test('legal pages default to Spanish and toggle to English and back', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  for (const route of ['/privacy', '/terms', '/cookies']) {
+    await page.goto(route);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    await expect(page.locator('[data-i18n="nav.home"]').first()).toHaveText('Inicio');
+    await page.locator('#lang-toggle').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('[data-i18n="nav.home"]').first()).toHaveText('Home');
+    await page.locator('#lang-toggle').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  }
+  expect(errors, 'console errors on legal pages').toEqual([]);
+});
+
+test('/asistente-conversacional and /saba-agent-os render no raw i18n keys', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  for (const route of ['/asistente-conversacional', '/saba-agent-os']) {
+    await page.goto(route);
+    const raw = await page.locator('[data-i18n]').evaluateAll(
+      (els) => els.map((el) => el.textContent?.trim() ?? '').filter((text) => /^[a-z]+\.[a-z0-9.]+$/i.test(text)),
+    );
+    expect(raw, `raw i18n keys on ${route}`).toEqual([]);
+    await expect(page.locator('h3', { hasText: /^Stage [1-5]$|^Layer [1-7]$|^Capa [1-7]$/ })).toHaveCount(0);
+  }
+  expect(errors, 'console errors while checking raw i18n keys').toEqual([]);
+});
+
+test('/saba-llm-auto-train has a single toggle that translates page strings', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('/saba-llm-auto-train');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('[data-i18n="llm-autotrain.benchmark.title"]')).toHaveText('Real Performance Gains');
+
+  await page.locator('#lang-toggle').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await expect(page.locator('[data-i18n="nav.home"]').first()).toHaveText('Inicio');
+  await expect(page.locator('[data-i18n="llm-autotrain.benchmark.title"]')).toHaveText('Ganancias Reales de Rendimiento');
+
+  await page.locator('#lang-toggle').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('[data-i18n="llm-autotrain.benchmark.title"]')).toHaveText('Real Performance Gains');
+  expect(errors, 'console errors on /saba-llm-auto-train').toEqual([]);
+});
+
+test('an unknown route returns 404 with the built 404 page', async ({ page }) => {
+  const res = await page.goto('/this-route-does-not-exist-2026');
+  expect(res?.status()).toBe(404);
+  await expect(page.locator('h1').first()).toBeVisible();
+  await expect(page.locator('main a[href="/"]').first()).toBeVisible();
+  await expect(page.locator('main a[href="/blog"]').first()).toBeVisible();
+});
+
+test('mobile menu button exposes aria-expanded/aria-controls and updates on toggle', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('/');
+  const menuButton = page.locator('#mobile-menu-button');
+  await expect(menuButton).toHaveAttribute('aria-controls', 'mobile-menu');
+  await expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+  await menuButton.click();
+  await expect(menuButton).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#mobile-menu')).toBeVisible();
+  await menuButton.click();
+  await expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+  expect(errors, 'console errors while toggling mobile menu').toEqual([]);
+});
+
+test('contact form reports invalid input with role=alert, aria-invalid and aria-describedby', async ({ page }) => {
+  const errors = trackConsoleErrors(page);
+  await page.goto('/contact');
+  await page.evaluate(() => {
+    const form = document.querySelector('form[action="/api/contact"]') as HTMLFormElement;
+    form.noValidate = true;
+  });
+  await page.fill('#name', 'A');
+  await page.fill('#email', 'bad-email');
+  await page.fill('#message', 'short');
+  await page.locator('button[type="submit"]').click();
+  await expect(page.locator('#form-status')).toHaveAttribute('role', 'alert');
+  await expect(page.locator('#name')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#email')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#message')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#name-error')).toBeVisible();
+  await expect(page.locator('#name')).toHaveAttribute('aria-describedby', 'name-error');
+  expect(errors.length, 'unexpected console errors (network failure is reported in the UI)').toBeLessThanOrEqual(1);
+});
+
+test('/jose, /privacy and /contact have no serious axe violations', async ({ page }) => {
+  for (const route of ['/jose', '/privacy', '/contact']) {
+    await page.goto(route);
+    await expect(page.locator('h1').first()).toBeVisible();
+    await expectNoSeriousAxeViolations(page);
+  }
+});
