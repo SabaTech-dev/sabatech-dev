@@ -6,21 +6,17 @@ import Button from "../../components/Button.astro";
 import Badge from "../../components/Badge.astro";
 ---
 
-<Layout title="Pricing — SabaTech | QA & Security Plans">
+<Layout title="Pricing — SabaTech | QA & Security Plans" description="Early access pricing for the QA Framework, plus security assessments, advanced audits, and managed security services.">
 	<script id="i18n-page-translations" type="application/json" set:html={JSON.stringify({
 		en: {
 			"pricing.hero.title1": "Simple, Transparent",
 			"pricing.hero.title2": "Pricing",
 			"pricing.hero.desc": "From open-source repos to enterprise pipelines — pick the plan that fits your team.",
-			"pricing.founding.badge": "Limited Offer",
-			"pricing.founding.text": "Founding Partners Program —",
-			"pricing.founding.highlight": "50% off",
-			"pricing.founding.end": "for the first 10 clients. Limited spots.",
 			"pricing.billing.monthly": "Monthly",
 			"pricing.billing.annual": "Annual",
 			"pricing.billing.discount": "-20%",
-			"pricing.qa.title": "QA Framework",
-			"pricing.qa.subtitle": "Everything you need to secure and test your AI-powered pipeline.",
+			"pricing.qa.title": "Early access program pricing",
+			"pricing.qa.subtitle": "QA Framework tiers available during the early access program.",
 			"pricing.calc.title": "Cost Calculator",
 			"pricing.calc.subtitle": "Estimate your monthly and annual investment.",
 			"pricing.calc.teamLabel": "Team Size (developers)",
@@ -36,16 +32,18 @@ import Badge from "../../components/Badge.astro";
 			"pricing.pro.subtitle": "Expert-led engagements to accelerate your security posture.",
 			"pricing.pro.assessment.badge": "One-time",
 			"pricing.pro.assessment.title": "Security Assessment",
+			"pricing.pro.assessment.price": "€499",
 			"pricing.pro.assessment.desc": "Comprehensive security audit of your codebase, infrastructure, and AI pipeline with actionable findings report.",
 			"pricing.pro.assessment.cta": "Book Assessment",
-			"pricing.pro.pilot.badge": "3 Months",
-			"pricing.pro.pilot.title": "Pilot 90 Days",
-			"pricing.pro.pilot.desc": "Managed QA pilot program — we run your testing pipeline end-to-end for 90 days with full reporting and onboarding.",
-			"pricing.pro.pilot.cta": "Start Pilot",
-			"pricing.pro.managed.badge": "Annual",
-			"pricing.pro.managed.perDev": "/dev/year",
+			"pricing.pro.audit.badge": "One-time",
+			"pricing.pro.audit.title": "Advanced Audit",
+			"pricing.pro.audit.price": "€1,499",
+			"pricing.pro.audit.desc": "Full OWASP Agentic Apps 2026 evaluation, EU AI Act compliance assessment, and NIST AI RMF evaluation with a remediation roadmap.",
+			"pricing.pro.audit.cta": "Book Advanced Audit",
+			"pricing.pro.managed.badge": "Monthly",
 			"pricing.pro.managed.title": "Managed Security",
-			"pricing.pro.managed.desc": "Ongoing security operations with continuous monitoring, threat response, and quarterly reviews by our expert team.",
+			"pricing.pro.managed.price": "€3,999",
+			"pricing.pro.managed.desc": "Continuous compliance with OWASP, EU AI Act, and NIST, deep agent pentesting, and dedicated support.",
 			"pricing.pro.managed.cta": "Contact Sales",
 			"pricing.cta.title1": "Ready to secure your",
 			"pricing.cta.title2": "AI pipeline",
@@ -86,15 +84,11 @@ import Badge from "../../components/Badge.astro";
 			"pricing.hero.title1": "Precios",
 			"pricing.hero.title2": "Simples y Transparentes",
 			"pricing.hero.desc": "Desde repos open-source hasta pipelines enterprise — elige el plan que mejor se adapte a tu equipo.",
-			"pricing.founding.badge": "Oferta Limitada",
-			"pricing.founding.text": "Programa de Socios Fundadores —",
-			"pricing.founding.highlight": "50% de descuento",
-			"pricing.founding.end": "para los 10 primeros clientes. Plazas limitadas.",
 			"pricing.billing.monthly": "Mensual",
 			"pricing.billing.annual": "Anual",
 			"pricing.billing.discount": "-20%",
-			"pricing.qa.title": "Framework QA",
-			"pricing.qa.subtitle": "Todo lo que necesitas para asegurar y testear tu pipeline con IA.",
+			"pricing.qa.title": "Precios del programa de acceso anticipado",
+			"pricing.qa.subtitle": "Tarifas del Framework QA disponibles durante el programa de acceso anticipado.",
 			"pricing.calc.title": "Calculadora de Costes",
 			"pricing.calc.subtitle": "Estima tu inversión mensual y anual.",
 			"pricing.calc.teamLabel": "Tamaño del equipo (desarrolladores)",
@@ -109,17 +103,19 @@ import Badge from "../../components/Badge.astro";
 			"pricing.pro.title": "Servicios Profesionales",
 			"pricing.pro.subtitle": "Servicios dirigidos por expertos para acelerar tu postura de seguridad.",
 			"pricing.pro.assessment.badge": "Pago único",
-			"pricing.pro.assessment.title": "Evaluación de Seguridad",
+			"pricing.pro.assessment.title": "Evaluación de seguridad",
+			"pricing.pro.assessment.price": "499 €",
 			"pricing.pro.assessment.desc": "Auditoría de seguridad integral de tu codebase, infraestructura y pipeline de IA con informe ejecutivo de hallazgos.",
 			"pricing.pro.assessment.cta": "Reservar Evaluación",
-			"pricing.pro.pilot.badge": "3 Meses",
-			"pricing.pro.pilot.title": "Piloto 90 Días",
-			"pricing.pro.pilot.desc": "Programa piloto de QA gestionado — gestionamos tu pipeline de testing end-to-end durante 90 días con informes completos y onboarding.",
-			"pricing.pro.pilot.cta": "Iniciar Piloto",
-			"pricing.pro.managed.badge": "Anual",
-			"pricing.pro.managed.perDev": "/dev/año",
-			"pricing.pro.managed.title": "Seguridad Gestionada",
-			"pricing.pro.managed.desc": "Operaciones de seguridad continuas con monitorización, respuesta a amenazas y revisiones trimestrales por nuestro equipo de expertos.",
+			"pricing.pro.audit.badge": "Pago único",
+			"pricing.pro.audit.title": "Auditoría avanzada",
+			"pricing.pro.audit.price": "1.499 €",
+			"pricing.pro.audit.desc": "Evaluación completa OWASP Apps Agenéticas 2026, evaluación de cumplimiento EU AI Act y NIST AI RMF con plan de remediación.",
+			"pricing.pro.audit.cta": "Reservar auditoría avanzada",
+			"pricing.pro.managed.badge": "Mensual",
+			"pricing.pro.managed.title": "Seguridad gestionada",
+			"pricing.pro.managed.price": "3.999 €",
+			"pricing.pro.managed.desc": "Cumplimiento continuo con OWASP, EU AI Act y NIST, pentesting profundo de agentes y soporte dedicado.",
 			"pricing.pro.managed.cta": "Contactar Ventas",
 			"pricing.cta.title1": "¿Listo para asegurar tu",
 			"pricing.cta.title2": "pipeline de IA",
@@ -169,20 +165,6 @@ import Badge from "../../components/Badge.astro";
 		</div>
 	</Section>
 
-	<!-- Founding Partners Banner -->
-	<Section variant="default" padding="none">
-		<div class="bg-ai-lime-light/10 border-y border-ai-lime-light/30">
-			<div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl py-4 text-center">
-				<div class="flex items-center justify-center gap-3 flex-wrap">
-					<Badge variant="success" size="md"><span data-i18n="pricing.founding.badge">Limited Offer</span></Badge>
-					<span class="text-slate-200 font-medium">
-						<span data-i18n="pricing.founding.text">Founding Partners Program —</span> <span class="text-lime-ai font-bold" data-i18n="pricing.founding.highlight">50% off</span> <span data-i18n="pricing.founding.end">for the first 10 clients. Limited spots.</span>
-					</span>
-				</div>
-			</div>
-		</div>
-	</Section>
-
 	<!-- Billing Toggle -->
 	<Section variant="default" padding="md">
 		<div class="flex items-center justify-center gap-4">
@@ -210,8 +192,8 @@ import Badge from "../../components/Badge.astro";
 	<!-- QA Framework Tiers -->
 	<Section variant="default" padding="lg">
 		<div class="text-center mb-12">
-			<h2 class="text-3xl md:text-4xl font-bold text-slate-50 mb-4" data-i18n="pricing.qa.title">QA Framework</h2>
-			<p class="text-slate-400 text-lg" data-i18n="pricing.qa.subtitle">Everything you need to secure and test your AI-powered pipeline.</p>
+			<h2 class="text-3xl md:text-4xl font-bold text-slate-50 mb-4" data-i18n="pricing.qa.title">Early access program pricing</h2>
+			<p class="text-slate-400 text-lg" data-i18n="pricing.qa.subtitle">QA Framework tiers available during the early access program.</p>
 		</div>
 
 	<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-start">
@@ -346,7 +328,7 @@ import Badge from "../../components/Badge.astro";
 						</div>
 						<div class="flex justify-between items-center">
 							<span class="text-slate-400" data-i18n="pricing.calc.savings">You save</span>
-							<span class="text-lg font-semibold text-code-green"><span id="calc-savings">€345</span><span data-i18n="pricing.calc.perYear">/year</span></span>
+							<span class="text-lg font-semibold text-code-green"><span id="calc-savings">€360</span><span data-i18n="pricing.calc.perYear">/year</span></span>
 						</div>
 					</div>
 				</div>
@@ -369,36 +351,36 @@ import Badge from "../../components/Badge.astro";
 				</div>
 				<h3 class="text-xl font-bold text-slate-50 mb-2" data-i18n="pricing.pro.assessment.title">Security Assessment</h3>
 				<div class="mb-4">
-					<span class="text-3xl font-bold text-teal-brand">€500</span>
+					<span class="text-3xl font-bold text-teal-brand" data-i18n="pricing.pro.assessment.price">€499</span>
 				</div>
 				<p class="text-slate-400 mb-6" data-i18n="pricing.pro.assessment.desc">Comprehensive security audit of your codebase, infrastructure, and AI pipeline with actionable findings report.</p>
 				<Button variant="outline" href="/contact" class="w-full"><span data-i18n="pricing.pro.assessment.cta">Book Assessment</span></Button>
 			</Card>
 
-			<!-- Pilot 90 Days -->
+			<!-- Advanced Audit -->
 			<Card variant="bordered" hover class="p-8 text-center border-teal-brand/50">
 				<div class="mb-4">
-					<Badge variant="primary" size="sm"><span data-i18n="pricing.pro.pilot.badge">3 Months</span></Badge>
+					<Badge variant="primary" size="sm"><span data-i18n="pricing.pro.audit.badge">One-time</span></Badge>
 				</div>
-				<h3 class="text-xl font-bold text-slate-50 mb-2" data-i18n="pricing.pro.pilot.title">Pilot 90 Days</h3>
+				<h3 class="text-xl font-bold text-slate-50 mb-2" data-i18n="pricing.pro.audit.title">Advanced Audit</h3>
 				<div class="mb-4">
-					<span class="text-3xl font-bold text-teal-brand">€999</span>
+					<span class="text-3xl font-bold text-teal-brand" data-i18n="pricing.pro.audit.price">€1,499</span>
 				</div>
-				<p class="text-slate-400 mb-6" data-i18n="pricing.pro.pilot.desc">Managed QA pilot program — we run your testing pipeline end-to-end for 90 days with full reporting and onboarding.</p>
-				<Button variant="primary" href="/contact" class="w-full"><span data-i18n="pricing.pro.pilot.cta">Start Pilot</span></Button>
+				<p class="text-slate-400 mb-6" data-i18n="pricing.pro.audit.desc">Full OWASP Agentic Apps 2026 evaluation, EU AI Act compliance assessment, and NIST AI RMF evaluation with a remediation roadmap.</p>
+				<Button variant="primary" href="/contact" class="w-full"><span data-i18n="pricing.pro.audit.cta">Book Advanced Audit</span></Button>
 			</Card>
 
 			<!-- Managed Security -->
 			<Card variant="bordered" hover class="p-8 text-center">
 				<div class="mb-4">
-					<Badge variant="success" size="sm"><span data-i18n="pricing.pro.managed.badge">Annual</span></Badge>
+					<Badge variant="success" size="sm"><span data-i18n="pricing.pro.managed.badge">Monthly</span></Badge>
 				</div>
 				<h3 class="text-xl font-bold text-slate-50 mb-2" data-i18n="pricing.pro.managed.title">Managed Security</h3>
 				<div class="mb-4">
-					<span class="text-3xl font-bold text-teal-brand">€497</span>
-					<span class="text-slate-400 ml-1" data-i18n="pricing.pro.managed.perDev">/dev/year</span>
+					<span class="text-3xl font-bold text-teal-brand" data-i18n="pricing.pro.managed.price">€3,999</span>
+					<span class="text-slate-400 ml-1" data-i18n="common.month">/month</span>
 				</div>
-				<p class="text-slate-400 mb-6" data-i18n="pricing.pro.managed.desc">Ongoing security operations with continuous monitoring, threat response, and quarterly reviews by our expert team.</p>
+				<p class="text-slate-400 mb-6" data-i18n="pricing.pro.managed.desc">Continuous compliance with OWASP, EU AI Act, and NIST, deep agent pentesting, and dedicated support.</p>
 				<Button variant="outline" href="/contact" class="w-full"><span data-i18n="pricing.pro.managed.cta">Contact Sales</span></Button>
 			</Card>
 		</div>
@@ -482,6 +464,9 @@ import Badge from "../../components/Badge.astro";
 	function calculate() {
 		if (!teamInput || !planSelect || !monthlyEl || !annualEl || !savingsEl) return;
 
+		const lang = localStorage.getItem("sabatech-lang") || document.documentElement.lang || "en";
+		const locale = lang === "es" ? "es-ES" : "en-US";
+
 		const team = Math.max(1, parseInt(teamInput.value) || 1);
 		const monthlyPerDev = parseInt(planSelect.value) || 29;
 		const selectedOption = planSelect.options[planSelect.selectedIndex];
@@ -492,12 +477,14 @@ import Badge from "../../components/Badge.astro";
 		const monthlyAnnualized = monthlyTotal * 12;
 		const savings = monthlyAnnualized - annualTotal;
 
-		monthlyEl.textContent = `€${monthlyTotal.toLocaleString()}`;
-		annualEl.textContent = `€${annualTotal.toLocaleString()}`;
-		savingsEl.textContent = `€${savings.toLocaleString()}`;
+		const formatEur = (value: number) => `€${value.toLocaleString(locale, { useGrouping: "always" })}`;
+		monthlyEl.textContent = formatEur(monthlyTotal);
+		annualEl.textContent = formatEur(annualTotal);
+		savingsEl.textContent = formatEur(savings);
 	}
 
 	teamInput?.addEventListener("input", calculate);
 	planSelect?.addEventListener("change", calculate);
+	window.addEventListener("sabatech:lang-change", calculate);
 	calculate();
 </script>
