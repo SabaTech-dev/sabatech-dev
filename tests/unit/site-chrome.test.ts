@@ -95,14 +95,16 @@ test("legal pages default to Spanish with unique Spanish meta descriptions", () 
 });
 
 test("single Organization JSON-LD node with @id, contactPoint and sameAs in Layout", () => {
-  const graph = extractJsonLd(htmlFor("/about")).flat() as Array<Record<string, unknown>>;
-  const orgs = graph.filter((node) => node["@type"] === "Organization");
-  assert.equal(orgs.length, 1, "exactly one Organization node");
-  const org = orgs[0];
-  assert.ok(typeof org["@id"] === "string" && org["@id"].endsWith("#organization"));
-  assert.equal((org.contactPoint as Record<string, unknown>)?.email, "jmsabaris@sabatech.dev");
-  assert.ok(Array.isArray(org.sameAs) && org.sameAs.length >= 2);
-  assert.ok(graph.some((node) => node["@type"] === "WebSite"), "WebSite node kept");
+  for (const page of ["/about", "/"]) {
+    const graph = extractJsonLd(htmlFor(page)).flat() as Array<Record<string, unknown>>;
+    const orgs = graph.filter((node) => node["@type"] === "Organization");
+    assert.equal(orgs.length, 1, `exactly one Organization node on ${page}`);
+    const org = orgs[0];
+    assert.ok(typeof org["@id"] === "string" && org["@id"].endsWith("#organization"));
+    assert.equal((org.contactPoint as Record<string, unknown>)?.email, "jmsabaris@sabatech.dev");
+    assert.ok(Array.isArray(org.sameAs) && org.sameAs.length >= 2);
+    assert.ok(graph.some((node) => node["@type"] === "WebSite"), "WebSite node kept");
+  }
 });
 
 test("/jose states 10+ years and 5+ leading critical projects in every place", () => {
