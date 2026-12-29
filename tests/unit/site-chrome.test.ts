@@ -11,6 +11,11 @@ import { countElement, extractJsonLd } from "../../scripts/ci/check-dist.mjs";
 
 const DIST = join(process.cwd(), "dist");
 
+// Skipped, not failed, when no build exists (the `unit` CI job runs without one);
+// the `integration` job builds first so every assertion runs there.
+const distTest = (name: string, fn: () => void) =>
+  test(name, { skip: !existsSync(DIST) && "dist/ not built (run npm run build)" }, fn);
+
 function htmlFor(route: string): string {
   const candidates = [
     join(DIST, route, "index.html"),
@@ -44,7 +49,18 @@ function pageTranslations(html: string): Record<"en" | "es", Record<string, stri
 }
 
 function visibleHtml(html: string): string {
-  return html.replace(/<script[\s\S]*?<\/script>/gi, "");
+  // Drop inline <script> blocks with indexOf/slice (no regex: CodeQL reads a
+  // script-tag regex here as an incomplete sanitizer).
+  let out = "";
+  let rest = html;
+  for (;;) {
+    const open = rest.indexOf("<script");
+    if (open < 0) return out + rest;
+    const close = rest.indexOf("</script>", open);
+    if (close < 0) return out + rest.slice(0, open);
+    out += rest.slice(0, open);
+    rest = rest.slice(close + "</script>".length);
+  }
 }
 
 function layoutScript(): string {
@@ -58,7 +74,7 @@ function layoutScript(): string {
   return es.slice(0, es.indexOf("\n        },"));
 }
 
-test("dist/404.html exists with Layout, one h1 and links to home and blog", () => {
+distTest("dist/404.html exists with Layout, one h1 and links to home and blog", () => {
   const html = htmlFor("/404.html");
   assert.equal(countElement(html, "h1"), 1, "404 page has exactly one h1");
   assert.match(html, /<html lang="(es|en)"/);
@@ -68,7 +84,7 @@ test("dist/404.html exists with Layout, one h1 and links to home and blog", () =
   assert.ok(!metaContent(html, "description")?.includes("SabaTech: Agentic QA"), "own description");
 });
 
-test("/orquestacion is noindex and has its own title", () => {
+distTest("/orquestacion is noindex and has its own title", () => {
   const orq = htmlFor("/orquestacion");
   const asistente = htmlFor("/asistente-conversacional");
   assert.match(orq, /<meta name="robots" content="[^"]*noindex/i);
@@ -77,7 +93,7 @@ test("/orquestacion is noindex and has its own title", () => {
   assert.notEqual(orqTitle, titleOf(asistente), "must not duplicate /asistente-conversacional title");
 });
 
-test("legal pages default to Spanish with unique Spanish meta descriptions", () => {
+distTest("legal pages default to Spanish with unique Spanish meta descriptions", () => {
   const routes = ["/privacy", "/terms", "/cookies"];
   const descriptions = new Set<string>();
   for (const route of routes) {
@@ -94,7 +110,7 @@ test("legal pages default to Spanish with unique Spanish meta descriptions", () 
   assert.equal(descriptions.size, routes.length, "meta descriptions are unique");
 });
 
-test("single Organization JSON-LD node with @id, contactPoint and sameAs in Layout", () => {
+distTest("single Organization JSON-LD node with @id, contactPoint and sameAs in Layout", () => {
   for (const page of ["/about", "/"]) {
     const graph = extractJsonLd(htmlFor(page)).flat() as Array<Record<string, unknown>>;
     const orgs = graph.filter((node) => node["@type"] === "Organization");
@@ -107,7 +123,7 @@ test("single Organization JSON-LD node with @id, contactPoint and sameAs in Layo
   }
 });
 
-test("/jose states 10+ years and 5+ leading critical projects in every place", () => {
+distTest("/jose states 10+ years and 5+ leading critical projects in every place", () => {
   const html = htmlFor("/jose");
   const dict = pageTranslations(html);
   const esPhrase = "más de 10 años de experiencia, 5+ liderando proyectos críticos";
@@ -126,7 +142,7 @@ test("/jose states 10+ years and 5+ leading critical projects in every place", (
   assert.ok(!dict.en["jose.quickinfo.experience"].includes("5+ years experience"), "no old short EN copy");
 });
 
-test("/saba-agent-os uses 189 EUR one-time license, 'un clic' and real layer strings", () => {
+distTest("/saba-agent-os uses 189 EUR one-time license, 'un clic' and real layer strings", () => {
   const html = htmlFor("/saba-agent-os");
   const dict = pageTranslations(html);
   assert.ok(!html.includes("$199"), "no USD price anywhere");
@@ -146,7 +162,7 @@ test("/saba-agent-os uses 189 EUR one-time license, 'un clic' and real layer str
   assert.ok(!/>Capa [1-7]</.test(body), "no placeholder Capa N headings");
 });
 
-test("/asistente-conversacional fixes 'devuelve' and renders no raw i18n keys", () => {
+distTest("/asistente-conversacional fixes 'devuelve' and renders no raw i18n keys", () => {
   const html = htmlFor("/asistente-conversacional");
   const dict = pageTranslations(html);
   assert.ok(!html.includes("devueve"), "typo gone");
@@ -157,7 +173,7 @@ test("/asistente-conversacional fixes 'devuelve' and renders no raw i18n keys", 
   assert.ok(!/>Stage [1-5]</.test(body), "no placeholder stage headings");
 });
 
-test("/saba-llm-auto-train uses only the Layout toggle and Spanish numeric typography", () => {
+distTest("/saba-llm-auto-train uses only the Layout toggle and Spanish numeric typography", () => {
   const html = htmlFor("/saba-llm-auto-train");
   const moduleScripts = [...html.matchAll(/<script type="module" src="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(
@@ -174,7 +190,7 @@ test("/saba-llm-auto-train uses only the Layout toggle and Spanish numeric typog
   }
 });
 
-test("/terms names OWASP Top 10 for Agentic Applications 2026", () => {
+distTest("/terms names OWASP Top 10 for Agentic Applications 2026", () => {
   const html = htmlFor("/terms");
   const dict = pageTranslations(html);
   assert.ok(!html.includes("OWASP AI ASI compliance"), "stale OWASP label gone");
@@ -191,7 +207,7 @@ test("Layout Spanish headings use sentence case", () => {
   assert.ok(es.includes('"common.mostPopular": "Más popular"'));
 });
 
-test("Layout exposes localized a11y strings, menu ARIA state and reduced-motion CSS", () => {
+distTest("Layout exposes localized a11y strings, menu ARIA state and reduced-motion CSS", () => {
   const html = htmlFor("/about");
   const menu = html.match(/<button[^>]*id="mobile-menu-button"[^>]*>/)?.[0] ?? "";
   assert.ok(menu.includes('aria-expanded="false"'), "menu button has aria-expanded");
@@ -211,7 +227,7 @@ test("Layout exposes localized a11y strings, menu ARIA state and reduced-motion 
   assert.ok(css.includes("scroll-behavior: auto"));
 });
 
-test("ContactForm exposes alert/status role, field ARIA and slate-400 placeholders", () => {
+distTest("ContactForm exposes alert/status role, field ARIA and slate-400 placeholders", () => {
   const html = htmlFor("/contact");
   assert.match(html, /id="form-status"[^>]*role="alert"/);
   for (const field of ["name", "email", "message"]) {
