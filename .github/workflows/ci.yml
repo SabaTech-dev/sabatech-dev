@@ -68,6 +68,7 @@ jobs:
       # dist-dependent unit guards skip in the `unit` job (no build); run them here.
       - name: Unit tests against the built output
         run: npm test
+      - run: node scripts/ci/bilingual-scenario.mjs
       - name: Blog archive validation (radar template validator)
         run: npm run test:blog-archive
       - name: Blog HTML custody (origin/main URLs rendered, no broken hrefs)

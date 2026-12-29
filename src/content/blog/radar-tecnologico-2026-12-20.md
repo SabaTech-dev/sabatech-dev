@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 20 de diciembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 20 de diciembre de 2026."
+title: "Radar Tecnológico: TypeScript 7.1 importa SQL y Vue con tipos reales"
+description: "Content Mappers permiten a tsc tipar .sql, .vue y .toml sin codegen, Mistral abre las notas de arquitectura de Mistral 5 y escala la guerra de crawlers."
 pubDate: "2026-12-20"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

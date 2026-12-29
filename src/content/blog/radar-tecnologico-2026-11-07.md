@@ -1,7 +1,8 @@
 ---
 title: "Radar Tecnológico: Libghostty 1.0"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 7 de noviembre de 2026."
+description: "Mitchell Hashimoto publica libghostty 1.0 con ABI estable, Microsoft disuelve AI Frontiers y Canonical prepara Ubuntu Core Desktop para 27.04."
 pubDate: "2026-11-07"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

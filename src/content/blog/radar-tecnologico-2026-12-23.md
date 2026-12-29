@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 23 de diciembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 23 de diciembre de 2026."
+title: "Radar Tecnológico: Claude 5.6 retira la garantía de esquema JSON"
+description: "Claude 5.6 deja de garantizar el esquema de sus salidas estructuradas, Moonshot lanza Kimi K3.2 Flash con 1M de contexto e Inferrax sirve un MoE de 95B."
 pubDate: "2026-12-23"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

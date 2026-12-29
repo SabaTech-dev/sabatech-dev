@@ -1,7 +1,8 @@
 ---
 title: "Radar Tecnológico: Post-quantum: la NSA pide transición inmediata"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 2 de diciembre de 2026."
+description: "La NSA pide migrar de inmediato a PQC, DeepMind abre CellGemma para investigación celular y Nvidia y SpaceX planean centros de datos orbitales."
 pubDate: "2026-12-02"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

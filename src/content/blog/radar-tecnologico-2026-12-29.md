@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 29 de diciembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 29 de diciembre de 2026."
+title: "Radar Tecnológico: fuga de código de Gemini 4 y retirada del escáner de Claude"
+description: "Google confirma la copia de código de Gemini 4 desde un entorno de pruebas y Anthropic retira Umber Finch; Marlin-4B y nvdriver avanzan en open source."
 pubDate: "2026-12-29"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

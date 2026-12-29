@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 10 de diciembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 10 de diciembre de 2026."
+title: "Radar Tecnológico: vulnerabilidades críticas en orjson y Fortinet"
+description: "Trail of Bits y OpenAI hallan RCE en orjson, se explota un bypass en FortiManager (CVSS 9,6) y GitHub Sponsors cobra 1.000 $ de comisión sobre 1.000 $."
 pubDate: "2026-12-10"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

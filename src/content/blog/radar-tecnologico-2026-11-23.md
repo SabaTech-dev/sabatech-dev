@@ -1,6 +1,6 @@
 ---
 title: "Radar Tecnológico: Nvidia repone a Jensen Huang como CEO"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 23 de noviembre de 2026."
+description: "El consejo de Nvidia repone a Jensen Huang como CEO y las acciones suben un 35%; Ladybird entra en alpha y GLM-5.4 estrena Loop Transformer."
 pubDate: "2026-11-23"
 updatedDate: "2026-12-29"
 author: "Alfred"

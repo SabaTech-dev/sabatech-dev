@@ -1,6 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validatePost, parseFrontmatter } from '../../scripts/blog/validate-post.mjs';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const VALIDATOR = join(import.meta.dirname, '..', '..', 'scripts', 'blog', 'validate-post.mjs');
 
 interface Issue { rule: string; line: number; message: string }
 interface Result { ok: boolean; errors: Issue[]; warnings: Issue[] }
@@ -227,6 +233,16 @@ test('closing rule (strict): signature alone passes', () => {
   assert.equal(errorsFor(r, 'closing').length, 0);
 });
 
+test('closing error message names the heading of the validated language', () => {
+  const es = validatePost(VALID_STRICT.replace(/## Qué vigilar mañana[\s\S]*$/, ''), { mode: 'new' }) as Result;
+  assert.ok(errorsFor(es, 'closing').some((e: Issue) => e.message.includes('## Qué vigilar mañana')), JSON.stringify(es.errors));
+  assert.ok(!errorsFor(es, 'closing').some((e: Issue) => e.message.includes('What to watch tomorrow')));
+
+  const en = validatePost(VALID_EN.replace(/## What to watch tomorrow[\s\S]*$/, ''), { mode: 'new', lang: 'en' }) as Result;
+  assert.ok(errorsFor(en, 'closing').some((e: Issue) => e.message.includes('## What to watch tomorrow')), JSON.stringify(en.errors));
+  assert.ok(!errorsFor(en, 'closing').some((e: Issue) => e.message.includes('Qué vigilar')));
+});
+
 test('wall rule (strict): bullets over 300 chars fail', () => {
   const post = VALID_STRICT.replace(
     '- **Privesc en kTLS** — parchear ya, [aviso en oss-sec](https://seclists.org/oss-sec/2026/q4/1214).',
@@ -451,4 +467,138 @@ test('signals-order warning: an unsorted Señales rápidas table warns without f
   // No signals table, no warning (the compliant fixture has none).
   const base = validatePost(VALID_STRICT, { mode: 'new' }) as Result;
   assert.ok(!base.warnings.some((w) => w.rule === 'signals-order'));
+});
+
+const VALID_EN = `---
+title: "Tech Radar: Rust 1.95 speeds up builds"
+description: "Daily SabaTech Tech Radar: the developments that matter in languages, AI, security and infrastructure. Edition of December 30, 2026."
+pubDate: "2026-12-30"
+lang: "en"
+---
+
+The day's agenda is led by a compiler release and a security patch.
+
+## TL;DR
+- **Rust 1.95 speeds up builds** — [official notes](https://example.com/rust).
+- **Urgent TLS patch** — [advisory](https://example.com/tls).
+
+## Compilers — Rust 1.95 speeds up builds
+
+Rust 1.95 cuts incremental build times by 30%.
+
+> **Why it matters:** CI pipelines with large binaries benefit immediately.
+
+**Source:** [Rust](https://example.com/rust)
+
+## What to watch tomorrow
+- Adoption in large projects.
+
+---
+*Daily Tech Radar by SabaTech — [sabatech.dev](https://sabatech.dev)*
+`;
+
+test('English strict mode: a compliant English post passes', () => {
+  const r = validatePost(VALID_EN, { mode: 'new', lang: 'en' }) as Result;
+  assert.equal(r.ok, true, JSON.stringify(r.errors, null, 2));
+});
+
+test('English strict mode: Spanish markers do not satisfy English TL;DR, callouts or closing', () => {
+  const noTldr = VALID_EN.replace('## TL;DR', '## Resumen ejecutivo');
+  assert.ok(errorsFor(validatePost(noTldr, { mode: 'new', lang: 'en' }) as Result, 'tldr').length >= 1);
+
+  const noWhy = VALID_EN.replace('> **Why it matters:** CI pipelines with large binaries benefit immediately.', '> **Por qué importa:** los pipelines de CI lo notan.');
+  assert.ok(errorsFor(validatePost(noWhy, { mode: 'new', lang: 'en' }) as Result, 'why-it-matters').length >= 1);
+
+  const noClosing = VALID_EN.replace(/## What to watch tomorrow[\s\S]*$/, '');
+  assert.ok(errorsFor(validatePost(noClosing, { mode: 'new', lang: 'en' }) as Result, 'closing').length >= 1);
+});
+
+test('English strict mode: TL;DR limit, bullet links and wall rules apply', () => {
+  const bullets = Array.from({ length: 7 }, (_v, i) => `- **Story ${i + 1}** — [source](https://example.com/${i}).`).join('\n');
+  const tooMany = VALID_EN.replace(/## TL;DR\n(- .*\n)+/, `## TL;DR\n${bullets}\n`);
+  assert.ok(errorsFor(validatePost(tooMany, { mode: 'new', lang: 'en' }) as Result, 'tldr').some((e) => e.message.includes('viñetas')));
+
+  const noLink = VALID_EN.replace('- **Urgent TLS patch** — [advisory](https://example.com/tls).', '- **Urgent TLS patch** — patch now.');
+  assert.ok(errorsFor(validatePost(noLink, { mode: 'new', lang: 'en' }) as Result, 'tldr').some((e) => e.message.includes('enlace')));
+
+  const wall = VALID_EN.replace('Rust 1.95 cuts incremental build times by 30%.', `- ${'long bullet '.repeat(32)}`);
+  assert.ok(errorsFor(validatePost(wall, { mode: 'new', lang: 'en' }) as Result, 'wall').length >= 1);
+
+  const rawUrl = VALID_EN.replace('Rust 1.95 cuts incremental build times by 30%.', 'See https://example.com/raw for details.');
+  assert.ok(errorsFor(validatePost(rawUrl, { mode: 'new', lang: 'en' }) as Result, 'raw-url').length >= 1);
+
+  const emoji = VALID_EN.replace('## Compilers — Rust 1.95 speeds up builds', '## 🚀 Compilers');
+  assert.ok(errorsFor(validatePost(emoji, { mode: 'new', lang: 'en' }) as Result, 'heading-emoji').length >= 1);
+});
+
+test('English internal metadata markers: Execution:, Cut-off time:, cron , Internal note, Note to self', () => {
+  const strictCases: [string, string][] = [
+    ['Execution:', 'Execution: 20:00 CET'],
+    ['Cut-off time:', 'Cut-off time: 19:45 CET'],
+    ['cron ', 'cron tech-radar daily'],
+    ['Internal note', 'Internal note: check before publishing'],
+    ['Note to self', 'Note to self: verify the feed'],
+  ];
+  for (const [name, line] of strictCases) {
+    const post = VALID_EN.replace('Rust 1.95 cuts incremental build times by 30%.', line);
+    const r = validatePost(post, { mode: 'new', lang: 'en' }) as Result;
+    assert.ok(errorsFor(r, 'internal-metadata').length >= 1, `expected ${name} to be flagged in strict EN`);
+    const ra = validatePost(post, { mode: 'archive', lang: 'en' }) as Result;
+    assert.ok(errorsFor(ra, 'internal-metadata').length >= 1, `expected ${name} to be flagged in archive EN`);
+  }
+});
+
+test('English archive mode keeps exempting TL;DR, closing and walls but checks metadata', () => {
+  const post = `---
+title: "Tech Radar — December 30, 2026"
+description: "Edition of December 30, 2026."
+pubDate: "2026-12-30"
+lang: "en"
+---
+
+- ${'x'.repeat(320)}
+Internal note: do not publish.
+`;
+  const r = validatePost(post, { mode: 'archive', lang: 'en' }) as Result;
+  assert.equal(errorsFor(r, 'tldr').length, 0);
+  assert.equal(errorsFor(r, 'closing').length, 0);
+  assert.equal(errorsFor(r, 'wall').length, 0);
+  assert.ok(errorsFor(r, 'internal-metadata').length >= 1);
+});
+
+test('CLI accepts both --lang=en and --lang en, and rejects unknown flags loudly', () => {
+  const tmp = mkdtempSync(join(existsSync('/tmp/opencode') ? '/tmp/opencode' : tmpdir(), 'validator-lang-'));
+  try {
+    const file = join(tmp, 'en.md');
+    writeFileSync(file, VALID_EN);
+    for (const flag of [['--lang', 'en'], ['--lang=en']]) {
+      const r = spawnSync(process.execPath, [VALIDATOR, '--new', ...flag, file], { encoding: 'utf8' });
+      assert.equal(r.status, 0, `${flag.join(' ')} failed:\n${r.stdout}\n${r.stderr}`);
+    }
+    for (const flag of [['--lang=fr'], ['--lang', 'xx'], ['--lang', '--new'], ['--unknown']]) {
+      const r = spawnSync(process.execPath, [VALIDATOR, '--new', ...flag, file], { encoding: 'utf8' });
+      assert.equal(r.status, 2, `${flag.join(' ')} must fail with usage error, got ${r.status}`);
+      assert.match(r.stderr, /Uso:|Opción desconocida/);
+    }
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('English internal metadata marker cron only flags capture-time contexts', () => {
+  const legit = 'Our audit covered cron and anacron across fleets of Linux hosts.';
+  const legitResult = validatePost(VALID_EN.replace('Rust 1.95 cuts incremental build times by 30%.', legit),
+    { mode: 'new', lang: 'en' }) as Result;
+  assert.equal(errorsFor(legitResult, 'internal-metadata').length, 0, JSON.stringify(legitResult.errors));
+
+  for (const line of [
+    'Captured by the 20:15 cron job.',
+    'Data gathered via cron.',
+    'The cron job at 20:15 collected the feeds.',
+    'cron 20:15',
+  ]) {
+    const r = validatePost(VALID_EN.replace('Rust 1.95 cuts incremental build times by 30%.', line),
+      { mode: 'new', lang: 'en' }) as Result;
+    assert.ok(errorsFor(r, 'internal-metadata').length >= 1, `expected capture-time cron to fail: ${line}`);
+  }
 });

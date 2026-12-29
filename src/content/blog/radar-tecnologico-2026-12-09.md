@@ -1,7 +1,8 @@
 ---
 title: "Radar Tecnológico: Nano Banana 3 (Google)"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 9 de diciembre de 2026."
+description: "Nano Banana 3 lidera el día con edición de precisión y escenas en capas; Knuth analiza el fin de TAOCP y Anneal verifica Rust unsafe en Lean 4."
 pubDate: "2026-12-09"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

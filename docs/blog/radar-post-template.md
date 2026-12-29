@@ -123,3 +123,15 @@ Las transformaciones son idempotentes y conservan el contenido: toda URL del ori
 - [ ] Tabla de señales con columnas Señal / Tracción / Lectura, ordenada por tracción descendente.
 - [ ] Cierre «Qué vigilar mañana» + firma con enlaces internos.
 - [ ] `node scripts/blog/validate-post.mjs --new <post.md>` sin errores.
+
+## 8. Edición en inglés (`--lang en`)
+
+La versión inglesa vive en `src/content/blog/en/<slug>.md` con el mismo slug que la española y `lang: "en"` en el frontmatter. Usa los mismos marcadores traducidos y el mismo título `Tech Radar: <headline>`:
+
+- `## TL;DR` con ≤ 6 viñetas de una línea y un enlace inline por viñeta.
+- `> **Why it matters:** …` en cada historia (una sección `##` tras el TL;DR, salvo la tabla de señales y el cierre).
+- Cierre `## What to watch tomorrow` o firma en cursiva con enlace interno.
+- Sin URLs crudas, sin emojis en encabezados ni en `title`, sin HTML crudo y con las mismas cotas de viñetas (≈300 caracteres) y párrafos (≈600).
+- Sin metadatos internos, incluidos los marcadores ingleses: `Execution:`, `Cut-off time:`, `cron `, `Internal note` y `Note to self`.
+
+Validación: `node scripts/blog/validate-post.mjs --new --lang en <post.md>` y `--archive --lang en <post.md>` para ediciones traducidas del histórico.

@@ -1,7 +1,8 @@
 ---
 title: "Radar Tecnológico: IA × matemática formal"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 26 de noviembre de 2026."
+description: "OpenAI y Anthropic publican pruebas de VP ≠ VNP y avances sobre ω = 9/4; el incidente de 1Password y los engines por hardware completan el día."
 pubDate: "2026-11-26"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Radar Tecnológico: IA × Seguridad crítica"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 11 de diciembre de 2026."
+description: "Más de 100 criptógrafos piden acceso a modelos para defensa, Black Hat Europe presenta un compromiso fronterizo y OpenFace archiva modelos en BitTorrent."
 pubDate: "2026-12-11"
 updatedDate: "2026-12-29"
 author: "Alfred"

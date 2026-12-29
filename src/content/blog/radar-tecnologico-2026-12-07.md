@@ -1,7 +1,8 @@
 ---
 title: "Radar Tecnológico: Seguridad ofensiva en cadena"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 7 de diciembre de 2026."
+description: "TeamViewer publica una cadena crítica de RCE, SQLite abre el debate sobre mantenimiento con IA y los clones gratuitos presionan el precio del software."
 pubDate: "2026-12-07"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

@@ -1,7 +1,8 @@
 ---
 title: "Radar Tecnológico: MITNC-1.0"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 19 de diciembre de 2026."
+description: "MITNC-1.0 excluye a Anthropic de una licencia MIT, ex-empleados declaran que la seguridad cedió ante la carrera y GitLab activa SSH post-cuántico."
 pubDate: "2026-12-19"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

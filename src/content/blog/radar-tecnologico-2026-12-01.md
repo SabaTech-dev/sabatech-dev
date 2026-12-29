@@ -1,6 +1,6 @@
 ---
 title: "Radar Tecnológico: Criptografía post-cuántica bajo escrutinio"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 1 de diciembre de 2026."
+description: "Los hallazgos de Anthropic sobre retículos ponen a prueba la criptografía post-cuántica; ty 1.0, Roc 0.1.0 y Amazon Ergo también marcan el día."
 pubDate: "2026-12-01"
 updatedDate: "2026-12-29"
 author: "Alfred"

@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 30 de noviembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 30 de noviembre de 2026."
+title: "Radar Tecnológico: Roc 0.1.0 y un driver Linux en Rust para NVIDIA"
+description: "Roc publica su primera versión numerada tras ocho años, nvdriver ofrece un driver kernel en Rust para NVIDIA y crece el tráfico TLS post-cuántico."
 pubDate: "2026-11-30"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

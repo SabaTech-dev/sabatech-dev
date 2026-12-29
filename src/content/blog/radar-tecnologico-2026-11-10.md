@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 10 de noviembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 10 de noviembre de 2026."
+title: "Radar Tecnológico: Amazon sustituye Sonnet por Strands Decider"
+description: "Amazon ahorra millones con Strands Decider E4B, AlphaProof Code verifica el protocolo de Signal en Lean y llega .NET 11. 10 de noviembre."
 pubDate: "2026-11-10"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
