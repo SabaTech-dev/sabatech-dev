@@ -142,7 +142,8 @@ jobs:
   automerge-radar:
     # Auto-merge the daily-radar PRs once all six CI jobs are green. Only acts
     # when EVERY condition holds: branch radar/*, author SabaTech-dev, changed
-    # files exclusively src/content/blog/radar-tecnologico-*.md. Otherwise it
+    # files exclusively src/content/blog/radar-tecnologico-*.md (Spanish or English,
+    # under en/). Otherwise it
     # is a no-op and logs which condition failed. Never a requirement for the
     # other jobs (they do not need it).
     if: github.event_name == 'pull_request'
@@ -171,14 +172,14 @@ jobs:
             echo "NO-AUTOMERGE: el autor del pull request es '$PR_AUTHOR', no 'SabaTech-dev'"; ok=0
           fi
           FILES="$(gh pr view "$PR_NUMBER" --json files -q '.files[].path')"
-          NO_BLOG="$(echo "$FILES" | grep -v '^src/content/blog/radar-tecnologico-.*\.md$' || true)"
+          NO_BLOG="$(echo "$FILES" | grep -v -E '^src/content/blog/(en/)?radar-tecnologico-.*\.md$' || true)"
           if [ -z "$FILES" ]; then
             echo "NO-AUTOMERGE: el pull request no tiene archivos cambiados"; ok=0
           elif [ -n "$NO_BLOG" ]; then
-            echo "NO-AUTOMERGE: hay archivos fuera de src/content/blog/radar-tecnologico-*.md:"
+            echo "NO-AUTOMERGE: hay archivos fuera de src/content/blog/{en/,}radar-tecnologico-*.md:"
             echo "$NO_BLOG"; ok=0
           else
-            echo "condición archivos=solo radar-tecnologico-*.md: OK"
+            echo "condición archivos=solo radar-tecnologico-*.md (ES o EN): OK"
           fi
           if [ "$ok" != "1" ]; then
             echo "NO-AUTOMERGE: no se cumplen todas las condiciones; el job termina sin hacer nada"
