@@ -41,13 +41,13 @@ distTest('English index and RSS exist even with no English posts, and render the
   assert.match(index, /<html lang="en"/);
   const enDir = join(DIST, 'en', 'blog');
   const enCount = existsSync(enDir)
-    ? readdirSync(enDir, { withFileTypes: true }).filter((d) => d.isDirectory() && /^radar-/.test(d.name)).length
+    ? readdirSync(enDir, { withFileTypes: true }).filter((d) => d.isDirectory() && !/^\d+$/.test(d.name)).length
     : 0;
   if (enCount === 0) {
     assert.ok(index.includes('No posts yet. Check back soon!'), 'EN empty state must render');
     assert.ok(!/<a\s+href="\/en\/blog\/radar-/.test(index), 'empty EN index must not list ES posts');
   } else {
-    assert.equal([...index.matchAll(/<a href="\/en\/blog\/(radar-[^"/]+)"/g)].length, Math.min(12, enCount),
+    assert.equal([...index.matchAll(/<a href="\/en\/blog\/([^"/]+)"/g)].filter((m) => !/^\d+$/.test(m[1]) && m[1] !== 'rss.xml').length, Math.min(12, enCount),
       'EN index lists EN posts only');
     assert.ok(!/<a\s+href="\/blog\/radar-/.test(index), 'EN index must not link ES posts');
   }

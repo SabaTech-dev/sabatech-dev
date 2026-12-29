@@ -296,7 +296,7 @@ export function validatePost(text, { mode, lang = 'es' }) {
     }
 
     // R8 closing: "Qué vigilar" / "What to watch tomorrow" or italic signature line
-    const hasClosing = lines.some((l) => /^##\s+Qué vigilar/i.test(l) || (isEn && EN_CLOSING_RE.test(l)));
+    const hasClosing = lines.some((l) => (isEn ? EN_CLOSING_RE.test(l) : /^##\s+Qué vigilar/i.test(l)));
     const hasSignature = lines.some((l) => /^\*[^*]+\*\.?\s*$/.test(l) && /\]\(https?:\/\/|\bsabatech/i.test(l));
     if (!hasClosing && !hasSignature) {
       add('closing', lines.length, isEn

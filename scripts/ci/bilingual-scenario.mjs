@@ -3,7 +3,7 @@
 // against that output so CI cannot pass with vacuous skips.
 
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, existsSync, mkdtempSync, rmdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
@@ -30,9 +30,13 @@ const post = (lang, date, draft) =>
 const tmp = mkdtempSync(join(ROOT, '.bilingual-scenario-'));
 const outDir = join(tmp, 'dist');
 const created = [];
+// Real English posts must survive the cleanup: only the directory this run creates is removed.
+const enDirExisted = existsSync(join(BLOG, 'en'));
 try {
+  // ponytail: only files this run creates are ever removed (see enDirExisted above).
   for (const [rel, lang, date, draft] of FIXTURES) {
     const file = join(BLOG, rel);
+    if (existsSync(file)) throw new Error(`fixture already exists, refusing to overwrite: ${file}`);
     mkdirSync(join(file, '..'), { recursive: true });
     writeFileSync(file, post(lang, date, draft));
     created.push(file);
@@ -51,6 +55,6 @@ try {
   console.log('bilingual scenario: all dist-gated assertions ran');
 } finally {
   for (const file of created) rmSync(file, { force: true });
-  rmSync(join(BLOG, 'en'), { recursive: true, force: true });
+  if (!enDirExisted) rmdirSync(join(BLOG, 'en'));
   rmSync(tmp, { recursive: true, force: true });
 }
