@@ -2,18 +2,19 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { runChecks } from '../../scripts/ci/check-dist.mjs';
 
 const ROOT = join(import.meta.dirname, '..', '..');
-const DIST = join(ROOT, 'dist');
+const DIST = process.env.BILINGUAL_DIST ? resolve(process.env.BILINGUAL_DIST) : join(ROOT, 'dist');
+const STRICT = Boolean(process.env.BILINGUAL_DIST);
 
 const distTest = (name: string, fn: () => void, extraSkip: string | false = false) =>
-  test(name, { skip: (!existsSync(DIST) && 'dist/ not built (run npm run build)') || extraSkip }, fn);
+  test(name, { skip: STRICT ? false : ((!existsSync(DIST) && 'dist/ not built (run npm run build)') || extraSkip) }, fn);
 
 function html(rel: string): string {
   const path = join(DIST, rel);
-  assert.ok(existsSync(path), `dist/${rel} must exist (run npm run build)`);
+  assert.ok(existsSync(path), `${DIST}/${rel} must exist (run npm run build)`);
   return readFileSync(path, 'utf8');
 }
 
@@ -169,9 +170,13 @@ test('check-dist hreflang target check is attribute-order independent and fails 
 
     writeFileSync(join(tmp, 'index.html'),
       '<html><head><link href="https://www.sabatech.dev/en/blog/2/" hreflang="en" rel="alternate"></head><body><h1>OK</h1></body></html>');
+    writeFileSync(join(tmp, 'sitemap-0.xml'),
+      `<urlset><url><loc>${SITE}/</loc><xhtml:link rel="alternate" hreflang="en" href="${SITE}/en/blog/2/"/></url></urlset>`);
     const failures = await runChecks(tmp);
     assert.ok(failures.some((f) => f.includes('broken hreflang target https://www.sabatech.dev/en/blog/2/')),
       `expected broken hreflang failure, got ${JSON.stringify(failures)}`);
+    assert.ok(failures.some((f) => f.includes(`sitemap alternate ${SITE}/en/blog/2/ is not built`)),
+      `expected broken sitemap alternate failure, got ${JSON.stringify(failures)}`);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
@@ -183,7 +188,9 @@ distTest('RSS EN lists only English posts with their URLs and lastBuildDate', ()
   const links = [...xml.matchAll(/<link>([^<]*\/en\/blog\/[^<]*)<\/link>/g)].map((m) => m[1]);
   assert.ok(!/<link>https:\/\/www\.sabatech\.dev\/blog\/radar-/.test(xml), 'EN RSS must not link ES posts');
   const enPosts = existsSync(join(DIST, 'en', 'blog'))
-    ? readdirSync(join(DIST, 'en', 'blog'), { withFileTypes: true }).filter((d) => d.isDirectory() && /^radar-/.test(d.name)).length
+    ? readdirSync(join(DIST, 'en', 'blog'), { withFileTypes: true })
+      .filter((d) => d.isDirectory() && !/^\d+$/.test(d.name)
+        && existsSync(join(DIST, 'en', 'blog', d.name, 'index.html'))).length
     : 0;
   assert.equal(links.length, enPosts, 'EN RSS item count matches English posts');
   assert.ok(/<lastBuildDate>[^<]+<\/lastBuildDate>/.test(xml));

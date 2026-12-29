@@ -201,6 +201,13 @@ export async function runChecks(distRoot) {
     } else {
       const childXml = await readFile(join(distRoot, 'sitemap-0.xml'), 'utf8');
       if (xmlLocs(childXml).length === 0) failures.push('sitemap-0.xml has no URLs');
+      const site = 'https://www.sabatech.dev';
+      for (const alt of childXml.matchAll(/<xhtml:link\b[^>]*\bhref\s*=\s*"([^"]+)"/gi)) {
+        const href = alt[1];
+        if (!href.startsWith(`${site}/`)) continue;
+        const target = resolveDistPath(distRoot, href.slice(site.length));
+        if (!target || !existsSync(target)) failures.push(`sitemap alternate ${href} is not built`);
+      }
     }
   } catch {
     failures.push('sitemap-index.xml is missing or unreadable');

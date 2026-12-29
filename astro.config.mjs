@@ -1,5 +1,5 @@
 // @ts-check
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
@@ -7,6 +7,18 @@ import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import rehypeSanitize from 'rehype-sanitize';
 import { sanitizeSchema } from './scripts/blog/sanitize-schema.mjs';
+
+const BLOG_DIR = new URL('./src/content/blog/', import.meta.url);
+const isDraft = (/** @type {URL} */ file) => {
+  const fm = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(file, 'utf8'))?.[1] ?? '';
+  return /^draft:\s*true\s*$/m.test(fm);
+};
+const indexPages = (/** @type {string} */ subdir) => {
+  const dir = new URL(subdir, BLOG_DIR);
+  const count = existsSync(dir) ? readdirSync(dir, { withFileTypes: true })
+    .filter((d) => d.isFile() && d.name.endsWith('.md') && !isDraft(new URL(d.name, dir))).length : 0;
+  return Math.max(1, Math.ceil(count / 12));
+};
 
 // https://astro.build/config
 export default defineConfig({
@@ -29,10 +41,13 @@ export default defineConfig({
         const indexMatch = /^https:\/\/www\.sabatech\.dev\/(en\/)?blog\/(\d+)?\/?$/.exec(item.url);
         if (indexMatch) {
           const page = indexMatch[2] ? `${indexMatch[2]}/` : '';
+          const pageNum = indexMatch[2] ? Number(indexMatch[2]) : 1;
+          const hasEs = pageNum <= indexPages('');
+          const hasEn = pageNum <= indexPages('en/');
           item.links = [
-            { url: `${site}/blog/${page}`, lang: 'es' },
-            { url: `${site}/en/blog/${page}`, lang: 'en' },
-            { url: `${site}/blog/${page}`, lang: 'x-default' },
+            ...(hasEs ? [{ url: `${site}/blog/${page}`, lang: 'es' }] : []),
+            ...(hasEn ? [{ url: `${site}/en/blog/${page}`, lang: 'en' }] : []),
+            { url: hasEs ? `${site}/blog/${page}` : `${site}/en/blog/${page}`, lang: 'x-default' },
           ];
           return item;
         }
@@ -43,10 +58,6 @@ export default defineConfig({
         const enUrl = `${site}/en/blog/${slug}/`;
         const esFile = new URL(`./src/content/blog/${slug}.md`, import.meta.url);
         const enFile = new URL(`./src/content/blog/en/${slug}.md`, import.meta.url);
-        const isDraft = (/** @type {URL} */ file) => {
-          const fm = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(file, 'utf8'))?.[1] ?? '';
-          return /^draft:\s*true\s*$/m.test(fm);
-        };
         const hasEs = existsSync(esFile) && !isDraft(esFile);
         const hasEn = existsSync(enFile) && !isDraft(enFile);
         item.links = [
