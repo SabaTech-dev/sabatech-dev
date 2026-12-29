@@ -21,12 +21,31 @@ La documentación operativa está en [`DEPLOY.md`](DEPLOY.md), [`arquitectura.md
 /qa-framework            - QA-FRAMEWORK (Plataforma SaaS)
 /team                    - Nuestro Equipo
 /contact                 - Contacto
-/blog                    - Blog de Tecnología (12 entradas por página)
+/blog                    - Blog de Tecnología en español de España (12 entradas por página, canónico)
 /blog/rss.xml            - Feed RSS del blog (español)
+/en/blog                 - Blog en inglés (12 entradas por página)
+/en/blog/rss.xml         - Feed RSS del blog (inglés)
 /api/contact             - Pages Function de contacto (Resend)
 ```
 
 `/orquestacion` redirige con 301 a `/asistente-conversacional`.
+
+## 🌐 Blog bilingüe
+
+El blog publica cada edición en español de España (versión canónica) y, cuando existe traducción, en inglés con el **mismo slug**. Las dos versiones se enlazan de forma recíproca y el conmutador de idioma del sitio navega a la contraparte.
+
+| Ruta | Contenido |
+|------|-----------|
+| `/blog/<slug>` | Edición en español de España (canónica, URL sin cambios) |
+| `/en/blog/<slug>` | Edición en inglés del mismo slug |
+| `/blog` · `/en/blog` | Índices paginados a 12 entradas por página |
+| `/blog/rss.xml` · `/en/blog/rss.xml` | Feeds RSS completos de cada idioma |
+
+- **Contenido:** los ficheros en español viven en `src/content/blog/*.md` y los ingleses en `src/content/blog/en/<slug>.md`. La colección `blog` (`src/content.config.ts`) incluye el campo `lang: "es" | "en"` (por defecto `"es"`); el frontmatter inglés declara `lang: "en"`.
+- **Alternancias y metadatos:** las páginas emiten `hreflang` `es`, `en` y `x-default` (la versión española cuando existe), el sitemap incluye los `<xhtml:link rel="alternate">` y `<lastmod>`, el JSON-LD `BlogPosting` lleva `inLanguage` (`es` o `en`) y `<html lang>` coincide con la versión servida.
+- **Conmutador de idioma:** en el blog y sus índices navega a `data-counterpart-url` (la contraparte en el otro idioma); si no hay traducción, solo cambia las cadenas de la interfaz según la preferencia guardada en `localStorage` (`sabatech-lang`).
+- **Validación:** `node scripts/blog/validate-post.mjs --new --lang en <fichero>` y `--archive --lang en <fichero>` aplican las reglas de la plantilla en inglés. La guía de redacción está en [`manual_usuario.md`](manual_usuario.md) y la norma editorial en [`docs/blog/radar-post-template.md`](docs/blog/radar-post-template.md).
+- **CI:** el job `integration` ejecuta `node scripts/ci/bilingual-scenario.mjs`, que construye un escenario bilingüe temporal y obliga a correr las aserciones de `dist/` sin omisiones, además de los tests unitarios y e2e del conmutador.
 
 ## 🎨 Branding
 
@@ -63,7 +82,7 @@ El workflow `.github/workflows/ci.yml` ejecuta estos jobs en cada push a `main` 
 |-----|---------------|
 | `quality` | Chequeo de tipos con `astro check` |
 | `unit` | Tests unitarios con `npm test` (`tests/unit/**/*.test.ts`, `node --test`) |
-| `integration` | Build de producción, verificación de `dist/` con `scripts/ci/check-dist.mjs` (enlaces internos, sitemap, robots.txt, JSON-LD válido, un solo `h1` por página, `_headers` y `404.html` presentes, sitio servible) y los gates del blog: `npm run test:blog-archive` y `npm run test:blog-custody` |
+| `integration` | Build de producción, verificación de `dist/` con `scripts/ci/check-dist.mjs` (enlaces internos, sitemap, robots.txt, JSON-LD válido, un solo `h1` por página, `_headers` y `404.html` presentes, sitio servible), escenario bilingüe `node scripts/ci/bilingual-scenario.mjs` y los gates del blog: `npm run test:blog-archive` y `npm run test:blog-custody` |
 | `e2e` | Recorrido con Playwright + axe (Chromium): inicio, página de servicio, post del blog, cambio de idioma ES/EN, cero errores de consola y sin violaciones axe `serious`/`critical` |
 | `sast` | Secretos con gitleaks, análisis estático con semgrep (`p/javascript`, `p/typescript`, `p/owasp-top-ten`) y `npm audit --audit-level=high` |
 | `codeql` | Análisis de seguridad CodeQL (`javascript-typescript`) con subida a Code Scanning |
@@ -93,9 +112,9 @@ Además tiene que estar activado «Allow auto-merge» en los ajustes del reposit
 
 Flujo detallado:
 
-1. El script genera el post del día en un temporal, lo valida en modo estricto y crea la rama `radar/<fecha>` desde `origin/main` en un worktree efímero.
-2. Hace commit del nuevo `.md` en esa rama y la sube.
-3. Abre el pull request (o enlaza el existente); el CI ejecuta los seis jobs sobre ella (incluidos `test:blog-archive` y `test:blog-custody` en `integration`) y `automerge-radar` la fusiona si cumple las condiciones.
+1. El script genera el post del día en español y, si está disponible el informe `YYYY-MM-DD.en.md`, también el inglés (`src/content/blog/en/`); valida ambos en modo estricto (`--lang en` para el inglés) y crea la rama `radar/<fecha>` desde `origin/main` en un worktree efímero.
+2. Hace commit de los `.md` nuevos en esa rama y la sube.
+3. Abre el pull request (o enlaza el existente); el CI ejecuta los seis jobs sobre ella (incluidos `bilingual-scenario.mjs`, `test:blog-archive` y `test:blog-custody` en `integration`) y `automerge-radar` la fusiona si cumple las condiciones (`radar/*`, autor `SabaTech-dev` y archivos exclusivamente `src/content/blog/radar-tecnologico-*.md`).
 4. Cloudflare Pages despliega al llegar a `main`.
 
 Consulta [`manual_usuario.md`](manual_usuario.md) para la redacción, validación y resolución de fallos (código 3).
