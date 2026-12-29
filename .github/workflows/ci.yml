@@ -65,6 +65,9 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node scripts/ci/check-dist.mjs dist
+      # dist-dependent unit guards skip in the `unit` job (no build); run them here.
+      - name: Unit tests against the built output
+        run: npm test
       - name: Blog archive validation (radar template validator)
         run: npm run test:blog-archive
       - name: Blog HTML custody (origin/main URLs rendered, no broken hrefs)
