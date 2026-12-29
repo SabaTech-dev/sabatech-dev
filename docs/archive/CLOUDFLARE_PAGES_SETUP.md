@@ -1,3 +1,5 @@
+> **Documento histórico (2026-05-07):** instantánea de la configuración inicial de Cloudflare Pages, conservada solo como referencia. Ya no describe el despliegue actual. Consulta [`DEPLOY.md`](../../DEPLOY.md) y [`arquitectura.md`](../../arquitectura.md) para el estado vigente.
+
 # Cloudflare Pages Setup para Sabatech.dev
 
 ## Resumen

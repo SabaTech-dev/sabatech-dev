@@ -7,21 +7,26 @@ Agencia de tecnología especializada en desarrollo de software, seguridad inform
 - **Framework:** [Astro](https://astro.build/) (Static Site Generator)
 - **Hosting:** [Cloudflare Pages](https://pages.cloudflare.com/)
 - **DNS:** Cloudflare
-- **Versión:** 0.0.1 (MVP)
+- **Versión:** 0.1.0
+
+La documentación operativa está en [`DEPLOY.md`](DEPLOY.md), [`arquitectura.md`](arquitectura.md), [`manual_usuario.md`](manual_usuario.md) y [`roadmap.md`](roadmap.md).
 
 ## 📂 Estructura del Sitio
 
 ```
-/                   - Homepage
-/about             - Sobre Nosotros
-/security          - Servicios de Seguridad
-/orquestacion      - Orquestación de Agentes IA
-/qa-framework      - QA-FRAMEWORK (Plataforma SaaS)
-/team              - Nuestro Equipo
-/contact           - Contacto
-/blog              - Blog de Tecnología
-/blog/rss.xml      - Feed RSS del blog
+/                        - Homepage
+/about                   - Sobre Nosotros
+/security                - Servicios de Seguridad
+/asistente-conversacional - Asistente conversacional de voz
+/qa-framework            - QA-FRAMEWORK (Plataforma SaaS)
+/team                    - Nuestro Equipo
+/contact                 - Contacto
+/blog                    - Blog de Tecnología (12 entradas por página)
+/blog/rss.xml            - Feed RSS del blog (español)
+/api/contact             - Pages Function de contacto (Resend)
 ```
+
+`/orquestacion` redirige con 301 a `/asistente-conversacional`.
 
 ## 🎨 Branding
 
@@ -40,23 +45,29 @@ Identidad **P1 Deep Tech Cyan+** (aprobada el 18-dic-2026). Detalle completo en 
 
 | Comando | Acción |
 |---------|--------|
-| `npm install` | Instala dependencias |
+| `npm ci` | Instala dependencias desde `package-lock.json` |
 | `npm run dev` | Servidor local en `localhost:4321` |
-| `npm run build` | Build para producción |
+| `npm run build` | Build para producción en `dist/` |
 | `npm run preview` | Previsualizar build localmente |
+| `npm run check` | Chequeo de tipos (`astro check`) |
+| `npm test` | Tests unitarios (`node --test`) |
+| `npm run test:e2e` | Tests de navegador con Playwright y axe |
+| `npm run test:blog-archive` | Validación de formato de todas las ediciones del radar |
+| `npm run test:blog-custody` | Custodia de URLs del blog sobre `dist/` |
 
 ## 🔧 Integración continua (CI)
 
-El workflow `.github/workflows/ci.yml` ejecuta estos jobs en cada push a `main` y en cada pull request (SAST y CodeQL también cada semana):
+El workflow `.github/workflows/ci.yml` ejecuta estos jobs en cada push a `main` y en cada pull request (SAST y CodeQL también cada semana). No hay job de despliegue: Cloudflare Pages publica al llegar a `main`.
 
 | Job | Qué comprueba |
 |-----|---------------|
 | `quality` | Chequeo de tipos con `astro check` |
 | `unit` | Tests unitarios con `npm test` (`tests/unit/**/*.test.ts`, `node --test`) |
-| `integration` | Build de producción y verificación de `dist/` con `scripts/ci/check-dist.mjs`: enlaces internos, sitemap, robots.txt, JSON-LD válido, un solo `h1` por página, `_headers` presente y sitio servible |
+| `integration` | Build de producción, verificación de `dist/` con `scripts/ci/check-dist.mjs` (enlaces internos, sitemap, robots.txt, JSON-LD válido, un solo `h1` por página, `_headers` y `404.html` presentes, sitio servible) y los gates del blog: `npm run test:blog-archive` y `npm run test:blog-custody` |
 | `e2e` | Recorrido con Playwright + axe (Chromium): inicio, página de servicio, post del blog, cambio de idioma ES/EN, cero errores de consola y sin violaciones axe `serious`/`critical` |
 | `sast` | Secretos con gitleaks, análisis estático con semgrep (`p/javascript`, `p/typescript`, `p/owasp-top-ten`) y `npm audit --audit-level=high` |
 | `codeql` | Análisis de seguridad CodeQL (`javascript-typescript`) con subida a Code Scanning |
+| `automerge-radar` | Tras los seis jobs anteriores, activa `gh pr merge --auto --merge` solo para PR de ramas `radar/*`, autor `SabaTech-dev` y archivos exclusivamente `src/content/blog/radar-tecnologico-*.md` |
 
 ### Ejecutar en local
 
@@ -84,16 +95,18 @@ Flujo detallado:
 
 1. El script genera el post del día en un temporal, lo valida en modo estricto y crea la rama `radar/<fecha>` desde `origin/main` en un worktree efímero.
 2. Hace commit del nuevo `.md` en esa rama y la sube.
-3. Abre el pull request (o enlaza el existente); el CI ejecuta los seis jobs sobre ella y `automerge-radar` la fusiona si cumple las condiciones.
+3. Abre el pull request (o enlaza el existente); el CI ejecuta los seis jobs sobre ella (incluidos `test:blog-archive` y `test:blog-custody` en `integration`) y `automerge-radar` la fusiona si cumple las condiciones.
 4. Cloudflare Pages despliega al llegar a `main`.
+
+Consulta [`manual_usuario.md`](manual_usuario.md) para la redacción, validación y resolución de fallos (código 3).
 
 ## 📦 Deployment
 
 ### Automático
-Cada push a la rama `main` en GitHub desencadena un deploy automático en Cloudflare Pages.
+Cada push a la rama `main` en GitHub desencadena un despliegue automático en Cloudflare Pages (`sabatech-dev.pages.dev`, dominio canónico `www.sabatech.dev`), con `functions/api/contact.ts` para el formulario y `public/_headers` y `public/_redirects` en el borde. Para revertir, revierte el commit de fusión en `main`.
 
-### Manual
-Ver documentación en `CLOUDFLARE_PAGES_SETUP.md` para configuración inicial.
+### Documentación
+Configuración vigente, DNS, variables de entorno y ruta heredada de autoalojamiento en [`DEPLOY.md`](DEPLOY.md); diagramas y decisiones en [`arquitectura.md`](arquitectura.md); pendientes en [`roadmap.md`](roadmap.md).
 
 ## 🔧 Configuración
 
@@ -114,7 +127,7 @@ Ver documentación en `CLOUDFLARE_PAGES_SETUP.md` para configuración inicial.
 ---
 
 **Mantenido por:** DevOps Agent
-**Última actualización:** 2026-12-18
+**Última actualización:** 2026-12-29
 
 ## ♿ Accesibilidad (WCAG AA)
 
@@ -133,6 +146,6 @@ El sitio cumple con WCAG 2.2 AA en todas las rutas:
 - Fuentes autoalojadas vía `@fontsource-variable` (solo latin/latin-ext, `font-display: swap`); sin peticiones a Google Fonts
 - Cache-Control headers inmutables para assets con hash (1 año), incluidas `/fonts/*` si se sirven con ese prefijo
 - CSP con `font-src 'self'` (sin orígenes de terceros para fuentes)
-- Primarios estáticos: el sitio es 100% estático tras el build
+- Sitio estático tras el build, con una única Pages Function para `/api/contact`
 
-Ver `AUDIT-REPORT.md` para el reporte completo de Unlighthouse.
+Ver [`arquitectura.md`](arquitectura.md) y [`DEPLOY.md`](DEPLOY.md) para el detalle del build, las cabeceras y el despliegue.

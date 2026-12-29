@@ -1,3 +1,5 @@
+> **Documento histórico (2026-06-14):** instantánea del informe de Unlighthouse sobre la versión anterior del sitio, conservada solo como referencia. Ya no describe el despliegue ni la calidad actuales. Consulta [`README.md`](../../README.md) y [`arquitectura.md`](../../arquitectura.md) para el estado vigente.
+
 # sabatech.dev Unlighthouse Audit Report — 2026-06-14
 
 ## Scores Promedio (14 rutas)

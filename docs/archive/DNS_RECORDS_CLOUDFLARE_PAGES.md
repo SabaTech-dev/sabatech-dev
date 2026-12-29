@@ -1,3 +1,5 @@
+> **Documento histórico (2026-05-07):** instantánea de la migración inicial de DNS a Cloudflare Pages, conservada solo como referencia. Ya no describe el despliegue ni los registros DNS actuales. Consulta [`DEPLOY.md`](../../DEPLOY.md) para el estado vigente.
+
 # DNS Records para Cloudflare Pages - Sabatech.dev
 
 ## DNS Records Requeridos por Cloudflare Pages
