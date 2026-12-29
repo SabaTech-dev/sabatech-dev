@@ -2,11 +2,10 @@
 title: "Radar Tecnológico: Criptografía post-cuántica bajo escrutinio"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 1 de diciembre de 2026."
 pubDate: "2026-12-01"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
-
-**Fuentes (20:00 CET):** Hacker News top 25 · Lobsters hot 10 · Dev.to top 10 · StackOverflow hot 10 (API oficial) + verificación web de fuentes primarias.
 
 ## TL;DR
 

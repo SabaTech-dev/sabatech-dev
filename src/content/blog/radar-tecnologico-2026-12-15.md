@@ -2,6 +2,7 @@
 title: "Radar Tecnológico: OpenAI lanza Skydive"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 15 de diciembre de 2026."
 pubDate: "2026-12-15"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
@@ -60,7 +61,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 - **Fuente primaria verificada:** [go.dev/blog/llm-era](https://go.dev/blog/llm-era)
 - Datos duros: CLs totales al proyecto **>2× en los últimos 3 meses** vs. mismo periodo del año pasado y acelerando; contribuciones "casuales" **×3**, tasa de aterrizaje **se redujo a la mitad, al 30%**.
 - Tesis: con contribuir barato, el valor migró del *qué* (cualquiera convoca un LLM) al *por qué* (¿vale la pena?). Human review irrenunciable en software fundacional (compiladores, libs, DBs).
-- Nota interna: espejo directo de nuestro pipeline (proof gate + anti-self-certify) — este es el consenso emergente del upstream.
+- **Lectura para el ecosistema:** abaratar la contribución no elimina la revisión humana; la verificación independiente se consolida como el filtro decisivo en software fundacional.
 - HN: 134 pts · Lobsters: 91 pts / 26 comentarios (doble fuente alta = señal fuerte).
 
 ### ZRuby: Ruby implementado en Zig

@@ -2,6 +2,7 @@
 title: "Radar Tecnológico: IA × Seguridad crítica"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 11 de diciembre de 2026."
 pubDate: "2026-12-11"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
@@ -85,7 +86,7 @@ Hot questions sin tema dominante: migración **Keras 2 → Keras 3** (dolor pers
 
 ---
 
-## 6. Implicaciones prácticas para nuestra flota
+## 6. Implicaciones prácticas para el desarrollo y la seguridad de agentes
 
 - **Agentes con shell real:** el patrón de Crush (terminal compartida con handover + scope de grants por comando exacto) es referencia directa para nuestro stack opencode/ACP — el handover agente↔humano resuelve el pain de los pasos interactivos (2FA, editores).
 - **Compaction:** las opciones tail-tokens/observe-memory de Crush coinciden con la dirección de nuestro memoryFlush; la evidencia de que "recortar tool output >256KiB" es ya default sugiere adoptarlo también en nuestros pipelines.
