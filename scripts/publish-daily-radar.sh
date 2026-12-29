@@ -92,7 +92,7 @@ if [ -f "$EN_SRC" ]; then
   EN_TITLE_RAW="$(node "$REPO_DIR/scripts/blog/transform-archive.mjs" --title --pubdate "$DATE" "$EN_SRC" 2>/dev/null)" || EN_TITLE_RAW=""
   EN_HEADLINE="${EN_TITLE_RAW#Radar Tecnológico: }"
   if [ "$EN_HEADLINE" = "$EN_TITLE_RAW" ] || [ -z "$EN_HEADLINE" ]; then
-    EN_TITLE="Tech Radar: $DATE_EN"
+    EN_TITLE="Tech Radar — $DATE_EN"
   else
     EN_TITLE="Tech Radar: $EN_HEADLINE"
   fi

@@ -43,8 +43,12 @@ export default defineConfig({
         const enUrl = `${site}/en/blog/${slug}/`;
         const esFile = new URL(`./src/content/blog/${slug}.md`, import.meta.url);
         const enFile = new URL(`./src/content/blog/en/${slug}.md`, import.meta.url);
-        const hasEs = existsSync(esFile);
-        const hasEn = existsSync(enFile);
+        const isDraft = (/** @type {URL} */ file) => {
+          const fm = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(file, 'utf8'))?.[1] ?? '';
+          return /^draft:\s*true\s*$/m.test(fm);
+        };
+        const hasEs = existsSync(esFile) && !isDraft(esFile);
+        const hasEn = existsSync(enFile) && !isDraft(enFile);
         item.links = [
           ...(hasEs ? [{ url: esUrl, lang: 'es' }] : []),
           ...(hasEn ? [{ url: enUrl, lang: 'en' }] : []),

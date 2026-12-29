@@ -170,10 +170,14 @@ export async function runChecks(distRoot) {
       if (!target || !existsSync(target)) failures.push(`broken internal link ${link} on /${rel}`);
     }
 
-    for (const m of html.matchAll(/<link\b[^>]*rel="alternate"[^>]*hreflang="[^"]+"[^>]*href="([^"]+)"/gi)) {
-      const href = m[1];
-      if (!href.startsWith('https://www.sabatech.dev/')) continue;
-      const target = resolveDistPath(distRoot, href.slice('https://www.sabatech.dev'.length));
+    const site = 'https://www.sabatech.dev';
+    for (const tag of html.matchAll(/<link\b[^>]*>/gi)) {
+      const attrs = tag[0];
+      if (!/\brel\s*=\s*(?:"alternate"|'alternate')/i.test(attrs)) continue;
+      const hrefMatch = /\bhref\s*=\s*(?:"([^"]+)"|'([^']+)')/i.exec(attrs);
+      const href = hrefMatch?.[1] ?? hrefMatch?.[2];
+      if (!href?.startsWith(`${site}/`)) continue;
+      const target = resolveDistPath(distRoot, href.slice(site.length));
       if (!target || !existsSync(target)) failures.push(`broken hreflang target ${href} on /${rel}`);
     }
 

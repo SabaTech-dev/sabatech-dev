@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { runChecks } from '../../scripts/ci/check-dist.mjs';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const DIST = join(ROOT, 'dist');
@@ -115,6 +117,63 @@ distTest('index hreflang links /blog and /en/blog with x-default=/blog', () => {
     assert.equal(links.find((l) => l.lang === 'es')?.href, `${SITE}/blog/`);
     assert.equal(links.find((l) => l.lang === 'en')?.href, `${SITE}/en/blog/`);
     assert.equal(links.find((l) => l.lang === 'x-default')?.href, `${SITE}/blog/`);
+  }
+});
+
+distTest('paginated index hreflang alternates follow the page number in both languages', () => {
+  const es = alternates(html('blog/2/index.html'));
+  const en = alternates(html('en/blog/2/index.html'));
+  for (const [links, ownLang, own, other] of [
+    [es, 'es', `${SITE}/blog/2/`, `${SITE}/en/blog/2/`],
+    [en, 'en', `${SITE}/en/blog/2/`, `${SITE}/blog/2/`],
+  ] as const) {
+    assert.equal(links.find((l) => l.lang === ownLang)?.href, own, `${ownLang} alternate must keep page 2`);
+    assert.equal(links.find((l) => l.lang === (ownLang === 'es' ? 'en' : 'es'))?.href, other, 'counterpart alternate must keep page 2');
+    assert.equal(links.find((l) => l.lang === 'x-default')?.href, `${SITE}/blog/2/`, 'x-default is the Spanish page of the same number');
+    assert.ok(!links.some((l) => l.href.includes('/1/')), 'no link may point to /1/');
+  }
+}, !existsSync(join(DIST, 'en', 'blog', '2', 'index.html')) && 'EN page 2 not built (fixtures required)');
+
+const DRAFT_ES_SLUG = 'fixture-draft-counterpart-es';
+const DRAFT_EN_SLUG = 'fixture-draft-counterpart-en';
+distTest('sitemap omits alternates whose counterpart frontmatter is a draft', () => {
+  const xml = html('sitemap-0.xml');
+  const entry = (url: string) => {
+    const start = xml.indexOf(`<loc>${url}</loc>`);
+    assert.ok(start >= 0, `sitemap entry missing for ${url}`);
+    return xml.slice(start, xml.indexOf('</url>', start));
+  };
+  const enEntry = entry(`${SITE}/en/blog/${DRAFT_ES_SLUG}/`);
+  assert.ok(!enEntry.includes('hreflang="es"'), 'ES draft must not be advertised as an alternate');
+  assert.ok(enEntry.includes(`hreflang="x-default" href="${SITE}/en/blog/${DRAFT_ES_SLUG}/"`));
+
+  const esEntry = entry(`${SITE}/blog/${DRAFT_EN_SLUG}/`);
+  assert.ok(!esEntry.includes('hreflang="en"'), 'EN draft must not be advertised as an alternate');
+  assert.ok(esEntry.includes(`hreflang="x-default" href="${SITE}/blog/${DRAFT_EN_SLUG}/"`));
+}, (!existsSync(join(DIST, 'en', 'blog', DRAFT_ES_SLUG, 'index.html'))
+  || !existsSync(join(DIST, 'blog', DRAFT_EN_SLUG, 'index.html'))) && 'draft fixtures not built');
+
+test('check-dist hreflang target check is attribute-order independent and fails on broken targets', async () => {
+  const tmp = mkdtempSync(join(existsSync('/tmp/opencode') ? '/tmp/opencode' : tmpdir(), 'check-dist-'));
+  try {
+    writeFileSync(join(tmp, 'sitemap-index.xml'), `<sitemapindex><sitemap><loc>${SITE}/sitemap-0.xml</loc></sitemap></sitemapindex>`);
+    writeFileSync(join(tmp, 'sitemap-0.xml'), `<urlset><url><loc>${SITE}/</loc></url></urlset>`);
+    writeFileSync(join(tmp, 'robots.txt'), `Sitemap: ${SITE}/sitemap-index.xml\n`);
+    writeFileSync(join(tmp, '_headers'), '');
+    writeFileSync(join(tmp, '404.html'), '<html><body><h1>404</h1></body></html>');
+    mkdirSync(join(tmp, 'blog'));
+    writeFileSync(join(tmp, 'blog', 'index.html'), '<html><body><h1>Blog</h1></body></html>');
+    writeFileSync(join(tmp, 'index.html'),
+      '<html><head><link href="https://www.sabatech.dev/blog/" hreflang="es" rel="alternate"></head><body><h1>OK</h1></body></html>');
+    assert.deepEqual(await runChecks(tmp), [], 'valid absolute target in reordered attributes must pass');
+
+    writeFileSync(join(tmp, 'index.html'),
+      '<html><head><link href="https://www.sabatech.dev/en/blog/2/" hreflang="en" rel="alternate"></head><body><h1>OK</h1></body></html>');
+    const failures = await runChecks(tmp);
+    assert.ok(failures.some((f) => f.includes('broken hreflang target https://www.sabatech.dev/en/blog/2/')),
+      `expected broken hreflang failure, got ${JSON.stringify(failures)}`);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
   }
 });
 

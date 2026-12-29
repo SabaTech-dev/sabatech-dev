@@ -1,6 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validatePost, parseFrontmatter } from '../../scripts/blog/validate-post.mjs';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const VALIDATOR = join(import.meta.dirname, '..', '..', 'scripts', 'blog', 'validate-post.mjs');
 
 interface Issue { rule: string; line: number; message: string }
 interface Result { ok: boolean; errors: Issue[]; warnings: Issue[] }
@@ -558,4 +564,41 @@ Internal note: do not publish.
   assert.equal(errorsFor(r, 'closing').length, 0);
   assert.equal(errorsFor(r, 'wall').length, 0);
   assert.ok(errorsFor(r, 'internal-metadata').length >= 1);
+});
+
+test('CLI accepts both --lang=en and --lang en, and rejects unknown flags loudly', () => {
+  const tmp = mkdtempSync(join(existsSync('/tmp/opencode') ? '/tmp/opencode' : tmpdir(), 'validator-lang-'));
+  try {
+    const file = join(tmp, 'en.md');
+    writeFileSync(file, VALID_EN);
+    for (const flag of [['--lang', 'en'], ['--lang=en']]) {
+      const r = spawnSync(process.execPath, [VALIDATOR, '--new', ...flag, file], { encoding: 'utf8' });
+      assert.equal(r.status, 0, `${flag.join(' ')} failed:\n${r.stdout}\n${r.stderr}`);
+    }
+    for (const flag of [['--lang=fr'], ['--lang', 'xx'], ['--lang', '--new'], ['--unknown']]) {
+      const r = spawnSync(process.execPath, [VALIDATOR, '--new', ...flag, file], { encoding: 'utf8' });
+      assert.equal(r.status, 2, `${flag.join(' ')} must fail with usage error, got ${r.status}`);
+      assert.match(r.stderr, /Uso:|Opción desconocida/);
+    }
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('English internal metadata marker cron only flags capture-time contexts', () => {
+  const legit = 'Our audit covered cron and anacron across fleets of Linux hosts.';
+  const legitResult = validatePost(VALID_EN.replace('Rust 1.95 cuts incremental build times by 30%.', legit),
+    { mode: 'new', lang: 'en' }) as Result;
+  assert.equal(errorsFor(legitResult, 'internal-metadata').length, 0, JSON.stringify(legitResult.errors));
+
+  for (const line of [
+    'Captured by the 20:15 cron job.',
+    'Data gathered via cron.',
+    'The cron job at 20:15 collected the feeds.',
+    'cron 20:15',
+  ]) {
+    const r = validatePost(VALID_EN.replace('Rust 1.95 cuts incremental build times by 30%.', line),
+      { mode: 'new', lang: 'en' }) as Result;
+    assert.ok(errorsFor(r, 'internal-metadata').length >= 1, `expected capture-time cron to fail: ${line}`);
+  }
 });

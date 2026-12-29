@@ -120,6 +120,27 @@ test('PUBLISH_DRY_RUN builds and validates both ES and EN posts when the English
   });
 });
 
+test('PUBLISH_DRY_RUN emits an em-dash English date title when the English report has no headline', () => {
+  withReports((dir) => {
+    const noHeadline = EN_REPORT.replace(
+      /## TL;DR\n- \*\*Rust 1\.95 speeds up builds\*\*[^\n]*\n- \*\*Urgent TLS patch\*\*[^\n]*\n/,
+      '## TL;DR\n- **AI** — [notes](https://example.com/ai).\n',
+    );
+    assert.match(noHeadline, /## TL;DR\n- \*\*AI\*\*/);
+    writeFileSync(join(dir, `${DATE}.en.md`), noHeadline);
+    const r = runDryRun(dir);
+    assert.equal(r.status, 0, `dry run failed:\n${r.stdout}\n${r.stderr}`);
+    const en = [...r.stdout.matchAll(/POST_WRITTEN:\s*(\S+)/g)].map((m) => m[1])
+      .find((p) => p.endsWith(`src/content/blog/en/${SLUG}.md`));
+    assert.ok(en, `missing EN post:\n${r.stdout}`);
+    const enText = readFileSync(en, 'utf8');
+    assert.match(enText, /^title: "Tech Radar — December 30, 2026"$/m);
+    assert.ok(!enText.includes('Tech Radar: December 30, 2026'), 'no colon date title');
+    const vEn = spawnSync(process.execPath, [VALIDATOR, '--new', '--lang', 'en', en], { encoding: 'utf8' });
+    assert.equal(vEn.status, 0, `EN validation failed: ${vEn.stdout}${vEn.stderr}`);
+  });
+});
+
 test('PUBLISH_DRY_RUN publishes the Spanish edition and reports English pending when .en.md is missing', () => {
   withReports((dir) => {
     const r = runDryRun(dir);

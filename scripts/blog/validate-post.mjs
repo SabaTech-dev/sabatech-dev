@@ -2,8 +2,8 @@
 // validate-post.mjs — Validates radar blog posts against docs/blog/radar-post-template.md.
 //
 // Usage:
-//   node scripts/blog/validate-post.mjs --new [--lang en] <post.md>      # strict, for new posts
-//   node scripts/blog/validate-post.mjs --archive [--lang en] <post.md>  # historical editions
+//   node scripts/blog/validate-post.mjs --new [--lang en|--lang=en] <post.md>      # strict, for new posts
+//   node scripts/blog/validate-post.mjs --archive [--lang en|--lang=en] <post.md>  # historical editions
 //
 // Exit codes: 0 valid · 1 validation errors · 2 usage/read error.
 // Pure functions are exported so tests can import them without the CLI.
@@ -61,7 +61,10 @@ const STRICT_INTERNAL_METADATA_PATTERNS = [
 const EN_INTERNAL_METADATA_PATTERNS = [
   { re: /Execution\s*:/i, label: 'line "Execution:"' },
   { re: /Cut-off time\s*:/i, label: 'line "Cut-off time:"' },
-  { re: /\bcron\s+/i, label: 'cron (internal capture)' },
+  {
+    re: /\bcron\s+(?:\d{1,2}:\d{2}|\bjob\b|\bschedule\b|\bat\b|\bdaily\b|\bruns?\b)|\b(?:via|by|through)\s+cron\b/i,
+    label: 'cron (internal capture)',
+  },
   { re: /Internal note\b/i, label: 'Internal note' },
   { re: /Note to self\b/i, label: 'Note to self' },
 ];
@@ -447,14 +450,27 @@ export function validatePost(text, { mode, lang = 'es' }) {
 function main() {
   const args = process.argv.slice(2);
   const mode = args.includes('--new') ? 'new' : args.includes('--archive') ? 'archive' : null;
+  const langEq = args.find((a) => a.startsWith('--lang='));
   const langFlag = args.findIndex((a) => a === '--lang');
-  const lang = langFlag !== -1 ? args[langFlag + 1] : 'es';
+  let lang = 'es';
+  if (langEq !== undefined) {
+    lang = langEq.slice('--lang='.length);
+  } else if (langFlag !== -1) {
+    lang = args[langFlag + 1] ?? '';
+  }
   if (!['es', 'en'].includes(lang)) {
     console.error('Uso: --lang es|en');
     process.exit(2);
   }
-  const skip = new Set(['--new', '--archive', '--lang', langFlag !== -1 ? lang : '']);
-  const files = args.filter((a) => !skip.has(a) && !a.startsWith('--'));
+  const knownFlags = new Set(['--new', '--archive', '--lang', `--lang=${lang}`]);
+  for (const arg of args) {
+    if (arg.startsWith('--') && !knownFlags.has(arg)) {
+      console.error(`Opción desconocida: ${arg}`);
+      process.exit(2);
+    }
+  }
+  const skip = new Set(['--new', '--archive', '--lang', langEq, langFlag !== -1 ? lang : '']);
+  const files = args.filter((a) => !skip.has(a));
   if (!mode || files.length === 0) {
     console.error('Uso: validate-post.mjs --new|--archive [--lang en] <post.md> [mas posts...]');
     process.exit(2);

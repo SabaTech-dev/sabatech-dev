@@ -56,18 +56,18 @@ test('trailing slash /blog/ keeps working and points to the first page', async (
   await expect(page.locator(POST_LINK).first()).toHaveAttribute('href', /^\/blog\/radar-/);
 });
 
-test('language toggle navigates to the English counterpart and back', async ({ page }) => {
+test('language toggle navigates to the English counterpart and back', async ({ page, baseURL }) => {
   await page.goto('/blog');
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   await page.locator('#lang-toggle').click();
-  await expect(page).toHaveURL(/\/en\/blog\/?$/);
+  await expect(page).toHaveURL(`${baseURL}/en/blog/`);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('h1')).toHaveText('Blog');
   await page.locator('#lang-toggle').click();
-  await expect(page).toHaveURL(/\/blog\/?$/);
+  await expect(page).toHaveURL(`${baseURL}/blog/`);
 });
 
-test('language toggle navigates between translated post editions', async ({ page }) => {
+test('language toggle navigates between translated post editions', async ({ page, baseURL }) => {
   const enDir = join(process.cwd(), 'src/content/blog/en');
   const withEn = existsSync(enDir)
     ? readdirSync(enDir).filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, ''))
@@ -82,7 +82,7 @@ test('language toggle navigates between translated post editions', async ({ page
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('h1')).not.toHaveText('');
   await page.locator('#lang-toggle').click();
-  await expect(page).toHaveURL(new RegExp(`/blog/${withEn}/?$`));
+  await expect(page).toHaveURL(`${baseURL}/blog/${withEn}/`);
 });
 
 test('language toggle switches interface only when a post has no English counterpart', async ({ page }) => {
