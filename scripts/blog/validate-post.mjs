@@ -46,6 +46,17 @@ const INTERNAL_METADATA_PATTERNS = [
   },
 ];
 
+// Capture-time metadata from the 2026-12 audit: strict mode only so historical
+// editions remain valid under --archive.
+const STRICT_INTERNAL_METADATA_PATTERNS = [
+  { re: /Ejecuci[óo]n\s*:/i, label: 'línea "Ejecución:"' },
+  { re: /Hora de corte\s*:/i, label: 'línea "Hora de corte:"' },
+  { re: /agente Alfred\s*\(main\)/i, label: 'mención al agente Alfred (main)' },
+  { re: /requieren Chrome/i, label: 'nota de adapters que requieren Chrome' },
+  { re: /Fuentes\s*\(\s*\d{1,2}:\d{2}/i, label: 'hora de captura en "Fuentes (HH:MM"' },
+  { re: /Nota interna/i, label: 'Nota interna' },
+];
+
 function lineLength(text) {
   return text.length;
 }
@@ -182,6 +193,9 @@ export function validatePost(text, { mode }) {
 
   const { body, offset } = bodyAndOffset(text);
   const lines = body.split(/\r?\n/);
+  const metadataPatterns = strict
+    ? [...INTERNAL_METADATA_PATTERNS, ...STRICT_INTERNAL_METADATA_PATTERNS]
+    : INTERNAL_METADATA_PATTERNS;
 
   // R4/R5 headings + R10 metadata, line by line
   lines.forEach((line, i) => {
@@ -190,7 +204,7 @@ export function validatePost(text, { mode }) {
       if (hasEmoji(line)) add('heading-emoji', n, `encabezado con emojis: "${line.slice(0, 60).trim()}"`);
       if (VERIFIED_RE.test(line)) add('heading-verified', n, 'encabezado con la etiqueta [VERIFICADA]');
     }
-    for (const { re, label } of INTERNAL_METADATA_PATTERNS) {
+    for (const { re, label } of metadataPatterns) {
       if (re.test(line)) add('internal-metadata', n, `metadato interno (${label}): "${line.slice(0, 60).trim()}"`);
     }
   });

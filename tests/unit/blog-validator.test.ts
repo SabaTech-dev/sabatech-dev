@@ -38,6 +38,24 @@ Detalle técnico con números y versiones concretas.
 *Radar Tecnológico diario de SabaTech — [sabatech.dev](https://sabatech.dev)*
 `;
 
+test('internal-metadata rule (strict): capture-time markers from the audit fail', () => {
+  const cases: [string, string][] = [
+    ['Ejecución:', 'Ejecución: 20:00 CET'],
+    ['Hora de corte:', 'Hora de corte: 19:45 CET'],
+    ['agente Alfred (main)', 'Preparado por el agente Alfred (main)'],
+    ['requieren Chrome', 'Adapters descartados (requieren Chrome): reddit, arxiv'],
+    ['Fuentes (HH:MM', 'Fuentes (19:42) · doce medios'],
+    ['Nota interna', 'Nota interna: revisar antes de publicar'],
+  ];
+  for (const [name, line] of cases) {
+    const post = VALID_STRICT.replace('Detalle técnico con números y versiones concretas.', line);
+    const r = validatePost(post, { mode: 'new' }) as Result;
+    assert.ok(errorsFor(r, 'internal-metadata').length >= 1, `expected ${name} to be flagged`);
+    const ra = validatePost(post, { mode: 'archive' }) as Result;
+    assert.equal(errorsFor(ra, 'internal-metadata').length, 0, `strict only: ${name}`);
+  }
+});
+
 test('strict mode: a compliant post passes', () => {
   const r = validatePost(VALID_STRICT, { mode: 'new' }) as Result;
   assert.equal(r.ok, true, JSON.stringify(r.errors, null, 2));
