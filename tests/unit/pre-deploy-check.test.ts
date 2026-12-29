@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { rmSync, writeFileSync } from 'node:fs';
+import { rmSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { join } from 'node:path';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 const gate = fileURLToPath(new URL('../../scripts/ci/node-version-gate.sh', import.meta.url));
@@ -23,7 +24,7 @@ exit 0
 `;
 
 function runGate(version: string): { status: number | null; output: string } {
-	const dir = execFileSync('mktemp', ['-d', '/tmp/opencode/gate-XXXXXX'], { encoding: 'utf8' }).trim();
+	const dir = mkdtempSync(join(tmpdir(), 'gate-')); // OS temp dir: /tmp/opencode only exists on the dev server
 	try {
 		writeFileSync(join(dir, 'node'), SHIM.replace('%VERSION%', version), { mode: 0o755 });
 		const r = spawnSync('bash', [gate], {
