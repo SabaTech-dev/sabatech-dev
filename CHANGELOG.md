@@ -5,52 +5,49 @@ Todos los cambios notables de este proyecto se documentarán en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/),
 y este proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/spec/v2.0.0.html).
 
-## [Unreleased] - 2026-12-18
+## [Unreleased]
 
-### Added / Changed (identidad visual P1 Deep Tech Cyan+)
+Nada nuevo.
 
-- **Paleta P1 Deep Tech Cyan+**: fondo `#0a1220`, superficie `#101c2e`, primario `#00d4ff`, violeta de IA `#7c3aed` (texto `#a78bfa`), éxito `#34d399`, texto `#e6edf7`/`#9ba3ae`. Tokens canónicos en `src/styles/tokens.css`; la escala por defecto de Tailwind (slate/cyan/blue/…) repintada en `src/styles/global.css` sin tocar markup.
-- **Tipografía T1**: Space Grotesk (titulares) + Inter (texto) + JetBrains Mono (código), autoalojadas con `@fontsource-variable` (latin/latin-ext, `font-display: swap`); eliminada la carga desde Google Fonts y endurecida la CSP (`font-src 'self'`).
-- **Logotipo «L1 Escudo-circuito»**: S como pista de circuito con pads dentro de un escudo sutil. Variantes icono/horizontal/wordmark/monocromas + favicon simplificado (legible a 16 px). Assets regenerables con `scripts/brand/generate-brand.mjs`; `favicon.ico` y `og-image.png/jpg` regenerados.
-- **Tests de marca**: `tests/unit/brand-contrast.test.ts` (contraste WCAG AA sobre los tokens reales), `tests/unit/brand-fonts.test.ts` (autoalojado + CSP), `tests/unit/brand-no-legacy-colors.test.ts` (cero hex de la identidad anterior en `src/`).
-- **Docs**: `docs/brand-guidelines.md` y `docs/design-system.md` reescritos con la identidad nueva; README actualizado.
+## [0.1.0] - 2026-12-29
 
-## [Unreleased] - 2026-06-14
+Renovación completa del sitio: identidad P1 Deep Tech Cyan+, blog con plantilla y validación, CI y seguridad, correcciones de contenido e idioma, y documentación del proyecto al estado vigente.
 
-### Accessibility (WCAG 2.2 AA)
+### Added
 
-- **aria-label** añadido a todos los links de redes sociales icon-only (GitHub, Twitter, LinkedIn, Email)
-- **aria-hidden="true"** añadido a 114 SVGs decorativos en todas las páginas
-- **role="img" + aria-label** añadido a 2 SVGs informativos (training loss chart, agent topology diagram)
-- **Contraste corregido**: `text-slate-500` (#64748B, ~3.9:1) → `text-slate-400` (#94A3B8, ~7.5:1) en todo el sitio
-- **Contraste corregido**: `text-slate-600` (#475569, ~2.6:1) → `text-slate-400` (#94A3B8, ~7.5:1) en footer y blog
-- **Heading order**: footer `h4` → `h3` (Services, Company) para fix h2→h4 skip en 14 rutas
-- **Heading order**: contact.astro `h3` → `h2` (Email, X/Twitter) para fix h1→h3 skip
-- **Heading order**: orquestacion redirect page con `h1` sr-only
-- **Skip-to-content link** para navegación por teclado/screen readers
-- **focus-visible rings** en todos los links y botones del header y footer
-- **underline hover** en links del footer (no dependen solo de color)
-- **autocomplete** y **aria-required** en inputs del formulario de contacto
-- **role=status aria-live=polite** para feedback del formulario
-- **nav aria-label** y **footer role=contentinfo** para landmarks semánticos
-- **theme-color** y **color-scheme** meta tags
+- **Identidad visual P1 Deep Tech Cyan+** (aprobada el 18-dic-2026): fondo `#0a1220`, superficie `#101c2e`, primario `#00d4ff`, violeta de IA `#7c3aed` (texto `#a78bfa`), éxito `#34d399`, texto `#e6edf7`/`#9ba3ae`; tokens canónicos en `src/styles/tokens.css` y escala de Tailwind repintada en `src/styles/global.css`.
+- **Tipografía T1**: Space Grotesk (titulares), Inter (texto) y JetBrains Mono (código), autoalojadas con `@fontsource-variable` (latin/latin-ext, `font-display: swap`), sin peticiones a terceros y con CSP `font-src 'self'`.
+- **Logotipo «L1 Escudo-circuito»**: S como pista de circuito con pads dentro de un escudo, componente `src/components/Logo.astro`, variantes SVG, favicon e imagen para compartir regenerables con `scripts/brand/generate-brand.mjs`.
+- **Tests de marca**: `tests/unit/brand-contrast.test.ts`, `tests/unit/brand-fonts.test.ts` y `tests/unit/brand-no-legacy-colors.test.ts`; documentación en `docs/brand-guidelines.md` y `docs/design-system.md`.
+- **CI completo** en `.github/workflows/ci.yml`: `quality` (`astro check`), `unit`, `integration` (build, `check-dist.mjs`, `test:blog-archive`, `test:blog-custody`), `e2e` con Playwright y axe, `sast` (gitleaks, semgrep, `npm audit`), `codeql` y `automerge-radar`; `main` protegido por un ruleset con los seis checks obligatorios.
+- **Formulario funcional**: `functions/api/contact.ts` y `src/lib/contact.ts` envían por Resend al correo corporativo, con validación, honeypot, límite por IP, CORS de mismo origen y respaldo explícito `503` sin clave; HSTS y CSP por cabecera en `public/_headers`.
+- **Blog con plantilla y custodia**: `docs/blog/radar-post-template.md`, `scripts/blog/validate-post.mjs` (`--new` y `--archive`), transformación idempotente del archivo con `scripts/blog/transform-archive.mjs`, publicación por pull request (`PUBLISH_MODE=pr`) y fusión automática de ediciones del radar; feed RSS en `/blog/rss.xml` en español con todos los posts publicados.
+- **Página 404** (`src/pages/404.astro`) y gate que exige `404.html` en `scripts/ci/check-dist.mjs`; paginación del blog a 12 entradas por página en `src/pages/blog/[...page].astro`; redirección 301 de `/orquestacion` a `/asistente-conversacional` en `public/_redirects`.
+- **Accesibilidad (WCAG 2.2 AA)**: `aria-label` en enlaces icon-only, `aria-hidden` en SVGs decorativos, `role="img"` y `aria-label` en SVGs informativos, orden secuencial de encabezados, enlace de salto, `focus-visible`, `autocomplete` y `aria-required` en el formulario, `role="status" aria-live="polite"`, landmarks semánticos y meta `theme-color`/`color-scheme`.
+- **Documentación del proyecto**: `arquitectura.md`, `roadmap.md` y `manual_usuario.md`, `DEPLOY.md` actualizado al estado vigente y archivo de instantáneas históricas en `docs/archive/`.
 
-### Performance
+### Changed
 
-- **Font preload**: patrón non-blocking con `media="print" onload="this.media='all'"` + `<noscript>` fallback
-- **Cache-Control headers**: creados `public/_headers` (Cloudflare Pages) y `vercel.json` (Vercel)
-  - Assets con hash: `max-age=31536000, immutable` (1 año)
-  - Imágenes: `max-age=2592000` (30 días)
-  - CSS/JS: `max-age=604800` (7 días)
-  - HTML: `max-age=300, must-revalidate` (5 min)
-- **Security headers**: X-Content-Type-Options nosniff, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy
-- **CSP actualizada**: añadido `preload-src` para compatibilidad con font preloading
+- **Astro 7** y dependencias actualizadas; gestor de paquetes npm (`npm ci`, `package-lock.json`).
+- **Editorial y negocio**: datos de experiencia del equipo, composición de agentes, precios de QA-FRAMEWORK en beta privada, tarifas de seguridad (499 € evaluación, 1.499 € auditoría avanzada, 3.999 €/mes gestión continua), licencia única de Saba Agent OS en 189 €, ahorros recalculados y redacción sin anglicismos ni erratas.
+- **Internacionalización**: conmutador ES/EN bidireccional en `src/layouts/Layout.astro` con `<html lang>` sincronizado; `/jose`, `/privacy`, `/terms` y `/cookies` servidos por defecto en español; cadenas de accesibilidad y mensajes del servidor localizados.
+- **SEO y datos estructurados**: nodo único `Organization` con `@id`, `contactPoint` y `sameAs`; descripciones meta únicas; `<lastmod>` para los posts en el sitemap; canonical y `robots.txt` con `www`; borradores excluidos del blog y del feed; `llms.txt` corregido.
+- **Cabeceras y rendimiento**: `public/_headers` con caché inmutable para assets con hash y fuentes autoalojadas, caché para imágenes, CSS/JS y HTML, y cabeceras de seguridad; precarga no bloqueante de fuentes y `preload-src` en la CSP.
+- **Documentación**: `README.md` a versión 0.1.0 con la tabla real de jobs de CI y enlaces a la documentación vigente; `CHANGELOG.md` con una sola sección `Unreleased`.
 
-### Best Practices
+### Fixed
 
-- **ContactForm**: interceptado submit con fetch/AJAX (API espera JSON, no form-encoded)
-- **ContactForm**: loading state, error handling, reset en éxito
-- **CSP preload-src** añadido para permitir preload de recursos de fonts
+- Entrega del formulario de contacto (antes simulaba éxito sin enviar nada) y protección contra abuso con límite por IP también en el código de la función.
+- Cierre del riesgo de inyección por escape de `<` en datos estructurados y de HTML crudo en el contenido del blog mediante `rehype-sanitize`.
+- Coherencia de la CSP de la etiqueta `meta` con la cabecera, evitando errores de consola por `frame-ancestors`.
+- Corrección de erratas, tipografía numérica española, títulos y formatos de ediciones del radar sin pérdida de URLs ni cifras; aviso «not a legal entity» retirado del pie y trasladado a Términos.
+- Corrección del campo `head.ref` en `automerge-radar` y del literal de la URL del RSS en `llms.txt`.
+
+### Removed
+
+- Carga de Google Fonts y dependencia de orígenes externos para tipografía.
+- Banner «Founding Partners Program», ficha de «Coder», nombre del modelo en `/team`, «Public GA» y «Managed Security €497/dev/año».
+- Código muerto: módulos `src/i18n/*.ts`, `src/components/Hero.astro`, `src/components/PricingCard.astro`, `pnpm-lock.yaml` y `pnpm-workspace.yaml`; las secciones correspondientes se retiraron de `docs/design-system.md`.
 
 ## [0.0.1] - 2026-05-07
 
