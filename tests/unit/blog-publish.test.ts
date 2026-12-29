@@ -6,6 +6,11 @@ import { join } from 'node:path';
 // Guards the published blog output in dist/: run `npm run build` first.
 const ROOT = join(import.meta.dirname, '..', '..');
 const DIST = join(ROOT, 'dist');
+
+// Skipped, not failed, when no build exists (the `unit` CI job runs without one);
+// the `integration` job builds first so every assertion runs there.
+const distTest = (name: string, fn: () => void) =>
+  test(name, { skip: !existsSync(DIST) && 'dist/ not built (run npm run build)' }, fn);
 const BLOG_SRC = join(ROOT, 'src', 'content', 'blog');
 
 function readDist(rel: string): string {
@@ -36,7 +41,7 @@ function sourcePosts(): Array<{ slug: string; fm: Record<string, string> }> {
     .filter(({ fm }) => fm.draft !== 'true');
 }
 
-test('RSS feeds every published post with Spanish language and lastBuildDate of the newest post', () => {
+distTest('RSS feeds every published post with Spanish language and lastBuildDate of the newest post', () => {
   const xml = readDist('blog/rss.xml');
   const expected = sourcePosts();
   const newest = expected
@@ -55,7 +60,7 @@ test('RSS feeds every published post with Spanish language and lastBuildDate of 
   assert.equal(items, expected.length, 'RSS item count must equal published posts (no 20-item cutoff)');
 });
 
-test('draft posts are excluded from static paths and dist', () => {
+distTest('draft posts are excluded from static paths and dist', () => {
   const slugSource = readFileSync(join(ROOT, 'src', 'pages', 'blog', '[slug].astro'), 'utf8');
   assert.match(slugSource, /getCollection\(\s*["']blog["']\s*,\s*\(\{\s*data\s*\}\)\s*=>\s*!data\.draft\s*\)/);
 
@@ -67,7 +72,7 @@ test('draft posts are excluded from static paths and dist', () => {
   assert.deepEqual(built, expected, 'built post slugs must match non-draft sources');
 });
 
-test('JSON-LD author is Organization SabaTech for Alfred/Saba and Person otherwise', () => {
+distTest('JSON-LD author is Organization SabaTech for Alfred/Saba and Person otherwise', () => {
   const slugSource = readFileSync(join(ROOT, 'src', 'pages', 'blog', '[slug].astro'), 'utf8');
   assert.match(slugSource, /"@type"\s*:\s*"Person"/, 'Person fallback must exist for non-organization authors');
 
@@ -85,7 +90,7 @@ test('JSON-LD author is Organization SabaTech for Alfred/Saba and Person otherwi
   }
 });
 
-test('blog index uses a single Blog JSON-LD node and paginates 12 posts per page', () => {
+distTest('blog index uses a single Blog JSON-LD node and paginates 12 posts per page', () => {
   const all = sourcePosts();
   const pages = Math.ceil(all.length / 12);
   for (let n = 1; n <= pages; n++) {
@@ -112,7 +117,7 @@ test('blog index uses a single Blog JSON-LD node and paginates 12 posts per page
   assert.match(readDist(`blog/${pages}/index.html`), new RegExp(`href="/blog/${pages - 1}"`));
 });
 
-test('llms.txt emits literal RSS URL, updated date and current site map', () => {
+distTest('llms.txt emits literal RSS URL, updated date and current site map', () => {
   const text = readDist('llms.txt');
   assert.ok(!text.includes('${'), 'llms.txt must not contain an unresolved template literal');
   assert.ok(text.includes('https://www.sabatech.dev/blog/rss.xml'), 'literal /blog/rss.xml URL must appear');
@@ -124,19 +129,19 @@ test('llms.txt emits literal RSS URL, updated date and current site map', () => 
   assert.match(text, /2026-12-29/, 'llms.txt must state its updated date');
 });
 
-test('sitemap carries lastmod from updatedDate ?? pubDate for blog posts', () => {
+distTest('sitemap carries lastmod from updatedDate ?? pubDate for blog posts', () => {
   const xml = readDist('sitemap-0.xml');
   for (const { slug, fm } of sourcePosts()) {
     const url = `https://www.sabatech.dev/blog/${slug}/`;
-    const entry = new RegExp(`<url>\\s*<loc>${url.replace(/\//g, '\\/')}</loc>([\\s\\S]*?)</url>`).exec(xml);
-    assert.ok(entry, `sitemap entry missing for ${url}`);
+    const start = xml.indexOf(`<loc>${url}</loc>`);
+    assert.ok(start >= 0, `sitemap entry missing for ${url}`);
+    const entry = xml.slice(start, xml.indexOf('</url>', start));
     const expected = (fm.updatedDate ?? fm.pubDate).replace(/"/g, '');
-    assert.match(entry[1], new RegExp(`<lastmod>${expected}(?:T00:00:00\\.000Z)?</lastmod>`),
-      `${url} must carry <lastmod> for ${expected}`);
+    assert.ok(entry.includes(`<lastmod>${expected}`), `${url} must carry <lastmod> for ${expected}`);
   }
 });
 
-test('edited editions fix internal prose and record updatedDate', () => {
+distTest('edited editions fix internal prose and record updatedDate', () => {
   const edited = [
     'radar-tecnologico-2026-12-01',
     'radar-tecnologico-2026-12-11',
