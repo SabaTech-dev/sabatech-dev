@@ -1,7 +1,8 @@
 ---
 title: "Radar Tecnológico: Jensen Huang dimite como CEO de Nvidia"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 13 de noviembre de 2026."
+description: "Jensen Huang deja Nvidia tras 33 años, Rust 1.100.0 estabiliza el tipo never y caen claude.ai, la API y Claude Code. 13 de noviembre."
 pubDate: "2026-11-13"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

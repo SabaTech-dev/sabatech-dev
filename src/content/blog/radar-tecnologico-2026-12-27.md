@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 27 de diciembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 27 de diciembre de 2026."
+title: "Radar Tecnológico: nuevos ataques de colisión contra SHA-512"
+description: "Un paper de IACR ataca SHA-512 reducido a 37-39 pasos, Asahi Linux envía los primeros DeviceTrees para M5 y dav1d 1.6.0 acelera AV1 un 40%."
 pubDate: "2026-12-27"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

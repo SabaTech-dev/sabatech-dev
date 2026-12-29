@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 27 de noviembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 27 de noviembre de 2026."
+title: "Radar Tecnológico: la IA reaviva el autoalojamiento"
+description: "«AI made self-hosting fun again» lidera HN con 1.011 puntos; Rust 1.100.0 y TypeScript 7.1 Beta avanzan y suben los precios de discos duros."
 pubDate: "2026-11-27"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

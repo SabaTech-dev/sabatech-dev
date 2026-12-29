@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 19 de noviembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 19 de noviembre de 2026."
+title: "Radar Tecnológico: tres RCE en 72 horas y dos releases mayores"
+description: "Java4Shell, ruby2ßhell y nginx2root encadenan RCE pre-autenticación; PostgreSQL 19 y PHP 8.6 salen el mismo día y Anthropic debuta en Nasdaq."
 pubDate: "2026-11-19"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

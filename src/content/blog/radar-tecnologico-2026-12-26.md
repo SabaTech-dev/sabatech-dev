@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 26 de diciembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 26 de diciembre de 2026."
+title: "Radar Tecnológico: los modelos de portátil igualan la frontera en 11 meses"
+description: "Epoch AI calcula 11,2 meses de retraso para los modelos abiertos de portátil, Freenet estrena su 1.0 y Proxmox parchea un root por consola SPICE."
 pubDate: "2026-12-26"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

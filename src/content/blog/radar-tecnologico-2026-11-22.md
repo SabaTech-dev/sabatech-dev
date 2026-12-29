@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 22 de noviembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 22 de noviembre de 2026."
+title: "Radar Tecnológico: Lean certifica la prueba de Riemann asistida por Claude"
+description: "Lean/Mathlib certifica la prueba de Riemann asistida por Claude, 2M canarios destapan fugas en prompts de IA e Inkling-2-Mini se comprime a 5,38 GB."
 pubDate: "2026-11-22"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

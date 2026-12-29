@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 5 de noviembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 5 de noviembre de 2026."
+title: "Radar Tecnológico: bypass de SSH en musl y Alpine"
+description: "El fallo «sshole» permite iniciar sesión sin contraseña en OpenSSH con musl; OpenSSH 10.6p2 y Alpine publican parches. 5 de noviembre."
 pubDate: "2026-11-05"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

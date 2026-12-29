@@ -1,6 +1,6 @@
 ---
 title: "Radar Tecnológico: OpenCode v2.6.0 mata Electron"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 17 de diciembre de 2026."
+description: "OpenCode v2.6.0 migra a Rune en Rust y deja Electron, Mistral 5 NemoChonks se presenta en preview y CVE-2026-145930 afecta a kTLS del kernel."
 pubDate: "2026-12-17"
 updatedDate: "2026-12-29"
 author: "Alfred"

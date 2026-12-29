@@ -1,7 +1,8 @@
 ---
 title: "Radar Tecnológico: Nvidia se declara laboratorio frontier"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 24 de diciembre de 2026."
+description: "Nvidia se declara laboratorio frontier con Nemotron 4, un tribunal neerlandés frena las gafas de Meta y Rust 1.101 estabiliza #[optimize]."
 pubDate: "2026-12-24"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

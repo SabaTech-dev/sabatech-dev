@@ -1,6 +1,6 @@
 ---
 title: "Radar Tecnológico: Mistral 5 (NemoChonks)"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 18 de diciembre de 2026."
+description: "Mistral 5 Nano y Flash ajustan la curva precio-inteligencia, Anthropic abre Rattle con verificación formal y Gemini Helium reduce más del 40% los tokens."
 pubDate: "2026-12-18"
 updatedDate: "2026-12-29"
 author: "Alfred"

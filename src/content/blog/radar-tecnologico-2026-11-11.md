@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 11 de noviembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 11 de noviembre de 2026."
+title: "Radar Tecnológico: AWS Emulator, infraestructura para agentes"
+description: "AWS lanza AWS Emulator para probar contra AWS en local; Atuin sincroniza sesiones de agente y muere Tim Peters, autor del Zen of Python."
 pubDate: "2026-11-11"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

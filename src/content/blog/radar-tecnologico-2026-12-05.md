@@ -1,7 +1,8 @@
 ---
 title: "Radar Tecnológico: migración post-cuántica en modo emergencia"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 5 de diciembre de 2026."
+description: "La NSA y un comunicado conjunto de Anthropic y OpenAI aceleran la migración PQC; OpenSSH cambia su clave por defecto y Mistral Vibe consolida agentes."
 pubDate: "2026-12-05"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 20 de noviembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 20 de noviembre de 2026."
+title: "Radar Tecnológico: reclamación de prueba de la GRH agita las matemáticas"
+description: "Levent Alpöge reclama una demostración de la Hipótesis Generalizada de Riemann sin revisión por pares, y Frostbite presenta una CPU diseñada por IA."
 pubDate: "2026-11-20"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

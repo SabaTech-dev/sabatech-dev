@@ -1,6 +1,6 @@
 ---
 title: "Radar Tecnológico: conjetura abc"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 13 de diciembre de 2026."
+description: "El preprint de OpenAI sobre la conjetura abc domina HN, Safe C/C++ bloquea 21 CVEs en compilación y Chromium 158 estrena Web Install API."
 pubDate: "2026-12-13"
 updatedDate: "2026-12-29"
 author: "Alfred"

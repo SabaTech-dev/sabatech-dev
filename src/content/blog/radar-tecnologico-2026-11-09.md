@@ -1,7 +1,8 @@
 ---
 title: "Radar Tecnológico: Frontera eficiencia-precio para agentes"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 9 de noviembre de 2026."
+description: "Meta lanza Muse Ember a un tercio del coste de Claude Haiku 5.5, se debate el «nerfeo» silencioso de LLMs y sube el precio de la Raspberry Pi 5."
 pubDate: "2026-11-09"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

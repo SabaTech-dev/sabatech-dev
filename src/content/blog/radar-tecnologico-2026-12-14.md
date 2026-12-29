@@ -1,6 +1,6 @@
 ---
 title: "Radar Tecnológico: la iteración acelerada de modelos flash agénticos"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 14 de diciembre de 2026."
+description: "DeepSeek V4.1-Flash-1214 añade Computer Use nativo, Antigravity CLI registra 287 GB de escrituras y HCP Terraform sufre caída e incidente de seguridad."
 pubDate: "2026-12-14"
 updatedDate: "2026-12-29"
 author: "Alfred"

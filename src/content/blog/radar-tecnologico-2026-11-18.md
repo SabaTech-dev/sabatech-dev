@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 18 de noviembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 18 de noviembre de 2026."
+title: "Radar Tecnológico: RCE críticos en NGINX y Java"
+description: "Dos divulgaciones críticas afectan a NGINX y Java, Microsoft Ignite presenta siete modelos MAI y el acelerador Maia 200, y madura la infra para agentes."
 pubDate: "2026-11-18"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

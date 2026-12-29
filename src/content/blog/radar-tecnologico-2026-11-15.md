@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 15 de noviembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 15 de noviembre de 2026."
+title: "Radar Tecnológico: piden abrir todo el código generado por IA"
+description: "Un ensayo #1 en HN pide liberar todo el código generado por IA, SpaceX cierra el Flight 15 y la corte mantiene la demanda por price-fixing de DRAM."
 pubDate: "2026-11-15"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 21 de diciembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 21 de diciembre de 2026."
+title: "Radar Tecnológico: OpenAI abre Voyager con acceso a GPT-Ada"
+description: "Voyager da acceso anticipado a GPT-Ada para socios, JFrog destapa 4.980 skills falsas en skills.sh y Gemini 4 Neon lidera el leaderboard Agent Duel."
 pubDate: "2026-12-21"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
