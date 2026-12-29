@@ -238,3 +238,12 @@ distTest("ContactForm exposes alert/status role, field ARIA and slate-400 placeh
   assert.ok(!html.includes("placeholder-slate-500"), "placeholder contrast token updated");
   assert.equal((html.match(/placeholder-slate-400/g) ?? []).length, 3);
 });
+
+test("repository is licensed under PolyForm Noncommercial 1.0.0 and the footer says so", () => {
+  const license = readFileSync(join(process.cwd(), "LICENSE"), "utf8");
+  assert.match(license, /^# PolyForm Noncommercial License 1\.0\.0/);
+  assert.match(license, /## Noncommercial Purposes/);
+  const layout = readFileSync(join(process.cwd(), "src", "layouts", "Layout.astro"), "utf8");
+  assert.ok(layout.includes("PolyForm Noncommercial 1.0.0"));
+  assert.ok(!/rights reserved|derechos reservados/i.test(layout), "no all-rights-reserved notice left");
+});

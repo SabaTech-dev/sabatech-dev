@@ -7,7 +7,8 @@ y este proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/spec/
 
 ## [Unreleased]
 
-Nada nuevo.
+### Added
+- Licencia del repositorio: PolyForm Noncommercial 1.0.0 (`LICENSE`), reflejada en el README y en el pie del sitio.
 
 ## [0.1.0] - 2026-12-29
 
