@@ -85,7 +85,19 @@ if [ "$EN_BACKFILL" != "1" ]; then
   # Escapar comillas y barras para no romper el escalar YAML del frontmatter (audit L6)
   TITLE="${TITLE//\\/\\\\}"
   TITLE="${TITLE//\"/\\\"}"
+  DESC_ES="$(derive_description "$SRC")"
+  [ -z "$DESC_ES" ] && { echo "ERROR: sin párrafo de entrada del que derivar la descripción" >&2; exit 3; }
 fi
+
+# Descripción: primera frase del párrafo de entrada del informe (≤ 160 caracteres).
+# El guard de títulos rechaza la descripción boilerplate, así que cada edición lleva la suya.
+derive_description() {
+  awk 'NF && $0 !~ /^#/ && $0 !~ /^[-*>|]/ && $0 !~ /^\*/ { print; exit }' "$1" \
+    | sed -E 's/^[[:space:]]+//; s/\*\*//g; s/\[([^]]+)\]\([^)]*\)/\1/g; s/[[:space:]]+$//' \
+    | awk '{ if (match($0, /[.!?] /)) print substr($0, 1, RSTART); else print $0 }' \
+    | awk '{ if (length($0) > 160) { s = substr($0, 1, 157); sub(/[[:space:]]*[^[:space:]]*$/, "", s); print s "…" } else print $0 }'
+}
+yaml_escape() { local v="$1"; v="${v//\\/\\\\}"; v="${v//\"/\\\"}"; printf '%s' "$v"; }
 
 EN_PENDING=0
 if [ -f "$EN_SRC" ]; then
@@ -98,6 +110,8 @@ if [ -f "$EN_SRC" ]; then
   fi
   EN_TITLE="${EN_TITLE//\\/\\\\}"
   EN_TITLE="${EN_TITLE//\"/\\\"}"
+  DESC_EN="$(derive_description "$EN_SRC")"
+  [ -z "$DESC_EN" ] && { echo "ERROR: sin párrafo de entrada del que derivar la descripción inglesa" >&2; exit 3; }
 else
   EN_PENDING=1
   echo "ENGLISH_PENDING: English edition pending for $DATE"
@@ -157,7 +171,7 @@ if [ "$EN_BACKFILL" != "1" ]; then
   cat > "$POST_TMP" <<HDR
 ---
 title: "$TITLE"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del $FECHA_ES."
+description: "$(yaml_escape "$DESC_ES")"
 pubDate: "$DATE"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
@@ -172,7 +186,7 @@ if [ "$EN_PENDING" = "0" ]; then
   cat > "$POST_EN_TMP" <<HDR
 ---
 title: "$EN_TITLE"
-description: "Daily SabaTech Tech Radar: the developments that matter in languages, AI, security, infrastructure and frameworks, with verified sources. Edition of $DATE_EN."
+description: "$(yaml_escape "$DESC_EN")"
 pubDate: "$DATE"
 lang: "en"
 author: "Alfred"

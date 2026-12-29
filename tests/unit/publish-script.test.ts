@@ -9,11 +9,11 @@ const ROOT = join(import.meta.dirname, '..', '..');
 const SCRIPT = join(ROOT, 'scripts', 'publish-daily-radar.sh');
 const VALIDATOR = join(ROOT, 'scripts', 'blog', 'validate-post.mjs');
 const TMP_ROOT = existsSync('/tmp/opencode') ? '/tmp/opencode' : tmpdir();
-const DATE = '2026-12-30';
+const DATE = '2027-01-15';
 const SLUG = `radar-tecnologico-${DATE}`;
 
 const ES_REPORT = `---
-date: 2026-12-30
+date: 2027-01-15
 ---
 # Radar Tecnológico — 30 de diciembre de 2026
 
@@ -39,7 +39,7 @@ Rust 1.95 reduce los tiempos de compilación incremental en un 30 %.
 `;
 
 const EN_REPORT = `---
-date: 2026-12-30
+date: 2027-01-15
 ---
 # Tech Radar — December 30, 2026
 
@@ -91,7 +91,7 @@ test('PUBLISH_DRY_RUN builds and validates both ES and EN posts when the English
     writeFileSync(join(dir, `${DATE}.en.md`), EN_REPORT);
     const r = runDryRun(dir);
     assert.equal(r.status, 0, `dry run failed:\n${r.stdout}\n${r.stderr}`);
-    assert.match(r.stdout, /SOURCE: .*2026-12-30\.md/);
+    assert.match(r.stdout, /SOURCE: .*2027-01-15\.md/);
     assert.match(r.stdout, /DRY_RUN/);
     const paths = [...r.stdout.matchAll(/POST_WRITTEN:\s*(\S+)/g)].map((m) => m[1]);
     assert.equal(paths.length, 2, `expected 2 built posts:\n${r.stdout}`);
