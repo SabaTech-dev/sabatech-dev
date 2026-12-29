@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 29 de noviembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 29 de noviembre de 2026."
+title: "Radar Tecnológico: Antigravity CLI multiplica por cuatro el consumo de cuota"
+description: "Un issue revela que Antigravity CLI 1.5.17 consume 4× cuota Gemini por token en modo ACP; crece la verificación formal y aparece TrojanMaxxing."
 pubDate: "2026-11-29"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

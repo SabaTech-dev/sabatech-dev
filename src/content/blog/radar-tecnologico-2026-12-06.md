@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 6 de diciembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 6 de diciembre de 2026."
+title: "Radar Tecnológico: consultar logs con SQL lidera la memoria de agentes"
+description: "Dejar que el agente consulte sus logs con SQL alcanza SOTA en memoria, HyMath abre la investigación matemática y OpenSSH añade ML-DSA-87 compuesto."
 pubDate: "2026-12-06"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

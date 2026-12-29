@@ -1,7 +1,8 @@
 ---
 title: "Radar Tecnológico: Rust 1.95 acelera los builds"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 30 de diciembre de 2026."
+description: "La agenda del día la marca un lanzamiento de compilador y un parche de seguridad: Rust 1.95 acelera los builds."
 pubDate: "2026-12-30"
+updatedDate: "2026-12-30"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

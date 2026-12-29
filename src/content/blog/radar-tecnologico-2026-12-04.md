@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 4 de diciembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 4 de diciembre de 2026."
+title: "Radar Tecnológico: Chrome fija fecha límite para claves ECDSA P-256"
+description: "Chrome fija el 15 de marzo de 2027 para dejar de confiar en ECDSA P-256, Rex sale de beta como top del día y Thunderbird se constituye en corporación."
 pubDate: "2026-12-04"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

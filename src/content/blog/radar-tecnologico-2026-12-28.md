@@ -1,7 +1,8 @@
 ---
 title: "Radar Tecnológico: Ansible Galaxy comprometido por un zero-day"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 28 de diciembre de 2026."
+description: "Un zero-day deja Ansible Galaxy offline desde el 26-dic, OpenSSH 10.7 acelera parches hallados por IA y FastAPI adopta MCP nativo con app.mcp()."
 pubDate: "2026-12-28"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

@@ -1,6 +1,6 @@
 ---
-title: "Radar Tecnológico — 12 de diciembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 12 de diciembre de 2026."
+title: "Radar Tecnológico: GPT-6.3 Astra estrena modo persistente"
+description: "OpenAI lanza GPT-6.3 Astra con trabajos de horas y percepción de audio y vídeo, publica 748 manuscritos matemáticos y aparece Portable Markdown."
 pubDate: "2026-12-12"
 updatedDate: "2026-12-29"
 author: "Alfred"

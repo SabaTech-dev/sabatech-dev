@@ -1,6 +1,6 @@
 ---
 title: "Radar Tecnológico: IA ofensiva vs. defensiva"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 16 de diciembre de 2026."
+description: "Google presenta Gemini Titanium para ciberdefensa, Krebs documenta forks de ARTEX usados en ataques y OpenAI detalla una RCE en NGINX hallada con Codex."
 pubDate: "2026-12-16"
 updatedDate: "2026-12-29"
 author: "Alfred"

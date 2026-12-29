@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 3 de diciembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 3 de diciembre de 2026."
+title: "Radar Tecnológico: el post-cuántico adelanta su calendario a 2027"
+description: "Tras el aviso de la NSA, Cloudflare adelanta a 2027 su deadline PQC y Tailscale activa handshakes híbridos; se lanzan Prelude 9B y MiniMax M4."
 pubDate: "2026-12-03"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

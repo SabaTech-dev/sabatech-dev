@@ -1,7 +1,8 @@
 ---
 title: "Radar Tecnológico: Infraestructura \"built for agents\""
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 24 de noviembre de 2026."
+description: "Gnomon, Mason y Songe adaptan bases de datos y entrenamiento a agentes; Stalwart 1.2.0 sustituye Exchange y Ladybird publica builds alpha."
 pubDate: "2026-11-24"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

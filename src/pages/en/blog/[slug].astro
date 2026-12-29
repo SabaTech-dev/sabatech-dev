@@ -1,0 +1,150 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import Section from "../../../components/Section.astro";
+import Container from "../../../components/Container.astro";
+import Badge from "../../../components/Badge.astro";
+import "../../../styles/blog-post.css";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const enPosts = await getCollection("blog", ({ data, id }) => !data.draft && id.startsWith("en/"));
+  const esSlugs = new Set(
+    (await getCollection("blog", ({ data, id }) => !data.draft && !id.startsWith("en/")))
+      .map((post) => post.id),
+  );
+  return enPosts.map((post) => ({
+    params: { slug: post.id.replace(/^en\//, "") },
+    props: { post, hasEs: esSlugs.has(post.id.replace(/^en\//, "")) },
+  }));
+}
+
+const { post, hasEs } = Astro.props;
+const { Content, headings } = await render(post);
+const toc = (headings ?? []).filter((h: { depth: number }) => h.depth === 2);
+
+function getReadingTime(body: string) {
+  const words = body.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
+}
+const readingTime = getReadingTime(post.body ?? "");
+
+const slug = post.id.replace(/^en\//, "");
+const esUrl = `https://www.sabatech.dev/blog/${slug}/`;
+const enUrl = `https://www.sabatech.dev/en/blog/${slug}/`;
+const hreflang = [
+  ...(hasEs ? [{ lang: "es", href: esUrl }] : []),
+  { lang: "en", href: enUrl },
+  { lang: "x-default", href: hasEs ? esUrl : enUrl },
+];
+
+const blogPostingJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  ...(post.data.updatedDate ? { dateModified: post.data.updatedDate.toISOString() } : {}),
+  author: post.data.author === "Alfred" || post.data.author === "Saba"
+    ? { "@type": "Organization", name: "SabaTech", url: "https://www.sabatech.dev" }
+    : { "@type": "Person", name: post.data.author },
+  publisher: {
+    "@type": "Organization",
+    name: "SabaTech",
+    logo: { "@type": "ImageObject", url: "https://www.sabatech.dev/og-image.png" },
+  },
+  mainEntityOfPage: { "@type": "WebPage", "@id": enUrl },
+  url: enUrl,
+  image: post.data.image
+    ? post.data.image.startsWith("http") ? post.data.image : `https://www.sabatech.dev${post.data.image}`
+    : "https://www.sabatech.dev/og-image.png",
+  keywords: post.data.tags.join(", "),
+  inLanguage: "en",
+};
+
+function formatDate(date: Date) {
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+
+const shareUrl = encodeURIComponent(enUrl.replace(/\/$/, ""));
+const shareTitle = encodeURIComponent(post.data.title);
+---
+
+<Layout title={`${post.data.title} — SabaTech Blog`} description={post.data.description} ogType="article" jsonLd={blogPostingJsonLd} defaultLang="en" hreflang={hreflang} counterpartUrl={hasEs ? `/blog/${slug}/` : undefined} rssUrl="/en/blog/rss.xml">
+  <Section variant="dark" padding="lg">
+    <Container>
+      <article class="max-w-5xl mx-auto">
+        <header class="mb-12 max-w-3xl">
+          <div class="blog-meta mb-4">
+            <time datetime={post.data.pubDate.toISOString()}>
+              {formatDate(post.data.pubDate)}
+            </time>
+            <span class="blog-meta__dot" aria-hidden="true">·</span>
+            <span><span data-i18n="common.by">By</span> {post.data.author}</span>
+            <span class="blog-meta__dot" aria-hidden="true">·</span>
+            <span>{readingTime} min read</span>
+          </div>
+          <h1 class="text-3xl md:text-5xl font-extrabold text-slate-50 mb-4 leading-tight">
+            {post.data.title}
+          </h1>
+          <p class="text-xl text-slate-400 mb-6">{post.data.description}</p>
+          <div class="flex flex-wrap gap-2 mb-6">
+            {post.data.tags.map((tag: string) => (
+              <Badge variant="primary" size="sm">{tag}</Badge>
+            ))}
+          </div>
+        </header>
+
+        <div class="blog-layout">
+          <div class="radar-article">
+            <Content />
+          </div>
+          {toc.length > 1 && (
+            <aside class="blog-toc" aria-label="Table of contents">
+              <p class="blog-toc__title">In this edition</p>
+              <nav>
+                <ul>
+                  {toc.map((h: { slug: string; text: string }) => (
+                    <li><a href={`#${h.slug}`}>{h.text}</a></li>
+                  ))}
+                </ul>
+              </nav>
+            </aside>
+          )}
+        </div>
+
+        <footer class="mt-12 pt-8 border-t border-slate-700">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <a href="/en/blog" class="text-teal-brand hover:text-teal-hover transition-colors flex items-center gap-2">
+              <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              </svg>
+              <span data-i18n="common.backBlog">Back to Blog</span>
+            </a>
+            <div class="flex gap-3">
+              <a
+                href={`https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareTitle}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 text-sm bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg border border-slate-700 transition-colors"
+              >
+                <span data-i18n="common.shareX">Share on X</span>
+              </a>
+              <a
+                href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 text-sm bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg border border-slate-700 transition-colors"
+              >
+                <span data-i18n="common.shareLinkedIn">Share on LinkedIn</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </article>
+    </Container>
+  </Section>
+</Layout>

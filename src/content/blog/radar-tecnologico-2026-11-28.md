@@ -1,7 +1,8 @@
 ---
 title: "Radar Tecnológico: Heretic se archiva: \"Farewell\""
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 28 de noviembre de 2026."
+description: "Heretic se archiva sin sucesor, Donald Knuth suspende los error bounties por avalancha de reportes IA y aparecen GGUF maliciosos con 2.400 descargas."
 pubDate: "2026-11-28"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

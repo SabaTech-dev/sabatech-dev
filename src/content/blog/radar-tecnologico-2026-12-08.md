@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 8 de diciembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 8 de diciembre de 2026."
+title: "Radar Tecnológico: brecha en la CI de HashiCorp y claves de firma"
+description: "HashiCorp detecta acceso malicioso en su CI (HCSEC-2026-64) con presunta sustracción de claves; Google lanza Nano Banana 3 y Copilot Fusion baja costes."
 pubDate: "2026-12-08"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

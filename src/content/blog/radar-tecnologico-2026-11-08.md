@@ -1,7 +1,8 @@
 ---
 title: "Radar Tecnológico: tres señales fuertes"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 8 de noviembre de 2026."
+description: "Goldman Sachs retira Claude Code, una auditoría expone contraseñas en 1.122 repos públicos y llama-modchip afirma correr DeepSeek-V4-Flash sin GPU."
 pubDate: "2026-11-08"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

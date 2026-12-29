@@ -2,8 +2,8 @@
 // validate-post.mjs — Validates radar blog posts against docs/blog/radar-post-template.md.
 //
 // Usage:
-//   node scripts/blog/validate-post.mjs --new <post.md>      # strict, for new posts
-//   node scripts/blog/validate-post.mjs --archive <post.md>  # historical editions
+//   node scripts/blog/validate-post.mjs --new [--lang en|--lang=en] <post.md>      # strict, for new posts
+//   node scripts/blog/validate-post.mjs --archive [--lang en|--lang=en] <post.md>  # historical editions
 //
 // Exit codes: 0 valid · 1 validation errors · 2 usage/read error.
 // Pure functions are exported so tests can import them without the CLI.
@@ -56,6 +56,22 @@ const STRICT_INTERNAL_METADATA_PATTERNS = [
   { re: /Fuentes\s*\(\s*\d{1,2}:\d{2}/i, label: 'hora de captura en "Fuentes (HH:MM"' },
   { re: /Nota interna/i, label: 'Nota interna' },
 ];
+
+// English editorial markers (docs/blog/radar-post-template.md, English edition).
+const EN_INTERNAL_METADATA_PATTERNS = [
+  { re: /Execution\s*:/i, label: 'line "Execution:"' },
+  { re: /Cut-off time\s*:/i, label: 'line "Cut-off time:"' },
+  {
+    re: /\bcron\s+(?:\d{1,2}:\d{2}|\bjob\b|\bschedule\b|\bat\b|\bdaily\b|\bruns?\b)|\b(?:via|by|through)\s+cron\b/i,
+    label: 'cron (internal capture)',
+  },
+  { re: /Internal note\b/i, label: 'Internal note' },
+  { re: /Note to self\b/i, label: 'Note to self' },
+];
+const EN_TLDR_RE = /^##\s+TL;DR\b/;
+const EN_CLOSING_RE = /^##\s+What to watch tomorrow\b/i;
+const EN_WHY_RE = /^\s*>\s*\*\*Why it matters:\*\*\s+\S/i;
+const EN_NON_STORY_RE = /^##\s+(?:What to watch tomorrow|Qué vigilar|Quick signals|Señales rápidas)\b/i;
 
 function lineLength(text) {
   return text.length;
@@ -137,9 +153,9 @@ function hasRawHtml(line) {
 }
 
 /** Splits body into TL;DR heading line + its list items (list ends at next heading or prose paragraph). */
-function extractTldr(body) {
+function extractTldr(body, tldrRe = /^##\s+TL;DR\b/) {
   const lines = body.split(/\r?\n/);
-  const headingIdx = lines.findIndex((l) => /^##\s+TL;DR\b/.test(l));
+  const headingIdx = lines.findIndex((l) => tldrRe.test(l));
   if (headingIdx === -1) return null;
   const items = [];
   let i = headingIdx + 1;
@@ -161,11 +177,12 @@ function extractTldr(body) {
 /**
  * Validates a radar post.
  * @param {string} text full file contents (frontmatter + body)
- * @param {{ mode: 'new' | 'archive' }} opts mode `new` = strict, `archive` = historical editions
+ * @param {{ mode: 'new' | 'archive', lang?: 'es' | 'en' }} opts mode `new` = strict, `archive` = historical editions
  * @returns {{ ok: boolean, errors: Array<{rule:string,line:number,message:string}>, warnings: Array }}
  */
-export function validatePost(text, { mode }) {
+export function validatePost(text, { mode, lang = 'es' }) {
   const strict = mode === 'new';
+  const isEn = lang === 'en';
   const errors = [];
   const warnings = [];
   const add = (rule, line, message) => errors.push({ rule, line, message });
@@ -193,9 +210,11 @@ export function validatePost(text, { mode }) {
 
   const { body, offset } = bodyAndOffset(text);
   const lines = body.split(/\r?\n/);
-  const metadataPatterns = strict
-    ? [...INTERNAL_METADATA_PATTERNS, ...STRICT_INTERNAL_METADATA_PATTERNS]
-    : INTERNAL_METADATA_PATTERNS;
+  const metadataPatterns = [
+    ...INTERNAL_METADATA_PATTERNS,
+    ...(isEn ? EN_INTERNAL_METADATA_PATTERNS : []),
+    ...(strict ? STRICT_INTERNAL_METADATA_PATTERNS : []),
+  ];
 
   // R4/R5 headings + R10 metadata, line by line
   lines.forEach((line, i) => {
@@ -261,7 +280,7 @@ export function validatePost(text, { mode }) {
 
   // R7 TL;DR (strict only)
   if (strict) {
-    const tldr = extractTldr(body);
+    const tldr = extractTldr(body, isEn ? EN_TLDR_RE : /^##\s+TL;DR\b/);
     if (!tldr) {
       add('tldr', 1, 'falta la sección "## TL;DR"');
     } else {
@@ -276,11 +295,37 @@ export function validatePost(text, { mode }) {
       }
     }
 
-    // R8 closing: "Qué vigilar" section or italic signature line
-    const hasClosing = lines.some((l) => /^##\s+Qué vigilar/i.test(l));
+    // R8 closing: "Qué vigilar" / "What to watch tomorrow" or italic signature line
+    const hasClosing = lines.some((l) => (isEn ? EN_CLOSING_RE.test(l) : /^##\s+Qué vigilar/i.test(l)));
     const hasSignature = lines.some((l) => /^\*[^*]+\*\.?\s*$/.test(l) && /\]\(https?:\/\/|\bsabatech/i.test(l));
     if (!hasClosing && !hasSignature) {
-      add('closing', lines.length, 'falta el cierre ("## Qué vigilar…") o la firma con enlace interno');
+      add('closing', lines.length, isEn
+        ? 'missing the "## What to watch tomorrow" closing or the signature with an internal link'
+        : 'falta el cierre "## Qué vigilar mañana" o la firma con enlace interno');
+    }
+
+    // English template: every story section carries a "> **Why it matters:**" callout.
+    if (isEn) {
+      let seenTldr = false;
+      let inStory = false;
+      let hasCallout = false;
+      const closeStory = (line) => {
+        if (inStory && !hasCallout) {
+          add('why-it-matters', line, 'cada historia debe incluir "> **Why it matters:**"');
+        }
+        inStory = false;
+        hasCallout = false;
+      };
+      lines.forEach((line, i) => {
+        if (isHeading(line)) {
+          closeStory(globalLineOf(i, offset));
+          if (EN_TLDR_RE.test(line)) seenTldr = true;
+          else if (seenTldr && /^##\s/.test(line) && !EN_NON_STORY_RE.test(line)) inStory = true;
+          return;
+        }
+        if (inStory && EN_WHY_RE.test(line)) hasCallout = true;
+      });
+      closeStory(lines.length + offset);
     }
 
     // R9 walls: list items that are text walls (skip tables and quotes)
@@ -313,8 +358,8 @@ export function validatePost(text, { mode }) {
         if (inFencePara) return;
         if (isHeading(line)) {
           if (/^##\s/.test(line)) {
-            seenTldr = seenTldr || /^##\s+TL;DR\b/.test(line);
-            inClosing = /^##\s+Qué vigilar/i.test(line);
+            seenTldr = seenTldr || (!isEn && /^##\s+TL;DR\b/.test(line)) || (isEn && EN_TLDR_RE.test(line));
+            inClosing = /^##\s+Qué vigilar/i.test(line) || (isEn && EN_CLOSING_RE.test(line));
           }
           endParagraph();
           return;
@@ -405,9 +450,29 @@ export function validatePost(text, { mode }) {
 function main() {
   const args = process.argv.slice(2);
   const mode = args.includes('--new') ? 'new' : args.includes('--archive') ? 'archive' : null;
-  const files = args.filter((a) => !a.startsWith('--'));
+  const langEq = args.find((a) => a.startsWith('--lang='));
+  const langFlag = args.findIndex((a) => a === '--lang');
+  let lang = 'es';
+  if (langEq !== undefined) {
+    lang = langEq.slice('--lang='.length);
+  } else if (langFlag !== -1) {
+    lang = args[langFlag + 1] ?? '';
+  }
+  if (!['es', 'en'].includes(lang)) {
+    console.error('Uso: --lang es|en');
+    process.exit(2);
+  }
+  const knownFlags = new Set(['--new', '--archive', '--lang', `--lang=${lang}`]);
+  for (const arg of args) {
+    if (arg.startsWith('--') && !knownFlags.has(arg)) {
+      console.error(`Opción desconocida: ${arg}`);
+      process.exit(2);
+    }
+  }
+  const skip = new Set(['--new', '--archive', '--lang', langEq, langFlag !== -1 ? lang : '']);
+  const files = args.filter((a) => !skip.has(a));
   if (!mode || files.length === 0) {
-    console.error('Uso: validate-post.mjs --new|--archive <post.md> [mas posts...]');
+    console.error('Uso: validate-post.mjs --new|--archive [--lang en] <post.md> [mas posts...]');
     process.exit(2);
   }
   // Every file is validated: a run over the whole archive must fail if any
@@ -421,7 +486,7 @@ function main() {
       console.error(`ERROR: no se puede leer ${file}: ${err.message}`);
       process.exit(2);
     }
-    const result = validatePost(text, { mode });
+    const result = validatePost(text, { mode, lang });
     for (const e of result.errors) {
       console.log(`${file}:${e.line}: [${e.rule}] ${e.message}`);
     }

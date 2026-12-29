@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 25 de noviembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 25 de noviembre de 2026."
+title: "Radar Tecnológico: Google Research publica seis papers matemáticos de IA"
+description: "Cogentic genera seis papers matemáticos con Gemini 4 sin revisión por pares, 1Password detalla el compromiso de su GitHub y sale Ternary Bonsai 2.5."
 pubDate: "2026-11-25"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

@@ -1,7 +1,8 @@
 ---
 title: "Radar Tecnológico: Doble backdoor en la cadena de suministro"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 25 de diciembre de 2026."
+description: "Un backdoor en un portátil NixOS y otro en anacron desde 2025 preocupan a la comunidad; Ruby 4.1 llega en Navidad y Ladybird publica la alpha 2026.52."
 pubDate: "2026-12-25"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

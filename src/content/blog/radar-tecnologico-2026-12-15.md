@@ -1,6 +1,6 @@
 ---
 title: "Radar Tecnológico: OpenAI lanza Skydive"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 15 de diciembre de 2026."
+description: "Skydive lleva el computer-use a ChatGPT para macOS a más de 10× la velocidad previa; GPT-6.3 Astra genera vídeo por código y Go reporta CLs duplicadas."
 pubDate: "2026-12-15"
 updatedDate: "2026-12-29"
 author: "Alfred"

@@ -1,7 +1,8 @@
 ---
-title: "Radar Tecnológico — 21 de noviembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 21 de noviembre de 2026."
+title: "Radar Tecnológico: corrección del mercado tras el IPO de Anthropic"
+description: "La certificación en Lean de la prueba de Riemann convive con la caída de Anthropic tras su IPO, el CVE crítico de GPGME y C++26 cerrado de nuevo."
 pubDate: "2026-11-21"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---

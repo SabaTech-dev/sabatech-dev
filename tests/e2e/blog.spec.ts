@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const PAGE_SIZE = 12;
@@ -54,4 +54,49 @@ test('trailing slash /blog/ keeps working and points to the first page', async (
   await expect(page.locator('h1')).toHaveText('Blog');
   await expect(page.getByRole('link', { name: /Página siguiente/i })).toHaveAttribute('href', '/blog/2');
   await expect(page.locator(POST_LINK).first()).toHaveAttribute('href', /^\/blog\/radar-/);
+});
+
+test('language toggle navigates to the English counterpart and back', async ({ page, baseURL }) => {
+  await page.goto('/blog');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await page.locator('#lang-toggle').click();
+  await expect(page).toHaveURL(`${baseURL}/en/blog/`);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('h1')).toHaveText('Blog');
+  await page.locator('#lang-toggle').click();
+  await expect(page).toHaveURL(`${baseURL}/blog/`);
+});
+
+test('language toggle navigates between translated post editions', async ({ page, baseURL }) => {
+  const enDir = join(process.cwd(), 'src/content/blog/en');
+  const withEn = existsSync(enDir)
+    ? readdirSync(enDir).filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, ''))
+        .find((slug) => existsSync(join(process.cwd(), 'src/content/blog', `${slug}.md`)))
+    : undefined;
+  test.skip(!withEn, 'no translated post counterpart exists yet');
+
+  await page.goto(`/blog/${withEn}`);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await page.locator('#lang-toggle').click();
+  await expect(page).toHaveURL(new RegExp(`/en/blog/${withEn}/?$`));
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('h1')).not.toHaveText('');
+  await page.locator('#lang-toggle').click();
+  await expect(page).toHaveURL(`${baseURL}/blog/${withEn}/`);
+});
+
+test('language toggle switches interface only when a post has no English counterpart', async ({ page }) => {
+  const esSlugs = readdirSync(join(process.cwd(), 'src/content/blog'))
+    .filter((f) => f.endsWith('.md'))
+    .map((f) => f.replace(/\.md$/, ''));
+  const enDir = join(process.cwd(), 'src/content/blog/en');
+  const enSlugs = existsSync(enDir) ? readdirSync(enDir).map((f) => f.replace(/\.md$/, '')) : [];
+  const withoutEn = esSlugs.find((s) => !enSlugs.includes(s));
+  test.skip(!withoutEn, 'all posts have an English counterpart');
+
+  await page.goto(`/blog/${withoutEn}`);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await page.locator('#lang-toggle').click();
+  await expect(page).toHaveURL(new RegExp(`/blog/${withoutEn}/?$`));
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });

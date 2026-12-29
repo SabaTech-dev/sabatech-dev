@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
-# publish-daily-radar.sh — Convierte el Tech Radar diario en post del blog sabatech.dev
-# y lo publica.
+# publish-daily-radar.sh — Convierte el Tech Radar diario en posts ES/EN del blog
+# sabatech.dev y los publica.
 #
-# Comportamiento POR DEFECTO (PUBLISH_MODE=pr): genera y valida el post, crea la
+# Comportamiento POR DEFECTO (PUBLISH_MODE=pr): genera y valida los posts, crea la
 # rama radar/<fecha> en un worktree efímero, la sube y abre un pull request con gh
 # (el job automerge-radar del CI la fusiona sola si cumple las condiciones).
 # PUBLISH_MODE=direct — comportamiento anterior (commit y push directos a main)
 # para quien lo pida expresamente.
+# PUBLISH_DRY_RUN=1 — construye y valida los posts en un directorio temporal sin
+# git ni push, imprime sus rutas y termina.
 #
 # Uso: publish-daily-radar.sh [YYYY-MM-DD]
 # PUBLISH_REPO_DIR / PUBLISH_RADAR_DIR — sobrescriben los directorios por defecto
@@ -16,9 +18,10 @@
 set -euo pipefail
 
 PUBLISH_MODE="${PUBLISH_MODE:-pr}"
-REPO_DIR="${PUBLISH_REPO_DIR:-/srv/repos/sabatech.dev}"
+REPO_DIR="${PUBLISH_REPO_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 RADAR_DIR="${PUBLISH_RADAR_DIR:-/home/joker/.openclaw/workspace/reports/cron/tech-radar}"
 DATE="${1:-$(date +%F)}"
+DRY_RUN="${PUBLISH_DRY_RUN:-0}"
 
 # Resolver reporte: fecha pedida o la más reciente disponible (hasta 3 días atrás)
 SRC=""
@@ -35,98 +38,194 @@ echo "SOURCE: $SRC"
 
 SLUG="radar-tecnologico-$DATE"
 DEST="$REPO_DIR/src/content/blog/$SLUG.md"
+DEST_EN="$REPO_DIR/src/content/blog/en/$SLUG.md"
+EN_SRC="$RADAR_DIR/$DATE.en.md"
+EN_BACKFILL=0
+
+# Descripción: primera frase del párrafo de entrada del informe (≤ 160 caracteres).
+# El guard de títulos rechaza la descripción boilerplate, así que cada edición lleva la suya.
+derive_description() {
+  awk 'NR == 1 && $0 == "---" { fm = 1; next } fm && $0 == "---" { fm = 0; next } !fm && NF && $0 !~ /^#/ && $0 !~ /^[-*>|]/ && $0 !~ /^\*/ { print; exit }' "$1" \
+    | sed -E 's/^[[:space:]]+//; s/\*\*//g; s/\[([^]]+)\]\([^)]*\)/\1/g; s/[[:space:]]+$//' \
+    | awk '{ if (match($0, /[.!?] /)) print substr($0, 1, RSTART); else print $0 }' \
+    | awk '{ if (length($0) > 160) { s = substr($0, 1, 157); sub(/[[:space:]]*[^[:space:]]*$/, "", s); print s "…" } else print $0 }'
+}
+yaml_escape() { local v="$1"; v="${v//\\/\\\\}"; v="${v//\"/\\\"}"; printf '%s' "$v"; }
 if [ -f "$DEST" ]; then
-  echo "SKIP: $DEST ya existe"
-  exit 0
+  if [ ! -f "$DEST_EN" ] && [ -f "$EN_SRC" ]; then
+    EN_BACKFILL=1
+    echo "BACKFILL_EN: $DEST_EN"
+  elif [ -f "$DEST_EN" ] || [ ! -f "$EN_SRC" ]; then
+    echo "SKIP: $DEST ya existe"
+    exit 0
+  fi
 fi
 
-# Fecha en español
-day=$(echo "$DATE" | cut -d- -f3 | sed 's/^0//')
-mon=$(echo "$DATE" | cut -d- -f2)
-year=$(echo "$DATE" | cut -d- -f1)
-case $mon in
-  01) mes="enero" ;;
-  02) mes="febrero" ;;
-  03) mes="marzo" ;;
-  04) mes="abril" ;;
-  05) mes="mayo" ;;
-  06) mes="junio" ;;
-  07) mes="julio" ;;
-  08) mes="agosto" ;;
-  09) mes="septiembre" ;;
-  10) mes="octubre" ;;
-  11) mes="noviembre" ;;
-  12) mes="diciembre" ;;
-  *) mes="$mon" ;;
+DAY=$(echo "$DATE" | cut -d- -f3 | sed 's/^0//')
+MON=$(echo "$DATE" | cut -d- -f2)
+YEAR=$(echo "$DATE" | cut -d- -f1)
+case $MON in
+  01) MES_ES="enero";       MES_EN="January" ;;
+  02) MES_ES="febrero";     MES_EN="February" ;;
+  03) MES_ES="marzo";       MES_EN="March" ;;
+  04) MES_ES="abril";       MES_EN="April" ;;
+  05) MES_ES="mayo";        MES_EN="May" ;;
+  06) MES_ES="junio";       MES_EN="June" ;;
+  07) MES_ES="julio";       MES_EN="July" ;;
+  08) MES_ES="agosto";      MES_EN="August" ;;
+  09) MES_ES="septiembre";  MES_EN="September" ;;
+  10) MES_ES="octubre";     MES_EN="October" ;;
+  11) MES_ES="noviembre";   MES_EN="November" ;;
+  12) MES_ES="diciembre";   MES_EN="December" ;;
+  *)  MES_ES="$MON";        MES_EN="$MON" ;;
 esac
-FECHA_ES="$day de $mes de $year"
+FECHA_ES="$DAY de $MES_ES de $YEAR"
+DATE_EN="$MES_EN $DAY, $YEAR"
 
 # Título: la MISMA regla que el transformador (docs/blog/radar-post-template.md §5):
 # "Radar Tecnológico: <titular del día>" (primera entrada del bloque de titulares,
 # tope 72) o "Radar Tecnológico — <fecha>" si no hay titular o no cabe.
-TITLE="$(node "$REPO_DIR/scripts/blog/transform-archive.mjs" --title --pubdate "$DATE" "$SRC" 2>/dev/null)" || TITLE=""
-if [ -z "$TITLE" ]; then
-  echo "WARNING: sin titular derivable; título de solo fecha" >&2
-  TITLE="Radar Tecnológico — $FECHA_ES"
+# La edición inglesa aplica esa misma extracción a su informe y la prefija «Tech Radar:».
+if [ "$EN_BACKFILL" != "1" ]; then
+  TITLE="$(node "$REPO_DIR/scripts/blog/transform-archive.mjs" --title --pubdate "$DATE" "$SRC" 2>/dev/null)" || TITLE=""
+  if [ -z "$TITLE" ]; then
+    echo "WARNING: sin titular derivable; título de solo fecha" >&2
+    TITLE="Radar Tecnológico — $FECHA_ES"
+  fi
+  # Escapar comillas y barras para no romper el escalar YAML del frontmatter (audit L6)
+  TITLE="${TITLE//\\/\\\\}"
+  TITLE="${TITLE//\"/\\\"}"
+  DESC_ES="$(derive_description "$SRC")"
+  [ -z "$DESC_ES" ] && { echo "ERROR: sin párrafo de entrada del que derivar la descripción" >&2; exit 3; }
 fi
-# Escapar comillas y barras para no romper el escalar YAML del frontmatter (audit L6)
-TITLE="${TITLE//\\/\\\\}"
-TITLE="${TITLE//\"/\\\"}"
+
+
+EN_PENDING=0
+if [ -f "$EN_SRC" ]; then
+  EN_TITLE_RAW="$(node "$REPO_DIR/scripts/blog/transform-archive.mjs" --title --pubdate "$DATE" "$EN_SRC" 2>/dev/null)" || EN_TITLE_RAW=""
+  EN_HEADLINE="${EN_TITLE_RAW#Radar Tecnológico: }"
+  if [ "$EN_HEADLINE" = "$EN_TITLE_RAW" ] || [ -z "$EN_HEADLINE" ]; then
+    EN_TITLE="Tech Radar — $DATE_EN"
+  else
+    EN_TITLE="Tech Radar: $EN_HEADLINE"
+  fi
+  EN_TITLE="${EN_TITLE//\\/\\\\}"
+  EN_TITLE="${EN_TITLE//\"/\\\"}"
+  DESC_EN="$(derive_description "$EN_SRC")"
+  [ -z "$DESC_EN" ] && { echo "ERROR: sin párrafo de entrada del que derivar la descripción inglesa" >&2; exit 3; }
+else
+  EN_PENDING=1
+  echo "ENGLISH_PENDING: English edition pending for $DATE"
+fi
 
 # Cuerpo: quitar H1 original y todo lo que venga del footer interno
-BODY="$(awk '
-  NR==1 && /^---[ \t]*\r?$/ { en_fm=1; next }
-  en_fm { if (/^---[ \t]*\r?$/) en_fm=0; next }
-  /^# / && !visto_h1 { visto_h1=1; next }
-  /^## cita-check/ { exit }
-  /^📄 Reporte completo/ { exit }
-  { print }
-' "$SRC" | sed '/./,$!d' )"
+extract_body() {
+  awk '
+    NR==1 && /^---[ \t]*\r?$/ { en_fm=1; next }
+    en_fm { if (/^---[ \t]*\r?$/) en_fm=0; next }
+    /^# / && !visto_h1 { visto_h1=1; next }
+    /^## cita-check/ { exit }
+    /^📄 Reporte completo/ { exit }
+    { print }
+  ' "$1" | sed '/./,$!d'
+}
+BODY="$(extract_body "$SRC")"
+
+VALIDATOR="$REPO_DIR/scripts/blog/validate-post.mjs"
+validate_post() {
+  local file="$1"
+  shift
+  if [ -f "$VALIDATOR" ]; then
+    if ! VALIDATION="$(node "$VALIDATOR" --new "$@" "$file")"; then
+      echo "VALIDATION_FAILED: el post no cumple la plantilla (docs/blog/radar-post-template.md):"
+      printf '%s\n' "$VALIDATION"
+      exit 3
+    fi
+    echo "$VALIDATION"
+  else
+    echo "WARNING: validador no encontrado en $VALIDATOR (¿aún sin fusionar?); se continúa sin validar"
+  fi
+}
 
 # El post se genera en un temporal y se valida AHÍ; solo si pasa la validación
 # se mueve a su sitio (audit M4: sin post huérfano tras un fallo de validación).
-POST_TMP="$(mktemp)"
 WT=""
-cleanup() {
-  rm -f "$POST_TMP"
-  if [ -n "$WT" ] && git -C "$REPO_DIR" worktree list 2>/dev/null | grep -q "$WT"; then
-    git -C "$REPO_DIR" worktree remove --force "$WT" >/dev/null 2>&1 || true
-  fi
-}
-trap cleanup EXIT
+if [ "$DRY_RUN" = "1" ]; then
+  DRY_DIR="$(mktemp -d)"
+  mkdir -p "$DRY_DIR/src/content/blog/en"
+  POST_TMP="$DRY_DIR/src/content/blog/$SLUG.md"
+  POST_EN_TMP="$DRY_DIR/src/content/blog/en/$SLUG.md"
+  echo "DRY_RUN: $DRY_DIR"
+else
+  POST_TMP="$(mktemp)"
+  POST_EN_TMP="$(mktemp)"
+  cleanup() {
+    rm -f "$POST_TMP" "$POST_EN_TMP"
+    if [ -n "$WT" ] && git -C "$REPO_DIR" worktree list 2>/dev/null | grep -q "$WT"; then
+      git -C "$REPO_DIR" worktree remove --force "$WT" >/dev/null 2>&1 || true
+    fi
+  }
+  trap cleanup EXIT
+fi
 
-cat > "$POST_TMP" <<HDR
+if [ "$EN_BACKFILL" != "1" ]; then
+  cat > "$POST_TMP" <<HDR
 ---
 title: "$TITLE"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del $FECHA_ES."
+description: "$(yaml_escape "$DESC_ES")"
 pubDate: "$DATE"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 HDR
-printf '%s\n' "$BODY" >> "$POST_TMP"
-
-# Validación estricta (docs/blog/radar-post-template.md): si el post no cumple,
-# no se escribe nada en el repositorio y se sale con código 3 con los fallos.
-VALIDATOR="$REPO_DIR/scripts/blog/validate-post.mjs"
-if [ -f "$VALIDATOR" ]; then
-  if ! VALIDATION="$(node "$VALIDATOR" --new "$POST_TMP")"; then
-    echo "VALIDATION_FAILED: el post no cumple la plantilla (docs/blog/radar-post-template.md):"
-    printf '%s\n' "$VALIDATION"
-    exit 3
-  fi
-  echo "$VALIDATION"
-else
-  echo "WARNING: validador no encontrado en $VALIDATOR (¿aún sin fusionar?); se continúa sin validar"
+  printf '%s\n' "$BODY" >> "$POST_TMP"
+  validate_post "$POST_TMP"
 fi
 
-mv "$POST_TMP" "$DEST"
-echo "POST_WRITTEN: $DEST"
+if [ "$EN_PENDING" = "0" ]; then
+  EN_BODY="$(extract_body "$EN_SRC")"
+  cat > "$POST_EN_TMP" <<HDR
+---
+title: "$EN_TITLE"
+description: "$(yaml_escape "$DESC_EN")"
+pubDate: "$DATE"
+lang: "en"
+author: "Alfred"
+tags: ["radar-tecnologico", "news", "ai", "security", "languages", "infrastructure"]
+---
+HDR
+  printf '%s\n' "$EN_BODY" >> "$POST_EN_TMP"
+  validate_post "$POST_EN_TMP" --lang en
+else
+  rm -f "$POST_EN_TMP"
+fi
+
+if [ "$DRY_RUN" = "1" ]; then
+  if [ "$EN_BACKFILL" != "1" ]; then echo "POST_WRITTEN: $POST_TMP"; fi
+  if [ "$EN_PENDING" = "0" ]; then echo "POST_WRITTEN: $POST_EN_TMP"; fi
+  exit 0
+fi
+
+if [ "$EN_BACKFILL" != "1" ]; then
+  mv "$POST_TMP" "$DEST"
+  echo "POST_WRITTEN: $DEST"
+fi
+if [ "$EN_PENDING" = "0" ]; then
+  mkdir -p "$(dirname "$DEST_EN")"
+  mv "$POST_EN_TMP" "$DEST_EN"
+  echo "POST_WRITTEN: $DEST_EN"
+fi
+POST_EN_TMP=""
+
+PR_BODY="Post diario del Radar Tecnológico, validado con \`scripts/blog/validate-post.mjs --new\`. Plantilla: \`docs/blog/radar-post-template.md\`."
+if [ "$EN_PENDING" = "1" ]; then
+  PR_BODY="$PR_BODY"$'\n\n'"English edition pending."
+fi
 
 cd "$REPO_DIR"
 
 if [ "$PUBLISH_MODE" = "pr" ]; then
-  # Modo revisión (audit L8): el post vive en una rama radar/<fecha> creada en un
+  # Modo revisión (audit L8): los posts viven en una rama radar/<fecha> creada en un
   # WORKTREE EFÍMERO, sin cambiar la rama del checkout principal.
   BRANCH="radar/$DATE"
   WT="${REPO_DIR}-worktrees/radar-${DATE}"
@@ -138,9 +237,15 @@ if [ "$PUBLISH_MODE" = "pr" ]; then
   git worktree add "$WT" -b "$BRANCH" origin/main >/dev/null 2>&1 \
     || git worktree add "$WT" "$BRANCH" >/dev/null 2>&1 \
     || { echo "ERROR: no se pudo crear el worktree para $BRANCH"; exit 2; }
-  mkdir -p "$WT/src/content/blog"
-  mv "$DEST" "$WT/src/content/blog/$SLUG.md"
-  git -C "$WT" add "src/content/blog/$SLUG.md"
+  mkdir -p "$WT/src/content/blog/en"
+  if [ "$EN_BACKFILL" != "1" ]; then
+    mv "$DEST" "$WT/src/content/blog/$SLUG.md"
+    git -C "$WT" add "src/content/blog/$SLUG.md"
+  fi
+  if [ "$EN_PENDING" = "0" ]; then
+    mv "$DEST_EN" "$WT/src/content/blog/en/$SLUG.md"
+    git -C "$WT" add "src/content/blog/en/$SLUG.md"
+  fi
   if git -C "$WT" diff --cached --quiet; then
     echo "SKIP: sin cambios que commitear"
     git worktree remove "$WT"
@@ -162,11 +267,11 @@ if [ "$PUBLISH_MODE" = "pr" ]; then
   else
     PR_URL="$(gh pr create --base main --head "$BRANCH" \
       --title "blog: radar tecnológico $DATE" \
-      --body "Post diario del Radar Tecnológico, validado con \`scripts/blog/validate-post.mjs --new\`. Plantilla: \`docs/blog/radar-post-template.md\`.")"
+      --body "$PR_BODY")"
     echo "PR_CREATED: $PR_URL"
   fi
-  # The branch is born from origin/main with a single validated post, so ask for
-  # the merge now: GitHub completes it once the required checks on `main` are green.
+  # The branch is born from origin/main with validated posts, so ask for the
+  # merge now: GitHub completes it once the required checks on `main` are green.
   if gh pr merge "$BRANCH" --auto --merge >/dev/null 2>&1; then
     echo "AUTOMERGE_ON: el pull request se fusionará cuando el CI esté en verde"
   else
@@ -183,7 +288,8 @@ git pull --rebase origin main >>/dev/null 2>&1 || {
   echo "ERROR: git pull --rebase origin main falló (¿conflicto?); rebase abortado, resuelve a mano y relanza"
   exit 5
 }
-git add "src/content/blog/$SLUG.md"
+if [ "$EN_BACKFILL" != "1" ]; then git add "src/content/blog/$SLUG.md"; fi
+if [ "$EN_PENDING" = "0" ]; then git add "src/content/blog/en/$SLUG.md"; fi
 if git diff --cached --quiet; then
   echo "SKIP: sin cambios que commitear"
   exit 0
