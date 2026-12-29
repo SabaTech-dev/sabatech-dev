@@ -129,7 +129,13 @@ export function createStaticServer(rootDir) {
         }
       }
     }
-    res.writeHead(404).end('Not found');
+    try {
+      const content = await readFile(join(root, '404.html'));
+      res.writeHead(404, { 'Content-Type': MIME_TYPES['.html'] });
+      res.end(content);
+    } catch {
+      res.writeHead(404).end('Not found');
+    }
   });
 }
 
@@ -203,6 +209,12 @@ export async function runChecks(distRoot) {
     await access(join(distRoot, '_headers'));
   } catch {
     failures.push('dist/_headers is missing (public/_headers was not copied)');
+  }
+
+  try {
+    await access(join(distRoot, '404.html'));
+  } catch {
+    failures.push('dist/404.html is missing (src/pages/404.astro was not built)');
   }
 
   return failures;

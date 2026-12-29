@@ -26,16 +26,8 @@ const jsonLd = {
     ],
   },
 };
----
 
-<Layout
-  title="LLM Auto-Train — SabaTech"
-  description="Automated LLM fine-tuning. Optimize your models with SabaTech's Auto-Train pipelines — from base model to production-ready in hours."
-  jsonLd={jsonLd}
->
-  <script>
-    const LANG_KEY = "sabatech-lang";
-    const translations = {
+const i18n: Record<"en" | "es", Record<string, string>> = {
       en: {
         "llm-autotrain.badge": "LLM Fine-Tuning",
         "llm-autotrain.hero.title1": "Saba",
@@ -83,47 +75,22 @@ const jsonLd = {
         "llm-autotrain.cta.title": "¿Listo para optimizar tus modelos?",
         "llm-autotrain.cta.desc": "Obtén una consulta gratuita sobre la configuración de un pipeline automatizado de fine-tuning para tu caso de uso.",
         "llm-autotrain.cta.cta1": "Empezar a Entrenar",
+        "llm-autotrain.metrics.faster": "67,4 %",
+        "llm-autotrain.metrics.throughput": "2,51 ×",
+        "llm-autotrain.metrics.baseline.latency": "18 438 ms",
+        "llm-autotrain.metrics.finetuned.latency": "6 000 ms",
+        "llm-autotrain.case.vram": "12 GB",
       },
-    };
+};
 
-    function getCurrentLang(): string {
-      return localStorage.getItem(LANG_KEY) || "en";
-    }
+---
 
-    function applyTranslations(lang: string): void {
-      const dict = (translations as Record<string, Record<string, string>>)[lang === "en" ? "en" : "es"] || translations.en;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (key && dict[key]) el.textContent = dict[key];
-      });
-      document.documentElement.lang = lang;
-    }
-
-    function updateToggleButton(lang: string): void {
-      const btn = document.getElementById("lang-toggle");
-      const btnMobile = document.getElementById("lang-toggle-mobile");
-      const label = lang === "en" ? "EN | ES" : "ES | EN";
-      if (btn) btn.textContent = label;
-      if (btnMobile) btnMobile.textContent = label;
-    }
-
-    function toggleLang(): void {
-      const current = getCurrentLang();
-      const next = current === "en" ? "es" : "en";
-      localStorage.setItem(LANG_KEY, next);
-      applyTranslations(next);
-      updateToggleButton(next);
-    }
-
-    const currentLang = getCurrentLang();
-    if (currentLang !== "en") {
-      applyTranslations(currentLang);
-      updateToggleButton(currentLang);
-    }
-
-    document.getElementById("lang-toggle")?.addEventListener("click", toggleLang);
-    document.getElementById("lang-toggle-mobile")?.addEventListener("click", toggleLang);
-  </script>
+<Layout
+  title="LLM Auto-Train — SabaTech"
+  description="Automated LLM fine-tuning. Optimize your models with SabaTech's Auto-Train pipelines — from base model to production-ready in hours."
+  jsonLd={jsonLd}
+>
+  <script id="i18n-page-translations" type="application/json" set:html={JSON.stringify(i18n)} />
 
   <!-- Hero -->
   <Section variant="gradient" padding="xl">
@@ -159,12 +126,12 @@ const jsonLd = {
     <!-- Summary metrics -->
     <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-16">
       <div class="text-center p-8 rounded-xl bg-slate-800/50 border border-slate-700">
-        <div class="text-5xl font-extrabold bg-clip-text text-transparent bg-saba-gradient mb-3">67.4%</div>
-        <p class="text-slate-300 font-semibold mb-2" data-i18n="">Faster Inference</p>
+        <div class="text-5xl font-extrabold bg-clip-text text-transparent bg-saba-gradient mb-3" data-i18n="llm-autotrain.metrics.faster">67.4%</div>
+        <p class="text-slate-300 font-semibold mb-2">Faster Inference</p>
         <p class="text-slate-400 text-sm">Latency reduction from baseline to fine-tuned</p>
       </div>
       <div class="text-center p-8 rounded-xl bg-slate-800/50 border border-slate-700">
-        <div class="text-5xl font-extrabold bg-clip-text text-transparent bg-saba-gradient mb-3">2.51x</div>
+        <div class="text-5xl font-extrabold bg-clip-text text-transparent bg-saba-gradient mb-3" data-i18n="llm-autotrain.metrics.throughput">2.51x</div>
         <p class="text-slate-300 font-semibold mb-2">Higher Throughput</p>
         <p class="text-slate-400 text-sm">Tokens per second improvement</p>
       </div>
@@ -185,7 +152,7 @@ const jsonLd = {
           <div class="space-y-4">
             <div class="flex justify-between items-center py-3 border-b border-slate-700/50">
               <span class="text-slate-400">Avg Latency</span>
-              <span class="text-2xl font-bold text-red-400">18,438ms</span>
+              <span class="text-2xl font-bold text-red-400" data-i18n="llm-autotrain.metrics.baseline.latency">18,438ms</span>
             </div>
             <div class="flex justify-between items-center py-3 border-b border-slate-700/50">
               <span class="text-slate-400">Throughput</span>
@@ -207,7 +174,7 @@ const jsonLd = {
           <div class="space-y-4">
             <div class="flex justify-between items-center py-3 border-b border-slate-700/50">
               <span class="text-slate-400">Avg Latency</span>
-              <span class="text-2xl font-bold text-code-green">6,000ms</span>
+              <span class="text-2xl font-bold text-code-green" data-i18n="llm-autotrain.metrics.finetuned.latency">6,000ms</span>
             </div>
             <div class="flex justify-between items-center py-3 border-b border-slate-700/50">
               <span class="text-slate-400">Throughput</span>
@@ -306,7 +273,7 @@ const jsonLd = {
               <div class="text-xs text-slate-400">Hours Training</div>
             </div>
             <div class="text-center p-4 rounded-lg bg-slate-800/50">
-              <div class="text-2xl font-bold text-teal-brand">12GB</div>
+              <div class="text-2xl font-bold text-teal-brand" data-i18n="llm-autotrain.case.vram">12GB</div>
               <div class="text-xs text-slate-400">VRAM Used</div>
             </div>
             <div class="text-center p-4 rounded-lg bg-slate-800/50">

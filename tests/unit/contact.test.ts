@@ -292,3 +292,47 @@ test("requests without CF-Connecting-IP are not rate limited", async () => {
 	);
 	assert.equal(res.status, 200);
 });
+
+test("validation, service and success messages follow the page language", async () => {
+	const esRes = await handleContactPost(
+		postRequest({ ...VALID_BODY, email: "not-an-email", lang: "es" }),
+		{},
+	);
+	assert.equal(esRes.status, 400);
+	assert.match((await esRes.json()).error, /formato del email/);
+
+	const enRes = await handleContactPost(
+		postRequest({ ...VALID_BODY, email: "not-an-email", lang: "en" }),
+		{},
+	);
+	assert.equal(enRes.status, 400);
+	assert.match((await enRes.json()).error, /valid email/i);
+
+	const enService = await handleContactPost(
+		postRequest({ ...VALID_BODY, lang: "en" }),
+		{},
+	);
+	assert.equal(enService.status, 503);
+	const serviceJson = await enService.json();
+	assert.equal(serviceJson.code, "email_not_configured");
+	assert.match(serviceJson.error, /email service/i);
+
+	const { impl } = fakeFetch(200, { id: "email-1" });
+	const enSuccess = await handleContactPost(
+		postRequest({ ...VALID_BODY, lang: "en" }),
+		envWithKey(),
+		impl,
+	);
+	assert.equal(enSuccess.status, 200);
+	const successJson = await enSuccess.json();
+	assert.equal(successJson.success, true);
+	assert.match(successJson.message, /Message received/i);
+
+	const esSuccess = await handleContactPost(
+		postRequest({ ...VALID_BODY, lang: "es" }),
+		envWithKey(),
+		impl,
+	);
+	assert.equal(esSuccess.status, 200);
+	assert.match((await esSuccess.json()).message, /Mensaje recibido/i);
+});
