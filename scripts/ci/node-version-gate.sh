@@ -8,8 +8,9 @@ RED='\033[0;31m'
 NC='\033[0m'
 
 echo "📦 Check 1: Node.js version"
-echo "Node version: $(node --version)"
-if node -e 'process.exit(process.versions.node.localeCompare("22.12.0", "en", { numeric: true }) < 0 ? 1 : 0)'; then
+NODE_VERSION=$(node --version)
+echo "Node version: $NODE_VERSION"
+if [ "$(printf '%s\n22.12.0\n' "${NODE_VERSION#v}" | sort -V | head -n1)" = "22.12.0" ]; then
     echo -e "${GREEN}✓ Node version compatible (>= 22.12.0)${NC}"
 else
     echo -e "${RED}✗ Node version incompatible (required: >= 22.12.0)${NC}"

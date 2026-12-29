@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 // Guards the business data and copy fixed in T3 against built HTML in dist/.
@@ -43,17 +43,19 @@ function translations(file: string): Record<"en" | "es", Record<string, string>>
 	return JSON.parse(match[1]);
 }
 
-// ponytail: /security renders static EN-grouped EUR prices without ES dictionary
-// entries; applying the ES dot-grouping rule keeps the locale guard meaningful
-// until /security gets localized prices.
-function spanishPriceView(file: string): string {
-	const parts = splitMarkup(file)!;
+// Negative copy guards both visible markup and EN/ES dictionary values (shown after language toggle).
+function negativeCopy(file: string, parts: { visible: string; scripts: string }): string {
 	const dict = translations(file);
-	const localized = parts.visible.replace(
-		/€(\d{1,3}(?:,\d{3})+)/g,
-		(_match, digits: string) => `${digits.replaceAll(",", ".")} €`,
-	);
-	return `${localized} ${Object.values(dict.es).join(" ")}`;
+	return [parts.visible, ...Object.values(dict.en), ...Object.values(dict.es)].join("\n");
+}
+
+function allHtmlFiles(dir: string): string[] {
+	return readdirSync(dir).flatMap((entry) => {
+		const path = join(dir, entry);
+		return statSync(path).isDirectory()
+			? allHtmlFiles(path)
+			: entry.endsWith(".html") ? [path] : [];
+	});
 }
 
 function metaDescription(file: string): string {
@@ -71,15 +73,16 @@ test("no Coder card and Reviewer present on / and /team", (t) => {
 		t.skip("dist not built yet (run npm run build)");
 		return;
 	}
-	for (const [name, parts] of [["/", home], ["/team", team]] as const) {
+	for (const [name, file, parts] of [["/", "index.html", home], ["/team", "team/index.html", team]] as const) {
+		const copy = negativeCopy(file, parts);
 		assert.ok(!parts.visible.includes("Coder"), `"Coder" still present on ${name}`);
 		assert.ok(!parts.scripts.includes("Coder"), `"Coder" still present in the dictionary of ${name}`);
 		assert.ok(!/data-i18n="[^"]*coder/.test(parts.visible), `coder i18n key still used on ${name}`);
 		assert.ok(parts.visible.includes("Reviewer"), `Reviewer card missing on ${name}`);
 		assert.ok(parts.visible.includes("OpenCode"), `OpenCode missing on ${name}`);
 		assert.ok(
-			!parts.visible.includes("6 specialized AI agents") &&
-			!parts.visible.includes("6 agentes de IA especializados"),
+			!copy.includes("6 specialized AI agents") &&
+			!copy.includes("6 agentes de IA especializados"),
 			`stale count of 6 agents on ${name}`,
 		);
 	}
@@ -138,8 +141,9 @@ test("pricing early access program, no Founding Partners or Public GA", (t) => {
 	}
 	assert.ok(pricing.visible.includes("Early access program pricing"), "EN early access title missing");
 	assert.ok(pricing.scripts.includes("Precios del programa de acceso anticipado"), "ES early access title missing");
+	const copy = negativeCopy("pricing/index.html", pricing);
 	for (const banned of ["Founding Partners", "Public GA", "€497", "€500", "€999", "/dev/year"]) {
-		assert.ok(!pricing.visible.includes(banned), `stale string "${banned}" on /pricing`);
+		assert.ok(!copy.includes(banned), `stale string "${banned}" on /pricing`);
 	}
 	assert.ok(qa.visible.includes("Early Access"), "/qa-framework must keep its Early Access CTA");
 });
@@ -165,11 +169,12 @@ test("security service names and prices match on /pricing and /security", (t) =>
 		for (const expected of ["Evaluación de seguridad", "Auditoría avanzada", "Seguridad gestionada"]) {
 			assert.ok(parts.scripts.includes(expected), `ES service "${expected}" missing in dictionary of ${file}`);
 		}
-		const spanish = spanishPriceView(file);
-		for (const expected of ["499", "1.499", "3.999"]) {
-			assert.ok(spanish.includes(expected), `ES price "${expected}" missing on ${file}`);
-		}
 	}
+	const esPrices = Object.values(translations("pricing/index.html").es).join(" ");
+	for (const expected of ["1.499", "3.999"]) {
+		assert.ok(esPrices.includes(expected), `ES price "${expected}" missing on /pricing`);
+	}
+	// /security has no Spanish price strings yet; a literal check needs a page change (out of scope).
 });
 
 test("no model name on /team and Spanish copy fixes on /team and /", (t) => {
@@ -179,7 +184,7 @@ test("no model name on /team and Spanish copy fixes on /team and /", (t) => {
 		t.skip("dist not built yet (run npm run build)");
 		return;
 	}
-	assert.ok(!/deepseek/i.test(team.visible), "model name still present on /team");
+	assert.ok(!/deepseek/i.test(negativeCopy("team/index.html", team)), "model name still present on /team");
 	assert.ok(
 		team.visible.includes("powered by AI models on our own infrastructure"),
 		"neutral infrastructure wording missing in /team markup",
@@ -203,8 +208,9 @@ test("no model name on /team and Spanish copy fixes on /team and /", (t) => {
 	]) {
 		assert.ok(!esText.includes(banned), `stale Spanish wording "${banned}" on /team`);
 	}
+	const teamCopy = negativeCopy("team/index.html", team);
 	for (const banned of ["enroutándolas", "Engagement con clientes", "cross-agente", "por delante de la curva"]) {
-		assert.ok(!team.visible.includes(banned), `stale Spanish wording "${banned}" in /team markup`);
+		assert.ok(!teamCopy.includes(banned), `stale Spanish wording "${banned}" on /team`);
 	}
 	assert.equal(teamDict.es["team.saba.skills"], "Competencias");
 	assert.equal(teamDict.es["team.saba.r5"], "Atención al cliente y aseguramiento de calidad en entregas");
@@ -262,16 +268,9 @@ test("/pricing has a unique English meta description with no prices", (t) => {
 	const description = metaDescription("pricing/index.html");
 	assert.ok(description.length > 0 && description.length <= 160, "pricing meta description length");
 	assert.ok(!/[$€]|\d+/.test(description), "pricing meta description must not contain prices");
-	const mainPages = [
-		"index.html",
-		"privacy/index.html",
-		"terms/index.html",
-		"cookies/index.html",
-		"team/index.html",
-		"security/index.html",
-	];
-	for (const file of mainPages) {
-		assert.notEqual(metaDescription(file), description, `duplicate meta description in ${file}`);
+	const others = allHtmlFiles(DIST).filter((path) => !path.endsWith("pricing/index.html"));
+	for (const path of others) {
+		assert.notEqual(metaDescription(path.slice(DIST.length + 1)), description, `duplicate meta description in ${path}`);
 	}
 });
 
@@ -281,8 +280,9 @@ test("home service links use descriptive text in both languages", (t) => {
 		t.skip("dist not built yet (run npm run build)");
 		return;
 	}
+	const copy = negativeCopy("index.html", home);
 	for (const generic of ["Learn More", "Más Información"]) {
-		assert.ok(!home.visible.includes(`>${generic}</`), `generic link text "${generic}" must be gone`);
+		assert.ok(!copy.includes(`>${generic}</`), `generic link text "${generic}" must be gone`);
 	}
 	for (const text of ["Explore QA-FRAMEWORK", "Explore security services", "Discover the offline voice assistant"]) {
 		assert.ok(home.visible.includes(text), `descriptive link text "${text}" must be present`);

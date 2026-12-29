@@ -14,7 +14,7 @@ const REMOVED = [
 	["pnpm-workspace.yaml"],
 ].map((parts) => parts.join("/"));
 
-const CODE_EXT = /\.(ts|astro|mjs|js|json|yml|yaml|sh)$/;
+const CODE_EXT = /\.(ts|astro|mjs|js|json|css|html|yml|yaml|sh)$/;
 const DEAD_REF = new RegExp(
 	[
 		["src", "i18n", ""].join("/"),
@@ -38,8 +38,11 @@ function codeFiles(dir: string): string[] {
 }
 
 function scannedFiles(): string[] {
-	const roots = ["src", "scripts", "tests", ".github"].filter(existsSync);
-	const configs = ["astro.config.mjs", "package.json", "tsconfig.json"].filter(existsSync);
+	const roots = ["src", "scripts", "tests", ".github"];
+	const configs = ["astro.config.mjs", "package.json", "tsconfig.json"];
+	for (const path of [...roots, ...configs]) {
+		assert.ok(existsSync(path), `expected scan root ${path} missing`);
+	}
 	return [...roots.flatMap(codeFiles), ...configs];
 }
 
