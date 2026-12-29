@@ -9,6 +9,14 @@ y este proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/spec/
 
 ### Added
 - Licencia del repositorio: PolyForm Noncommercial 1.0.0 (`LICENSE`), reflejada en el README y en el pie del sitio.
+- **Blog bilingüe (español canónico e inglés)**: rutas `/en/blog`, `/en/blog/<slug>`, `hreflang` recíproco (`es`, `en`, `x-default`) en páginas y sitemap, feed `/en/blog/rss.xml`, `inLanguage` en JSON-LD y `<html lang>` por idioma; el conmutador navega a la contraparte cuando existe traducción y solo cambia la interfaz cuando no.
+- **Contenido y validación en inglés**: campo `lang` en la colección `blog`, directorio `src/content/blog/en/`, marcadores ingleses en la plantilla (`docs/blog/radar-post-template.md`) y opción `--lang en` en `scripts/blog/validate-post.mjs` (`--new` y `--archive`).
+- **Publicación diaria bilingüe**: `scripts/publish-daily-radar.sh` genera y valida los posts ES y EN en el mismo pull request, marca `English edition pending.` si falta el informe `.en.md` y permite completar la traducción después; 53 ediciones inglesas del histórico traducidas.
+- **Titulares y descripciones específicos**: ninguna edición conserva un título genérico con fecha (en español ni en inglés), con descripciones propias por edición y guard unitario de títulos duplicados o de plantilla.
+- **Escenario bilingüe en CI**: `node scripts/ci/bilingual-scenario.mjs` en el job `integration`, más cobertura unitaria y e2e de alternancias, feeds, sitemap y conmutador.
+
+### Changed
+- `scripts/publish-daily-radar.sh` deriva la `description` del frontmatter de la primera frase del párrafo de entrada del informe (≤ 160 caracteres) en lugar de reutilizar una descripción de plantilla.
 
 ## [0.1.0] - 2026-12-29
 

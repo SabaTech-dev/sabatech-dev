@@ -16,7 +16,7 @@ sabatech.dev es un sitio estático generado con **Astro 7** y desplegado desde `
 | Estilos | Tailwind CSS 4 vía `@tailwindcss/vite` | [`src/styles/global.css`](src/styles/global.css), [`src/styles/tokens.css`](src/styles/tokens.css) |
 | Tipografía | Autoalojada con `@fontsource-variable/*` (latin/latin-ext, `font-display: swap`) | [`src/styles/global.css`](src/styles/global.css) |
 | Tipado | `astro/tsconfigs/strict` | [`tsconfig.json`](tsconfig.json) |
-| Contenido | Colección `blog` de Astro (Markdown) | [`src/content.config.ts`](src/content.config.ts) |
+| Contenido | Colección `blog` de Astro (Markdown, con campo `lang: "es" \| "en"`) | [`src/content.config.ts`](src/content.config.ts), `src/content/blog/`, `src/content/blog/en/` |
 | Backend | Cloudflare Pages Function + Resend | [`functions/api/contact.ts`](functions/api/contact.ts), [`src/lib/contact.ts`](src/lib/contact.ts) |
 | Entorno | Node.js >= 22.12.0, gestor npm (`package-lock.json`) | [`package.json`](package.json) |
 | CI | GitHub Actions (Node 24) | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
@@ -79,23 +79,63 @@ sequenceDiagram
 
 `src/lib/contact.ts` es un módulo sin dependencias de framework compartido por la Pages Function y por los tests unitarios. Aplica CORS restringido al mismo origen, establece cabeceras de seguridad en la respuesta (las respuestas de Pages Function no pasan por [`public/_headers`](public/_headers)), limita los envíos a 5 por IP y hora mediante la Cache API de Cloudflare y rechaza el cuerpo si falta `RESEND_API_KEY` en lugar de fingir una entrega.
 
-### Publicación del Radar Tecnológico
+### Publicación diaria bilingüe del Radar Tecnológico
 
 ```mermaid
-flowchart LR
-  CRON["Informe crono<br/>reports/cron/tech-radar/AAAA-MM-DD.md"]
-  SCRIPT["scripts/publish-daily-radar.sh<br/>PUBLISH_MODE=pr"]
-  VALID["scripts/blog/validate-post.mjs --new"]
-  BRANCH["rama radar/AAAA-MM-DD<br/>worktree efímero"]
-  PR["pull request a main"]
-  CI["CI: quality · unit · integration<br/>con test:blog-archive y test:blog-custody"]
-  MERGE["automerge-radar<br/>gh pr merge --auto --merge"]
-  PAGES["Cloudflare Pages<br/>build de main"]
+sequenceDiagram
+  participant CRON as Cron «Tech Radar Diario»<br/>20:00 Europe/Madrid
+  participant REP as reports/cron/tech-radar/<br/>AAAA-MM-DD.md + AAAA-MM-DD.en.md
+  participant PUB as Cron «blog-radar-diario»<br/>scripts/publish-daily-radar.sh
+  participant VAL as scripts/blog/validate-post.mjs<br/>--new · --new --lang en
+  participant PR as rama radar/AAAA-MM-DD<br/>pull request a main
+  participant CI as CI · seis jobs<br/>+ bilingual-scenario.mjs
+  participant AM as automerge-radar
+  participant CF as Cloudflare Pages
+  participant WD as Cron «Radar Watchdog»<br/>23:00 Europe/Madrid
+  participant TG as Telegram
 
-  CRON --> SCRIPT --> VALID
-  VALID -->|código 0| BRANCH --> PR --> CI --> MERGE --> PAGES
-  VALID -->|código 3| STOP["sin commit ni PR"]
+  CRON->>REP: escribe informe ES e informe EN
+  REP-->>PUB: informe disponible (fecha o hasta 2 días atrás)
+  PUB->>VAL: valida post ES y, si existe, post EN
+  alt validación fallida (código 3)
+    VAL-->>PUB: fallos por regla y línea
+    PUB-->>PR: sin commit, rama ni PR
+  else validación correcta (código 0)
+    VAL-->>PUB: posts válidos
+    PUB->>PR: commit ES + EN en worktree efímero y abre PR
+    opt falta AAAA-MM-DD.en.md
+      PUB->>PR: añade «English edition pending.» al cuerpo del PR
+    end
+    PR->>CI: quality · unit · integration · e2e · sast · codeql
+    CI-->>AM: seis checks en verde
+    AM->>PR: gh pr merge --auto --merge si cumple las condiciones
+    PR->>CF: push a main → npm run build → dist/
+  end
+  WD->>PR: comprueba PR radar/* abiertos > 24 h
+  WD->>CF: compara sitemap en vivo con último informe
+  WD-->>WD: reports/cron/radar-watchdog/AAAA-MM-DD.md
+  WD->>TG: líneas ALERT: cuando hay retraso o informe ausente
 ```
+
+`scripts/publish-daily-radar.sh` genera los dos posts en un temporal y solo los mueve al worktree efímero `radar-<fecha>` cuando pasan la validación. Si aparece después el informe `.en.md`, una nueva ejecución añade solo la edición inglesa (backfill) sin reescribir la española.
+
+**Vigilante operativo.** `~/.openclaw/workspace/scripts/radar-watchdog.sh` se ejecuta a las 23:00 (Europe/Madrid), con margen tras la publicación de las 20:15 y su CI, y escribe `reports/cron/radar-watchdog/AAAA-MM-DD.md`. Comprueba tres condiciones y emite líneas `ALERT:` que el cron retransmite a Telegram: un PR `radar/*` abierto más de 24 horas, una última edición del sitemap en vivo anterior al último informe de `reports/cron/tech-radar`, o la ausencia del informe del día a partir de las 21:00.
+
+### Modelo bilingüe del blog
+
+La versión **española es canónica** (`x-default`); la inglesa comparte slug y se enlaza con ella de forma recíproca solo cuando ambos ficheros existen y no son borradores.
+
+| Pieza | Comportamiento |
+|-------|----------------|
+| Contenido | `src/content/blog/<slug>.md` (español) y `src/content/blog/en/<slug>.md` (inglés), con `lang: "en"` en el frontmatter inglés; la colección `blog` usa `glob("**/*.{md,mdx}")` sobre `src/content/blog`. |
+| Rutas | `/blog` y `/blog/<slug>` en español; `/en/blog` y `/en/blog/<slug>` en inglés; ambos índices paginan a 12 entradas por página y agrupan por mes. |
+| Feeds | `/blog/rss.xml` (`<language>es</language>`) y `/en/blog/rss.xml` (`<language>en</language>`), con todos los posts publicados de cada idioma y `lastBuildDate` del más reciente. |
+| `hreflang` | `es`, `en` y `x-default` en el `<head>` y en el sitemap (`<xhtml:link rel="alternate">`), con `<lastmod>` de `updatedDate ?? pubDate`; `x-default` apunta a la contraparte española cuando existe. |
+| Metadatos | `<html lang>` (`es`/`en`), `inLanguage` en `BlogPosting` y `Blog` JSON-LD, y `rssUrl` apropiado por idioma. |
+| Conmutador | `Layout.astro` recibe `counterpartUrl` y lo guarda en `data-counterpart-url`; `toggleLang()` llama a `window.location.assign(counterpartUrl)` cuando existe traducción y solo cambia cadenas y `documentElement.lang` cuando no. |
+| Listado de texto | `llms.txt` incluye las secciones «Blog» y «Blog (English)» y ambos enlaces RSS. |
+
+Los enlaces alternos de página de índice conservan el número de página (`/blog/2/` ↔ `/en/blog/2/`) y solo se emiten para páginas que existen en cada idioma.
 
 ### Internacionalización del layout
 
@@ -115,7 +155,7 @@ flowchart LR
   DICT --> DOM
 ```
 
-La traducción es **client-side** y se aplica en ambas direcciones: `Layout.astro` lee `sabatech-lang` y, si existe, sobrescribe el idioma con el que el servidor renderizó la página; al conmutar se actualizan los atributos `data-i18n`, los `placeholder` y `<html lang>`, y se emite el evento `sabatech:lang-change`. Las claves de página se aportan en el bloque `#i18n-page-translations` y se fusionan con los diccionarios del layout. Límite conocido: el HTML inicial y los metadatos del servidor no cambian con la preferencia guardada, por lo que el contenido particular de cada página debe declararse en ambos idiomas; el blog y las páginas legales se sirven en español por defecto.
+La traducción es **client-side** y se aplica en ambas direcciones: `Layout.astro` lee `sabatech-lang` y, si existe, sobrescribe el idioma con el que el servidor renderizó la página; al conmutar se actualizan los atributos `data-i18n`, los `placeholder` y `<html lang>`, y se emite el evento `sabatech:lang-change`. Las claves de página se aportan en el bloque `#i18n-page-translations` y se fusionan con los diccionarios del layout. Límite conocido: fuera del blog, el HTML inicial y los metadatos del servidor no cambian con la preferencia guardada, por lo que el contenido particular de cada página debe declararse en ambos idiomas; las páginas legales se sirven en español por defecto y el resto del sitio en inglés. En el blog, las rutas `/en/blog/*` son contenido servido en inglés y el conmutador navega a la contraparte cuando existe (detalle en **Modelo bilingüe del blog**).
 
 ## Estructura de directorios
 
@@ -133,12 +173,13 @@ La traducción es **client-side** y se aplica en ambas direcciones: `Layout.astr
 ├── scripts/
 │   ├── blog/                      # validador, transformador y utilidades del radar
 │   ├── brand/generate-brand.mjs   # generación de assets de marca
-│   ├── ci/                        # check-dist.mjs y check-blog-custody.mjs
-│   └── publish-daily-radar.sh     # publicación del radar por pull request
+│   ├── ci/                        # check-dist.mjs, check-blog-custody.mjs y bilingual-scenario.mjs
+│   └── publish-daily-radar.sh     # publicación bilingüe del radar por pull request
 ├── src/
 │   ├── components/                # Layout y componentes reutilizables
-│   ├── content/blog/              # ediciones del Radar Tecnológico y anuncio inicial
-│   ├── layouts/Layout.astro       # cabecera, pie, JSON-LD, i18n
+│   ├── content/blog/              # ediciones ES del Radar Tecnológico y anuncio inicial
+│   │   └── en/                    # ediciones EN con el mismo slug
+│   ├── layouts/Layout.astro       # cabecera, pie, JSON-LD, hreflang, i18n
 │   ├── lib/contact.ts             # lógica del formulario y envío por Resend
 │   ├── pages/                     # rutas del sitio, blog paginado, RSS, llms.txt
 │   └── styles/                    # tokens.css, global.css, blog-post.css
@@ -158,9 +199,9 @@ La traducción es **client-side** y se aplica en ambas direcciones: `Layout.astr
 | Dominio | `www.sabatech.dev` es canónico (`astro.config.mjs`, `robots.txt` y sitemap); el ápice redirige 301 a `www`. |
 | Redirecciones | `public/_redirects` publica `/orquestacion` → `/asistente-conversacional` con 301 y evita contenido duplicado. |
 | Página 404 | `src/pages/404.astro` genera `dist/404.html`; `scripts/ci/check-dist.mjs` exige su presencia en cada build. |
-| Blog | 12 entradas por página en `src/pages/blog/[...page].astro`, agrupadas por mes; `[slug].astro` excluye `draft: true`; RSS en `/blog/rss.xml` en español con todos los posts publicados. |
-| Datos estructurados | Un único nodo `Organization` con `@id` en `Layout.astro`, con `contactPoint` y `sameAs`; el sitemap incluye `<lastmod>` en los posts. |
-| i18n | Conmutador ES/EN en cliente con `localStorage`, bidireccional y con `<html lang>` sincronizado; sin rutas localizadas por prefijo. |
+| Blog | Bilingüe: ES canónico en `/blog` y EN en `/en/blog`, 12 entradas por página agrupadas por mes; `[slug].astro` excluye `draft: true`; feeds completos en `/blog/rss.xml` y `/en/blog/rss.xml`. |
+| Datos estructurados | Un único nodo `Organization` con `@id` en `Layout.astro`, con `contactPoint` y `sameAs`; `BlogPosting` y `Blog` declaran `inLanguage`; el sitemap incluye `<lastmod>` y alternancias `hreflang` en las entradas del blog. |
+| i18n | Conmutador ES/EN en cliente con `localStorage`, bidireccional y con `<html lang>` sincronizado; en el blog navega a la contraparte mediante `counterpartUrl`, mientras que el resto del sitio solo traduce la interfaz. |
 | Identidad | Paleta P1 Deep Tech Cyan+, tipografía T1 y logotipo L1 Escudo-circuito; detalle en [`docs/brand-guidelines.md`](docs/brand-guidelines.md) y [`docs/design-system.md`](docs/design-system.md). |
 
 ## Mapa de pruebas y CI
@@ -170,8 +211,9 @@ La traducción es **client-side** y se aplica en ambas direcciones: `Layout.astr
 | Tipos | `npm run check` (`astro check`) | Job `quality` |
 | Unitarios | `npm test` (`node --test "tests/unit/**/*.test.ts"`) | Job `unit` |
 | Build + verificación de `dist/` | `npm run build` + `node scripts/ci/check-dist.mjs dist` | Job `integration` |
+| Escenario bilingüe sin omisiones | `node scripts/ci/bilingual-scenario.mjs` | Job `integration` (tras el build) |
 | Custodia y formato del blog | `npm run test:blog-archive` y `npm run test:blog-custody` | Job `integration` (tras el build) |
-| Navegador y accesibilidad | `npm run test:e2e` (Playwright + axe) | Job `e2e` |
+| Navegador, accesibilidad y conmutador | `npm run test:e2e` (Playwright + axe, `tests/e2e/blog.spec.ts`) | Job `e2e` |
 | Secretos, SAST y dependencias | gitleaks, semgrep, `npm audit --audit-level=high` | Job `sast` (también semanal) |
 | Análisis de código | CodeQL `javascript-typescript` | Job `codeql` (también semanal) |
 | Fusión automática del radar | `gh pr merge --auto --merge` | Job `automerge-radar`, tras los seis anteriores |

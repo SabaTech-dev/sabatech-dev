@@ -4,7 +4,7 @@
 > Este documento es la referencia normativa. Las skills (`blog-radar-post` de OpenCode y OpenClaw) apuntan aquí y no duplican las reglas. El validador `scripts/blog/validate-post.mjs` comprueba automáticamente las reglas de forma de este documento.
 
 - **Quién la usa:** el generador del informe diario (`~/.openclaw/workspace/reports/cron/tech-radar/`) al redactar el post, cualquier reescritura manual y el script de publicación (`scripts/publish-daily-radar.sh`), que valida en modo estricto antes de commitear.
-- **Validación:** `node scripts/blog/validate-post.mjs --new <archivo.md>` para posts nuevos; `--archive <archivo.md>` para las ediciones históricas ya transformadas.
+- **Validación:** `node scripts/blog/validate-post.mjs --new <archivo.md>` para posts nuevos; `--archive <archivo.md>` para las ediciones históricas ya transformadas; añade `--lang en` para la edición en inglés (§8).
 
 ## 1. Estructura obligatoria (en este orden)
 
@@ -92,12 +92,11 @@ Aviso (no error, no afecta al código de salida): `signals-order` señala que la
 
 Salida: un mensaje por fallo con número de línea (los avisos se imprimen con la marca `AVISO` y no afectan al resultado); código de salida `1` si hay errores, `0` si el post es válido.
 
-## 5. Título del post
+## 5. Título y descripción del post
 
-- Formato: `Radar Tecnológico: <titular del día>` (sin emojis, ≤ ~70 caracteres en total).
-- El titular del día se toma de la primera noticia del bloque TL;DR (texto en negrita, o texto hasta el primer guion largo).
-- Si no cabe, el título es solo `Radar Tecnológico — <fecha en español>` (ej.: «Radar Tecnológico — 17 de diciembre de 2026»).
-- La `description` del frontmatter resume la edición en 1-2 frases e incluye la fecha.
+- **Título:** `Radar Tecnológico: <titular del día>` (sin emojis ni clickbait, ≤ 80 caracteres en total), derivado de la historia principal; ninguna edición publicada lleva un título genérico con fecha.
+- Si no hay titular derivable, el publicador cae en `Radar Tecnológico — <fecha en español>` (ej.: «Radar Tecnológico — 17 de diciembre de 2026») y emite un aviso; ese patrón está prohibido en el corpus publicado por el guard de títulos (`tests/unit/blog-titles.test.ts`).
+- **Descripción:** primera frase del párrafo de entrada del informe (≤ 160 caracteres), específica de la edición y sin descripciones de plantilla repetidas; los títulos y las descripciones no se repiten entre ediciones.
 
 ## 6. Reglas fijas aplicadas al archivo histórico (sin reescritura de noticias)
 
@@ -126,12 +125,17 @@ Las transformaciones son idempotentes y conservan el contenido: toda URL del ori
 
 ## 8. Edición en inglés (`--lang en`)
 
-La versión inglesa vive en `src/content/blog/en/<slug>.md` con el mismo slug que la española y `lang: "en"` en el frontmatter. Usa los mismos marcadores traducidos y el mismo título `Tech Radar: <headline>`:
+La versión inglesa vive en `src/content/blog/en/<slug>.md` con el **mismo slug** que la española y `lang: "en"` en el frontmatter (orden: `title`, `description`, `pubDate`, `author`, `tags`, `lang`). Usa los marcadores exactos de la plantilla en inglés:
 
-- `## TL;DR` con ≤ 6 viñetas de una línea y un enlace inline por viñeta.
-- `> **Why it matters:** …` en cada historia (una sección `##` tras el TL;DR, salvo la tabla de señales y el cierre).
-- Cierre `## What to watch tomorrow` o firma en cursiva con enlace interno.
-- Sin URLs crudas, sin emojis en encabezados ni en `title`, sin HTML crudo y con las mismas cotas de viñetas (≈300 caracteres) y párrafos (≈600).
-- Sin metadatos internos, incluidos los marcadores ingleses: `Execution:`, `Cut-off time:`, `cron `, `Internal note` y `Note to self`.
+| Elemento | Marcador exacto |
+|----------|-----------------|
+| Resumen | `## TL;DR` (≤ 6 viñetas de una línea, cada una con un enlace `[texto](url)` inline) |
+| Destaque de cada historia | `> **Why it matters:** …` (en cada sección `##` tras el TL;DR, salvo `Quick signals` y el cierre) |
+| Cierre | `## What to watch tomorrow` o firma en cursiva con enlace interno |
 
-Validación: `node scripts/blog/validate-post.mjs --new --lang en <post.md>` y `--archive --lang en <post.md>` para ediciones traducidas del histórico.
+- **Título:** `Tech Radar: <headline>` derivado de la historia principal (≤ 80 caracteres, sin emojis ni clickbait); si no hay titular derivable, `Tech Radar — <date>` (por ejemplo, `Tech Radar — December 29, 2026`). Ninguna edición publicada usa el título genérico con fecha.
+- **Descripción:** primera frase del párrafo de entrada (lead) en inglés (≤ 160 caracteres), específica de la edición y sin la plantilla genérica «Daily SabaTech Tech Radar…».
+- **Formato:** sin URLs crudas, sin emojis en encabezados ni en `title`, sin HTML crudo y con las mismas cotas de viñetas (≈300 caracteres) y párrafos (≈600).
+- **Sin metadatos internos**, incluidos los marcadores ingleses: `Execution:`, `Cut-off time:`, `cron `, `Internal note` y `Note to self`.
+
+Validación: `node scripts/blog/validate-post.mjs --new --lang en <post.md>` para posts nuevos y `--archive --lang en <post.md>` para ediciones traducidas del histórico.
