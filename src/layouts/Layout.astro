@@ -15,6 +15,9 @@ interface Props {
   /** Server-rendered language used when the visitor has no stored preference.
    * The site defaults to "en"; Spanish-written pages pass "es". */
   defaultLang?: string;
+  hreflang?: Array<{ lang: string; href: string }>;
+  counterpartUrl?: string;
+  rssUrl?: string;
 }
 
 const {
@@ -26,6 +29,9 @@ const {
   jsonLd,
   noindex = false,
   defaultLang = "en",
+  hreflang,
+  counterpartUrl,
+  rssUrl = "/blog/rss.xml",
 } = Astro.props;
 
 const siteUrl = "https://www.sabatech.dev";
@@ -68,7 +74,7 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
 ---
 
 <!DOCTYPE html>
-<html lang={defaultLang} class="scroll-smooth">
+<html lang={defaultLang} data-counterpart-url={counterpartUrl} class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -80,7 +86,10 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="author" content="SabaTech" />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" type="application/rss+xml" title="SabaTech Blog" href="/blog/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="SabaTech Blog" href={rssUrl} />
+    {hreflang?.map(({ lang, href }) => (
+      <link rel="alternate" hreflang={lang} href={href} />
+    ))}
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
@@ -505,8 +514,12 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
 
       function toggleLang(): void {
         const current = getCurrentLang();
-        const next = current === "en" ? "es" : "en";
+        const counterpartUrl = document.documentElement.dataset.counterpartUrl;
+        const next = counterpartUrl
+          ? (SERVER_LANG === "en" ? "es" : "en")
+          : (current === "en" ? "es" : "en");
         setLang(next);
+        if (counterpartUrl) window.location.assign(counterpartUrl);
       }
 
       // Always apply the effective language: a stored preference must win in

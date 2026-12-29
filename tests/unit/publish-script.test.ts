@@ -1,0 +1,145 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const ROOT = join(import.meta.dirname, '..', '..');
+const SCRIPT = join(ROOT, 'scripts', 'publish-daily-radar.sh');
+const VALIDATOR = join(ROOT, 'scripts', 'blog', 'validate-post.mjs');
+const TMP_ROOT = existsSync('/tmp/opencode') ? '/tmp/opencode' : tmpdir();
+const DATE = '2026-12-30';
+const SLUG = `radar-tecnologico-${DATE}`;
+
+const ES_REPORT = `---
+date: 2026-12-30
+---
+# Radar Tecnológico — 30 de diciembre de 2026
+
+La agenda del día la marca un lanzamiento de compilador y un parche de seguridad.
+
+## TL;DR
+- **Rust 1.95 acelera los builds** — [nota oficial](https://example.com/rust).
+- **Parche urgente en TLS** — [aviso](https://example.com/tls).
+
+## Compiladores — Rust 1.95 acelera los builds
+
+Rust 1.95 reduce los tiempos de compilación incremental en un 30 %.
+
+> **Por qué importa:** los pipelines de CI con binarios grandes notan la mejora de inmediato.
+
+**Fuente:** [Rust](https://example.com/rust)
+
+## Qué vigilar mañana
+- Adopción en proyectos grandes.
+
+---
+*Radar Tecnológico diario de SabaTech — [sabatech.dev](https://sabatech.dev)*
+`;
+
+const EN_REPORT = `---
+date: 2026-12-30
+---
+# Tech Radar — December 30, 2026
+
+The day's agenda is led by a compiler release and a security patch.
+
+## TL;DR
+- **Rust 1.95 speeds up builds** — [official notes](https://example.com/rust).
+- **Urgent TLS patch** — [advisory](https://example.com/tls).
+
+## Compilers — Rust 1.95 speeds up builds
+
+Rust 1.95 cuts incremental build times by 30%.
+
+> **Why it matters:** CI pipelines with large binaries benefit immediately.
+
+**Source:** [Rust](https://example.com/rust)
+
+## What to watch tomorrow
+- Adoption in large projects.
+
+---
+*Daily Tech Radar by SabaTech — [sabatech.dev](https://sabatech.dev)*
+`;
+
+function runDryRun(radarDir: string, date = DATE) {
+  return spawnSync('bash', [SCRIPT, date], {
+    encoding: 'utf8',
+    env: {
+      ...process.env,
+      PUBLISH_DRY_RUN: '1',
+      PUBLISH_RADAR_DIR: radarDir,
+      PUBLISH_REPO_DIR: ROOT,
+    },
+  });
+}
+
+function withReports(fn: (dir: string) => void) {
+  const dir = mkdtempSync(join(TMP_ROOT, 'publish-radar-'));
+  try {
+    writeFileSync(join(dir, `${DATE}.md`), ES_REPORT);
+    fn(dir);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test('PUBLISH_DRY_RUN builds and validates both ES and EN posts when the English report exists', () => {
+  withReports((dir) => {
+    writeFileSync(join(dir, `${DATE}.en.md`), EN_REPORT);
+    const r = runDryRun(dir);
+    assert.equal(r.status, 0, `dry run failed:\n${r.stdout}\n${r.stderr}`);
+    assert.match(r.stdout, /SOURCE: .*2026-12-30\.md/);
+    assert.match(r.stdout, /DRY_RUN/);
+    const paths = [...r.stdout.matchAll(/POST_WRITTEN:\s*(\S+)/g)].map((m) => m[1]);
+    assert.equal(paths.length, 2, `expected 2 built posts:\n${r.stdout}`);
+    const es = paths.find((p) => p.endsWith(`src/content/blog/${SLUG}.md`));
+    const en = paths.find((p) => p.endsWith(`src/content/blog/en/${SLUG}.md`));
+    assert.ok(es, `missing ES path in ${paths.join(', ')}`);
+    assert.ok(en, `missing EN path in ${paths.join(', ')}`);
+    assert.ok(existsSync(es) && existsSync(en), 'both built files must exist');
+
+    const esText = readFileSync(es, 'utf8');
+    const enText = readFileSync(en, 'utf8');
+    assert.match(esText, /^title: "Radar Tecnológico: Rust 1\.95 acelera los builds"/m);
+    assert.match(esText, /Edición del 30 de diciembre de 2026/);
+    assert.match(enText, /^title: "Tech Radar: Rust 1\.95 speeds up builds"/m);
+    assert.match(enText, /^lang: "en"/m);
+    assert.match(enText, /Edition of December 30, 2026/);
+    assert.match(enText, /^## TL;DR$/m);
+    assert.match(enText, /^> \*\*Why it matters:\*\*/m);
+    assert.match(enText, /^## What to watch tomorrow$/m);
+    assert.ok(!enText.includes('https://example.com/rust)') || enText.includes('[official notes](https://example.com/rust)'));
+
+    const vEs = spawnSync(process.execPath, [VALIDATOR, '--new', es], { encoding: 'utf8' });
+    assert.equal(vEs.status, 0, `ES validation failed: ${vEs.stdout}${vEs.stderr}`);
+    const vEn = spawnSync(process.execPath, [VALIDATOR, '--new', '--lang', 'en', en], { encoding: 'utf8' });
+    assert.equal(vEn.status, 0, `EN validation failed: ${vEn.stdout}${vEn.stderr}`);
+  });
+});
+
+test('PUBLISH_DRY_RUN publishes the Spanish edition and reports English pending when .en.md is missing', () => {
+  withReports((dir) => {
+    const r = runDryRun(dir);
+    assert.equal(r.status, 0, `dry run failed:\n${r.stdout}\n${r.stderr}`);
+    assert.match(r.stdout, /English edition pending/);
+    const paths = [...r.stdout.matchAll(/POST_WRITTEN:\s*(\S+)/g)].map((m) => m[1]);
+    assert.equal(paths.length, 1, `expected only the ES post:\n${r.stdout}`);
+    assert.ok(paths[0].endsWith(`src/content/blog/${SLUG}.md`));
+    const vEs = spawnSync(process.execPath, [VALIDATOR, '--new', paths[0]], { encoding: 'utf8' });
+    assert.equal(vEs.status, 0, `ES validation failed: ${vEs.stdout}${vEs.stderr}`);
+  });
+});
+
+test('PUBLISH_DRY_RUN keeps exit code 1 when there is no Spanish report', () => {
+  const dir = mkdtempSync(join(TMP_ROOT, 'publish-radar-empty-'));
+  try {
+    const r = runDryRun(dir, '2026-11-01');
+    assert.equal(r.status, 1);
+    assert.match(r.stdout, /NO_REPORT/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

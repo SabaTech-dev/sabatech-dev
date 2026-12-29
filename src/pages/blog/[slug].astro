@@ -8,14 +8,26 @@ import "../../styles/blog-post.css";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  const allPosts = await getCollection("blog", ({ data }) => !data.draft);
+  const posts = allPosts.filter((post) => !post.id.startsWith("en/"));
+  const enSlugs = new Set(
+    allPosts.filter((post) => post.id.startsWith("en/"))
+      .map((post) => post.id.replace(/^en\//, "")),
+  );
   return posts.map((post) => ({
     params: { slug: post.id },
-    props: { post },
+    props: { post, hasEn: enSlugs.has(post.id) },
   }));
 }
 
-const { post } = Astro.props;
+const { post, hasEn } = Astro.props;
+const esUrl = `https://www.sabatech.dev/blog/${post.id}/`;
+const enUrl = `https://www.sabatech.dev/en/blog/${post.id}/`;
+const hreflang = [
+  { lang: "es", href: esUrl },
+  ...(hasEn ? [{ lang: "en", href: enUrl }] : []),
+  { lang: "x-default", href: esUrl },
+];
 const { Content, headings } = await render(post);
 const toc = (headings ?? []).filter((h: { depth: number }) => h.depth === 2);
 
@@ -62,7 +74,7 @@ const shareUrl = encodeURIComponent(`https://www.sabatech.dev/blog/${post.id}`);
 const shareTitle = encodeURIComponent(post.data.title);
 ---
 
-<Layout title={`${post.data.title} — SabaTech Blog`} description={post.data.description} ogType="article" jsonLd={blogPostingJsonLd} defaultLang="es">
+<Layout title={`${post.data.title} — SabaTech Blog`} description={post.data.description} ogType="article" jsonLd={blogPostingJsonLd} defaultLang="es" hreflang={hreflang} counterpartUrl={hasEn ? `/en/blog/${post.id}/` : undefined}>
   <Section variant="dark" padding="lg">
     <Container>
       <article class="max-w-5xl mx-auto">

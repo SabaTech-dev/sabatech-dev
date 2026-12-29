@@ -22,11 +22,33 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      // ponytail: only blog posts carry per-URL lastmod, from their frontmatter.
+      // ponytail: only blog posts carry per-URL lastmod, from their frontmatter;
+      // both languages share the same alternate links (x-default = Spanish).
       serialize(item) {
-        const slug = /^https:\/\/www\.sabatech\.dev\/blog\/([^/]+)\/?$/.exec(item.url)?.[1];
-        if (!slug) return item;
-        const file = new URL(`./src/content/blog/${slug}.md`, import.meta.url);
+        const site = 'https://www.sabatech.dev';
+        if (/^https:\/\/www\.sabatech\.dev\/(?:en\/)?blog\/(?:\d+\/)?$/.test(item.url)) {
+          item.links = [
+            { url: `${site}/blog/`, lang: 'es' },
+            { url: `${site}/en/blog/`, lang: 'en' },
+            { url: `${site}/blog/`, lang: 'x-default' },
+          ];
+          return item;
+        }
+        const match = /^https:\/\/www\.sabatech\.dev\/(en\/)?blog\/([^/]+)\/?$/.exec(item.url);
+        if (!match) return item;
+        const [, prefix, slug] = match;
+        const esUrl = `${site}/blog/${slug}/`;
+        const enUrl = `${site}/en/blog/${slug}/`;
+        const esFile = new URL(`./src/content/blog/${slug}.md`, import.meta.url);
+        const enFile = new URL(`./src/content/blog/en/${slug}.md`, import.meta.url);
+        const hasEs = existsSync(esFile);
+        const hasEn = existsSync(enFile);
+        item.links = [
+          ...(hasEs ? [{ url: esUrl, lang: 'es' }] : []),
+          ...(hasEn ? [{ url: enUrl, lang: 'en' }] : []),
+          { url: esUrl, lang: 'x-default' },
+        ];
+        const file = prefix ? enFile : esFile;
         if (!existsSync(file)) return item;
         const fm = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(file, 'utf8'))?.[1] ?? '';
         const date = /^updatedDate:\s*"?([^"\r\n]+)"?/m.exec(fm)?.[1]

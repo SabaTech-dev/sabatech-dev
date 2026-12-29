@@ -170,6 +170,13 @@ export async function runChecks(distRoot) {
       if (!target || !existsSync(target)) failures.push(`broken internal link ${link} on /${rel}`);
     }
 
+    for (const m of html.matchAll(/<link\b[^>]*rel="alternate"[^>]*hreflang="[^"]+"[^>]*href="([^"]+)"/gi)) {
+      const href = m[1];
+      if (!href.startsWith('https://www.sabatech.dev/')) continue;
+      const target = resolveDistPath(distRoot, href.slice('https://www.sabatech.dev'.length));
+      if (!target || !existsSync(target)) failures.push(`broken hreflang target ${href} on /${rel}`);
+    }
+
     try {
       extractJsonLd(html);
     } catch (err) {

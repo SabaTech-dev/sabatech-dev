@@ -21,8 +21,10 @@ const pages = [
 ];
 
 export async function GET({ site }: APIContext) {
-  const posts = (await getCollection("blog", ({ data }) => !data.draft))
+  const allPosts = (await getCollection("blog", ({ data }) => !data.draft))
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  const posts = allPosts.filter((p) => !p.id.startsWith("en/"));
+  const enPosts = allPosts.filter((p) => p.id.startsWith("en/"));
 
   const lines = [
     "# SabaTech",
@@ -36,9 +38,17 @@ export async function GET({ site }: APIContext) {
     "",
     ...posts.map((p) => `- [${p.data.title}](${SITE}/blog/${p.id}) (${p.data.pubDate.toISOString().slice(0, 10)}): ${p.data.description}`),
     "",
+    "## Blog (English)",
+    "",
+    ...enPosts.map((p) => {
+      const slug = p.id.replace(/^en\//, "");
+      return `- [${p.data.title}](${SITE}/en/blog/${slug}) (${p.data.pubDate.toISOString().slice(0, 10)}): ${p.data.description}`;
+    }),
+    "",
     "## Contacto",
     "",
     `- [RSS del blog](${SITE}/blog/rss.xml): feed completo para suscripción.`,
+    `- [English blog RSS](${SITE}/en/blog/rss.xml): full English feed.`,
     "- Contenido generado y verificado por el equipo SabaTech (humano + agentes de IA).",
     "",
   ];
