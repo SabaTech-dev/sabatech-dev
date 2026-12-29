@@ -18,10 +18,11 @@ NC='\033[0m' # No Color
 echo "📦 Check 1: Node.js version"
 NODE_VERSION=$(node --version)
 echo "Node version: $NODE_VERSION"
-if [[ $NODE_VERSION == "v18"* ]] || [[ $NODE_VERSION == "v20"* ]] || [[ $NODE_VERSION == "v22"* ]]; then
-    echo -e "${GREEN}✓ Node version compatible${NC}"
+if node -e 'process.exit(process.versions.node.localeCompare("22.12.0", "en", { numeric: true }) < 0 ? 1 : 0)'; then
+    echo -e "${GREEN}✓ Node version compatible (>= 22.12.0)${NC}"
 else
-    echo -e "${RED}✗ Node version may not be compatible (recommended: 18, 20, or 22)${NC}"
+    echo -e "${RED}✗ Node version incompatible (required: >= 22.12.0)${NC}"
+    exit 1
 fi
 echo ""
 

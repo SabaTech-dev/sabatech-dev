@@ -62,14 +62,14 @@ import Badge from "../../components/Badge.astro";
 			"security.owasp.readMore": "Read about OWASP Agentic Apps 2026",
 			"security.auditPlans.title": "Audit Plans",
 			"security.auditPlans.subtitle": "Solutions tailored to your security and compliance needs",
-			"security.plan.starter.title": "Starter",
+			"security.plan.starter.title": "Security Assessment",
 			"security.plan.starter.desc": "For startups / POCs",
 			"security.plan.starter.f1": "Basic OWASP scan (top 5 risks)",
 			"security.plan.starter.f2": "PDF report with findings",
 			"security.plan.starter.f3": "1 target per audit",
 			"security.plan.starter.f4": "Basic recommendations",
 			"security.plan.starter.cta": "Get Started",
-			"security.plan.pro.title": "Professional",
+			"security.plan.pro.title": "Advanced Audit",
 			"security.plan.pro.desc": "For production systems",
 			"security.plan.pro.f1": "Full OWASP Agentic Apps 2026 (10/10)",
 			"security.plan.pro.f2": "EU AI Act Compliance Assessment",
@@ -77,8 +77,8 @@ import Badge from "../../components/Badge.astro";
 			"security.plan.pro.f4": "Basic threat intelligence",
 			"security.plan.pro.f5": "5 targets per audit",
 			"security.plan.pro.f6": "Full report + remediation roadmap",
-			"security.plan.pro.cta": "Book Professional",
-			"security.plan.enterprise.title": "Enterprise",
+			"security.plan.pro.cta": "Book Advanced Audit",
+			"security.plan.enterprise.title": "Managed Security",
 			"security.plan.enterprise.desc": "For continuous compliance",
 			"security.plan.enterprise.f1": "Unlimited monthly audits",
 			"security.plan.enterprise.f2": "Deep agent pentesting",
@@ -86,7 +86,7 @@ import Badge from "../../components/Badge.astro";
 			"security.plan.enterprise.f4": "Advanced threat intelligence",
 			"security.plan.enterprise.f5": "Dedicated 24/7 support",
 			"security.plan.enterprise.f6": "CI/CD integration",
-			"security.plan.enterprise.cta": "Contact Enterprise",
+			"security.plan.enterprise.cta": "Contact Sales",
 			"security.cta.title": "Ready to protect your AI systems?",
 			"security.cta.desc": "Get a free consultation on securing your agents and autonomous systems with OWASP Agentic Apps 2026, EU AI Act, and NIST AI RMF.",
 			"security.cta.cta1": "Book Security Assessment",
@@ -144,14 +144,14 @@ import Badge from "../../components/Badge.astro";
 			"security.owasp.readMore": "Leer sobre OWASP Apps Agenéticas 2026",
 			"security.auditPlans.title": "Planes de Auditoría",
 			"security.auditPlans.subtitle": "Soluciones adaptadas a tus necesidades de seguridad y cumplimiento",
-			"security.plan.starter.title": "Starter",
+			"security.plan.starter.title": "Evaluación de seguridad",
 			"security.plan.starter.desc": "Para startups / POCs",
 			"security.plan.starter.f1": "Escaneo OWASP básico (top 5 riesgos)",
 			"security.plan.starter.f2": "Informe PDF con hallazgos",
 			"security.plan.starter.f3": "1 objetivo por auditoría",
 			"security.plan.starter.f4": "Recomendaciones básicas",
 			"security.plan.starter.cta": "Empezar",
-			"security.plan.pro.title": "Professional",
+			"security.plan.pro.title": "Auditoría avanzada",
 			"security.plan.pro.desc": "Para sistemas en producción",
 			"security.plan.pro.f1": "OWASP Apps Agenéticas 2026 completo (10/10)",
 			"security.plan.pro.f2": "Evaluación de Cumplimiento EU AI Act",
@@ -159,8 +159,8 @@ import Badge from "../../components/Badge.astro";
 			"security.plan.pro.f4": "Inteligencia de amenazas básica",
 			"security.plan.pro.f5": "5 objetivos por auditoría",
 			"security.plan.pro.f6": "Informe completo + roadmap de remediación",
-			"security.plan.pro.cta": "Reservar Professional",
-			"security.plan.enterprise.title": "Enterprise",
+			"security.plan.pro.cta": "Reservar auditoría avanzada",
+			"security.plan.enterprise.title": "Seguridad gestionada",
 			"security.plan.enterprise.desc": "Para cumplimiento continuo",
 			"security.plan.enterprise.f1": "Auditorías mensuales ilimitadas",
 			"security.plan.enterprise.f2": "Pentesting profundo de agentes",
@@ -168,7 +168,7 @@ import Badge from "../../components/Badge.astro";
 			"security.plan.enterprise.f4": "Inteligencia de amenazas avanzada",
 			"security.plan.enterprise.f5": "Soporte 24/7 dedicado",
 			"security.plan.enterprise.f6": "Integración CI/CD",
-			"security.plan.enterprise.cta": "Contactar Enterprise",
+			"security.plan.enterprise.cta": "Contactar Ventas",
 			"security.cta.title": "¿Listo para proteger tus sistemas de IA?",
 			"security.cta.desc": "Obtén una consulta gratuita sobre la seguridad de tus agentes y sistemas autónomos con OWASP Apps Agenéticas 2026, EU AI Act y NIST AI RMF.",
 			"security.cta.cta1": "Reservar Evaluación de Seguridad",
@@ -427,7 +427,7 @@ import Badge from "../../components/Badge.astro";
 		<div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
 		<Card variant="elevated" class="p-8 flex flex-col">
 			<div class="mb-6">
-				<h3 class="text-2xl font-bold text-slate-50 mb-2" data-i18n="security.plan.starter.title">Starter</h3>
+				<h3 class="text-2xl font-bold text-slate-50 mb-2" data-i18n="security.plan.starter.title">Security Assessment</h3>
 				<p class="text-slate-400 mb-4" data-i18n="security.plan.starter.desc">For startups / POCs</p>
 				<div class="flex items-baseline gap-1 mb-6">
 					<span class="text-4xl font-bold text-slate-50">€499</span>
@@ -458,7 +458,7 @@ import Badge from "../../components/Badge.astro";
 		<Card variant="elevated" class="p-8 flex flex-col border-2 border-teal-brand shadow-teal">
 			<div class="mb-6">
 				<Badge variant="error" class="mb-2 inline-block"><span data-i18n="common.mostPopular">Most Popular</span></Badge>
-				<h3 class="text-2xl font-bold text-slate-50 mb-2" data-i18n="security.plan.pro.title">Professional</h3>
+				<h3 class="text-2xl font-bold text-slate-50 mb-2" data-i18n="security.plan.pro.title">Advanced Audit</h3>
 				<p class="text-slate-400 mb-4" data-i18n="security.plan.pro.desc">For production systems</p>
 				<div class="flex items-baseline gap-1 mb-6">
 					<span class="text-4xl font-bold text-slate-50">€1,499</span>
@@ -491,12 +491,12 @@ import Badge from "../../components/Badge.astro";
 					<span data-i18n="security.plan.pro.f6">Full report + remediation roadmap</span>
 				</li>
 			</ul>
-			<Button variant="primary" href="/contact" class="w-full"><span data-i18n="security.plan.pro.cta">Book Professional</span></Button>
+			<Button variant="primary" href="/contact" class="w-full"><span data-i18n="security.plan.pro.cta">Book Advanced Audit</span></Button>
 		</Card>
 
 		<Card variant="elevated" class="p-8 flex flex-col">
 			<div class="mb-6">
-				<h3 class="text-2xl font-bold text-slate-50 mb-2" data-i18n="security.plan.enterprise.title">Enterprise</h3>
+				<h3 class="text-2xl font-bold text-slate-50 mb-2" data-i18n="security.plan.enterprise.title">Managed Security</h3>
 				<p class="text-slate-400 mb-4" data-i18n="security.plan.enterprise.desc">For continuous compliance</p>
 				<div class="flex items-baseline gap-1 mb-6">
 					<span class="text-4xl font-bold text-slate-50">€3,999</span>
@@ -529,7 +529,7 @@ import Badge from "../../components/Badge.astro";
 					<span data-i18n="security.plan.enterprise.f6">CI/CD integration</span>
 				</li>
 			</ul>
-			<Button variant="outline" href="/contact" class="w-full"><span data-i18n="security.plan.enterprise.cta">Contact Enterprise</span></Button>
+			<Button variant="outline" href="/contact" class="w-full"><span data-i18n="security.plan.enterprise.cta">Contact Sales</span></Button>
 		</Card>
 		</div>
 	</Section>
