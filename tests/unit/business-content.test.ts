@@ -235,3 +235,17 @@ test("/pricing has a unique English meta description with no prices", (t) => {
 		assert.notEqual(metaDescription(path.slice(DIST.length + 1)), description, `duplicate meta description in ${path}`);
 	}
 });
+
+test("home service links use descriptive text in both languages", (t) => {
+	const home = html("index.html");
+	if (!home) {
+		t.skip("dist not built yet (run npm run build)");
+		return;
+	}
+	for (const generic of ["Learn More", "Más Información"]) {
+		assert.ok(!home.includes(`>${generic}</`), `generic link text "${generic}" must be gone`);
+	}
+	for (const text of ["Explore QA-FRAMEWORK", "Explore security services", "Discover the offline voice assistant", "Descubre QA-FRAMEWORK"]) {
+		assert.ok(home.includes(text), `descriptive link text "${text}" must be present`);
+	}
+});
