@@ -39,9 +39,16 @@ echo "SOURCE: $SRC"
 SLUG="radar-tecnologico-$DATE"
 DEST="$REPO_DIR/src/content/blog/$SLUG.md"
 DEST_EN="$REPO_DIR/src/content/blog/en/$SLUG.md"
-if [ "$DRY_RUN" != "1" ] && [ -f "$DEST" ]; then
-  echo "SKIP: $DEST ya existe"
-  exit 0
+EN_SRC="$RADAR_DIR/$DATE.en.md"
+EN_BACKFILL=0
+if [ -f "$DEST" ]; then
+  if [ ! -f "$DEST_EN" ] && [ -f "$EN_SRC" ]; then
+    EN_BACKFILL=1
+    echo "BACKFILL_EN: $DEST_EN"
+  elif [ -f "$DEST_EN" ] || [ ! -f "$EN_SRC" ]; then
+    echo "SKIP: $DEST ya existe"
+    exit 0
+  fi
 fi
 
 DAY=$(echo "$DATE" | cut -d- -f3 | sed 's/^0//')
@@ -69,16 +76,17 @@ DATE_EN="$MES_EN $DAY, $YEAR"
 # "Radar Tecnológico: <titular del día>" (primera entrada del bloque de titulares,
 # tope 72) o "Radar Tecnológico — <fecha>" si no hay titular o no cabe.
 # La edición inglesa aplica esa misma extracción a su informe y la prefija «Tech Radar:».
-TITLE="$(node "$REPO_DIR/scripts/blog/transform-archive.mjs" --title --pubdate "$DATE" "$SRC" 2>/dev/null)" || TITLE=""
-if [ -z "$TITLE" ]; then
-  echo "WARNING: sin titular derivable; título de solo fecha" >&2
-  TITLE="Radar Tecnológico — $FECHA_ES"
+if [ "$EN_BACKFILL" != "1" ]; then
+  TITLE="$(node "$REPO_DIR/scripts/blog/transform-archive.mjs" --title --pubdate "$DATE" "$SRC" 2>/dev/null)" || TITLE=""
+  if [ -z "$TITLE" ]; then
+    echo "WARNING: sin titular derivable; título de solo fecha" >&2
+    TITLE="Radar Tecnológico — $FECHA_ES"
+  fi
+  # Escapar comillas y barras para no romper el escalar YAML del frontmatter (audit L6)
+  TITLE="${TITLE//\\/\\\\}"
+  TITLE="${TITLE//\"/\\\"}"
 fi
-# Escapar comillas y barras para no romper el escalar YAML del frontmatter (audit L6)
-TITLE="${TITLE//\\/\\\\}"
-TITLE="${TITLE//\"/\\\"}"
 
-EN_SRC="$RADAR_DIR/$DATE.en.md"
 EN_PENDING=0
 if [ -f "$EN_SRC" ]; then
   EN_TITLE_RAW="$(node "$REPO_DIR/scripts/blog/transform-archive.mjs" --title --pubdate "$DATE" "$EN_SRC" 2>/dev/null)" || EN_TITLE_RAW=""
@@ -145,7 +153,8 @@ else
   trap cleanup EXIT
 fi
 
-cat > "$POST_TMP" <<HDR
+if [ "$EN_BACKFILL" != "1" ]; then
+  cat > "$POST_TMP" <<HDR
 ---
 title: "$TITLE"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del $FECHA_ES."
@@ -154,8 +163,9 @@ author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 HDR
-printf '%s\n' "$BODY" >> "$POST_TMP"
-validate_post "$POST_TMP"
+  printf '%s\n' "$BODY" >> "$POST_TMP"
+  validate_post "$POST_TMP"
+fi
 
 if [ "$EN_PENDING" = "0" ]; then
   EN_BODY="$(extract_body "$EN_SRC")"
@@ -176,13 +186,15 @@ else
 fi
 
 if [ "$DRY_RUN" = "1" ]; then
-  echo "POST_WRITTEN: $POST_TMP"
+  if [ "$EN_BACKFILL" != "1" ]; then echo "POST_WRITTEN: $POST_TMP"; fi
   if [ "$EN_PENDING" = "0" ]; then echo "POST_WRITTEN: $POST_EN_TMP"; fi
   exit 0
 fi
 
-mv "$POST_TMP" "$DEST"
-echo "POST_WRITTEN: $DEST"
+if [ "$EN_BACKFILL" != "1" ]; then
+  mv "$POST_TMP" "$DEST"
+  echo "POST_WRITTEN: $DEST"
+fi
 if [ "$EN_PENDING" = "0" ]; then
   mkdir -p "$(dirname "$DEST_EN")"
   mv "$POST_EN_TMP" "$DEST_EN"
@@ -211,8 +223,10 @@ if [ "$PUBLISH_MODE" = "pr" ]; then
     || git worktree add "$WT" "$BRANCH" >/dev/null 2>&1 \
     || { echo "ERROR: no se pudo crear el worktree para $BRANCH"; exit 2; }
   mkdir -p "$WT/src/content/blog/en"
-  mv "$DEST" "$WT/src/content/blog/$SLUG.md"
-  git -C "$WT" add "src/content/blog/$SLUG.md"
+  if [ "$EN_BACKFILL" != "1" ]; then
+    mv "$DEST" "$WT/src/content/blog/$SLUG.md"
+    git -C "$WT" add "src/content/blog/$SLUG.md"
+  fi
   if [ "$EN_PENDING" = "0" ]; then
     mv "$DEST_EN" "$WT/src/content/blog/en/$SLUG.md"
     git -C "$WT" add "src/content/blog/en/$SLUG.md"
@@ -259,7 +273,7 @@ git pull --rebase origin main >>/dev/null 2>&1 || {
   echo "ERROR: git pull --rebase origin main falló (¿conflicto?); rebase abortado, resuelve a mano y relanza"
   exit 5
 }
-git add "src/content/blog/$SLUG.md"
+if [ "$EN_BACKFILL" != "1" ]; then git add "src/content/blog/$SLUG.md"; fi
 if [ "$EN_PENDING" = "0" ]; then git add "src/content/blog/en/$SLUG.md"; fi
 if git diff --cached --quiet; then
   echo "SKIP: sin cambios que commitear"

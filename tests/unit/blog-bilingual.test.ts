@@ -6,8 +6,8 @@ import { join } from 'node:path';
 const ROOT = join(import.meta.dirname, '..', '..');
 const DIST = join(ROOT, 'dist');
 
-const distTest = (name: string, fn: () => void) =>
-  test(name, { skip: !existsSync(DIST) && 'dist/ not built (run npm run build)' }, fn);
+const distTest = (name: string, fn: () => void, extraSkip: string | false = false) =>
+  test(name, { skip: (!existsSync(DIST) && 'dist/ not built (run npm run build)') || extraSkip }, fn);
 
 function html(rel: string): string {
   const path = join(DIST, rel);
@@ -68,7 +68,7 @@ distTest('blog routes list only their own language and set html lang and inLangu
   assert.match(enIndex, /<link[^>]*type="application\/rss\+xml"[^>]*href="\/en\/blog\/rss\.xml"/);
 });
 
-distTest('hreflang on posts is reciprocal with x-default pointing to Spanish', () => {
+distTest('hreflang on posts is reciprocal and x-default points to the Spanish counterpart when it exists', () => {
   const esDir = join(DIST, 'blog');
   const enDir = join(DIST, 'en', 'blog');
   const slugs = new Set<string>();
@@ -98,9 +98,10 @@ distTest('hreflang on posts is reciprocal with x-default pointing to Spanish', (
     if (hasEn) {
       const links = alternates(html(enPath));
       assert.equal(links.find((l) => l.lang === 'en')?.href, enUrl, `${enPath}: en alternate`);
-      assert.equal(links.find((l) => l.lang === 'es')?.href, esUrl, `${enPath}: es alternate`);
-      assert.equal(links.find((l) => l.lang === 'x-default')?.href, esUrl, `${enPath}: x-default`);
-      assert.equal(links.length, 3, `${enPath}: exact alternate count`);
+      assert.equal(links.some((l) => l.lang === 'es'), hasEs, `${enPath}: es alternate matches ES counterpart`);
+      if (hasEs) assert.equal(links.find((l) => l.lang === 'es')?.href, esUrl, `${enPath}: es alternate`);
+      assert.equal(links.find((l) => l.lang === 'x-default')?.href, hasEs ? esUrl : enUrl, `${enPath}: x-default`);
+      assert.equal(links.length, hasEs ? 3 : 2, `${enPath}: exact alternate count`);
       assert.equal(jsonLd(html(enPath)).find((n) => n?.['@type'] === 'BlogPosting')?.inLanguage, 'en');
       assert.match(html(enPath), /<html lang="en"/);
     }
@@ -129,7 +130,7 @@ distTest('RSS EN lists only English posts with their URLs and lastBuildDate', ()
   assert.ok(/<lastBuildDate>[^<]+<\/lastBuildDate>/.test(xml));
 });
 
-distTest('sitemap carries reciprocal alternates for indexes and posts with x-default=es', () => {
+distTest('sitemap carries reciprocal alternates for indexes and posts with x-default=es when ES exists', () => {
   const xml = html('sitemap-0.xml');
   const entry = (url: string) => {
     const start = xml.indexOf(`<loc>${url}</loc>`);
@@ -149,14 +150,61 @@ distTest('sitemap carries reciprocal alternates for indexes and posts with x-def
   for (const slug of enSlugs) {
     const esUrl = `${SITE}/blog/${slug}/`;
     const enUrl = `${SITE}/en/blog/${slug}/`;
-    for (const url of [esUrl, enUrl]) {
+    const hasEs = existsSync(join(DIST, 'blog', slug, 'index.html'));
+    for (const url of hasEs ? [esUrl, enUrl] : [enUrl]) {
       const e = entry(url);
-      assert.ok(e.includes(`hreflang="es" href="${esUrl}"`), `${url}: es alternate`);
+      assert.equal(e.includes(`hreflang="es" href="${esUrl}"`), hasEs, `${url}: es alternate`);
       assert.ok(e.includes(`hreflang="en" href="${enUrl}"`), `${url}: en alternate`);
-      assert.ok(e.includes(`hreflang="x-default" href="${esUrl}"`), `${url}: x-default`);
+      assert.ok(e.includes(`hreflang="x-default" href="${hasEs ? esUrl : enUrl}"`), `${url}: x-default`);
     }
   }
 });
+
+const EN_ONLY_SLUG = 'radar-tecnologico-2026-10-01';
+const ES_ONLY_SLUG = 'fixture-es-only';
+distTest('single-language posts emit only their own hreflang plus a matching x-default', () => {
+  const xml = html('sitemap-0.xml');
+  const sitemapEntry = (url: string) => {
+    const start = xml.indexOf(`<loc>${url}</loc>`);
+    assert.ok(start >= 0, `sitemap entry missing for ${url}`);
+    return xml.slice(start, xml.indexOf('</url>', start));
+  };
+
+  const enUrl = `${SITE}/en/blog/${EN_ONLY_SLUG}/`;
+  const enLinks = alternates(html(`en/blog/${EN_ONLY_SLUG}/index.html`));
+  assert.equal(enLinks.length, 2, 'EN-only post: exact alternate count');
+  assert.equal(enLinks.find((l) => l.lang === 'en')?.href, enUrl);
+  assert.ok(!enLinks.some((l) => l.lang === 'es'), 'EN-only post must not advertise ES');
+  assert.equal(enLinks.find((l) => l.lang === 'x-default')?.href, enUrl, 'EN-only x-default');
+  const enEntry = sitemapEntry(enUrl);
+  assert.ok(!enEntry.includes('hreflang="es"'), 'EN-only sitemap entry must not advertise ES');
+  assert.ok(enEntry.includes(`hreflang="en" href="${enUrl}"`));
+  assert.ok(enEntry.includes(`hreflang="x-default" href="${enUrl}"`));
+
+  const esUrl = `${SITE}/blog/${ES_ONLY_SLUG}/`;
+  const esLinks = alternates(html(`blog/${ES_ONLY_SLUG}/index.html`));
+  assert.equal(esLinks.length, 2, 'ES-only post: exact alternate count');
+  assert.equal(esLinks.find((l) => l.lang === 'es')?.href, esUrl);
+  assert.ok(!esLinks.some((l) => l.lang === 'en'), 'ES-only post must not advertise EN');
+  assert.equal(esLinks.find((l) => l.lang === 'x-default')?.href, esUrl, 'ES-only x-default');
+  const esEntry = sitemapEntry(esUrl);
+  assert.ok(!esEntry.includes('hreflang="en"'), 'ES-only sitemap entry must not advertise EN');
+  assert.ok(esEntry.includes(`hreflang="es" href="${esUrl}"`));
+  assert.ok(esEntry.includes(`hreflang="x-default" href="${esUrl}"`));
+}, (!existsSync(join(DIST, 'en', 'blog', EN_ONLY_SLUG, 'index.html'))
+  || !existsSync(join(DIST, 'blog', ES_ONLY_SLUG, 'index.html'))) && 'single-language fixtures not built');
+
+distTest('paginated sitemap indexes keep the page number in their alternates', () => {
+  const xml = html('sitemap-0.xml');
+  for (const url of [`${SITE}/blog/2/`, `${SITE}/en/blog/2/`]) {
+    const start = xml.indexOf(`<loc>${url}</loc>`);
+    assert.ok(start >= 0, `sitemap entry missing for ${url}`);
+    const block = xml.slice(start, xml.indexOf('</url>', start));
+    assert.ok(block.includes(`hreflang="es" href="${SITE}/blog/2/"`), `${url}: es alternate keeps page 2`);
+    assert.ok(block.includes(`hreflang="en" href="${SITE}/en/blog/2/"`), `${url}: en alternate keeps page 2`);
+    assert.ok(block.includes(`hreflang="x-default" href="${SITE}/blog/2/"`), `${url}: x-default keeps page 2`);
+  }
+}, !existsSync(join(DIST, 'en', 'blog', '2', 'index.html')) && 'EN page 2 not built (fixtures required)');
 
 distTest('Layout language toggle carries counterpart URLs for navigation', () => {
   const layout = readFileSync(join(ROOT, 'src', 'layouts', 'Layout.astro'), 'utf8');

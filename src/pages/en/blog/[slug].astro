@@ -32,9 +32,9 @@ const slug = post.id.replace(/^en\//, "");
 const esUrl = `https://www.sabatech.dev/blog/${slug}/`;
 const enUrl = `https://www.sabatech.dev/en/blog/${slug}/`;
 const hreflang = [
-  { lang: "es", href: esUrl },
+  ...(hasEs ? [{ lang: "es", href: esUrl }] : []),
   { lang: "en", href: enUrl },
-  { lang: "x-default", href: esUrl },
+  { lang: "x-default", href: hasEs ? esUrl : enUrl },
 ];
 
 const blogPostingJsonLd = {

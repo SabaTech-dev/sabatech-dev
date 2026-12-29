@@ -227,6 +227,16 @@ test('closing rule (strict): signature alone passes', () => {
   assert.equal(errorsFor(r, 'closing').length, 0);
 });
 
+test('closing error message names the heading of the validated language', () => {
+  const es = validatePost(VALID_STRICT.replace(/## Qué vigilar mañana[\s\S]*$/, ''), { mode: 'new' }) as Result;
+  assert.ok(errorsFor(es, 'closing').some((e: Issue) => e.message.includes('## Qué vigilar mañana')), JSON.stringify(es.errors));
+  assert.ok(!errorsFor(es, 'closing').some((e: Issue) => e.message.includes('What to watch tomorrow')));
+
+  const en = validatePost(VALID_EN.replace(/## What to watch tomorrow[\s\S]*$/, ''), { mode: 'new', lang: 'en' }) as Result;
+  assert.ok(errorsFor(en, 'closing').some((e: Issue) => e.message.includes('## What to watch tomorrow')), JSON.stringify(en.errors));
+  assert.ok(!errorsFor(en, 'closing').some((e: Issue) => e.message.includes('Qué vigilar')));
+});
+
 test('wall rule (strict): bullets over 300 chars fail', () => {
   const post = VALID_STRICT.replace(
     '- **Privesc en kTLS** — parchear ya, [aviso en oss-sec](https://seclists.org/oss-sec/2026/q4/1214).',

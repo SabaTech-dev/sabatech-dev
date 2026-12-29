@@ -296,7 +296,9 @@ export function validatePost(text, { mode, lang = 'es' }) {
     const hasClosing = lines.some((l) => /^##\s+Qué vigilar/i.test(l) || (isEn && EN_CLOSING_RE.test(l)));
     const hasSignature = lines.some((l) => /^\*[^*]+\*\.?\s*$/.test(l) && /\]\(https?:\/\/|\bsabatech/i.test(l));
     if (!hasClosing && !hasSignature) {
-      add('closing', lines.length, 'falta el cierre ("## Qué vigilar…" / "## What to watch tomorrow") o la firma con enlace interno');
+      add('closing', lines.length, isEn
+        ? 'missing the "## What to watch tomorrow" closing or the signature with an internal link'
+        : 'falta el cierre "## Qué vigilar mañana" o la firma con enlace interno');
     }
 
     // English template: every story section carries a "> **Why it matters:**" callout.

@@ -23,14 +23,16 @@ export default defineConfig({
     mdx(),
     sitemap({
       // ponytail: only blog posts carry per-URL lastmod, from their frontmatter;
-      // both languages share the same alternate links (x-default = Spanish).
+      // x-default is the Spanish counterpart when it exists, otherwise the English one.
       serialize(item) {
         const site = 'https://www.sabatech.dev';
-        if (/^https:\/\/www\.sabatech\.dev\/(?:en\/)?blog\/(?:\d+\/)?$/.test(item.url)) {
+        const indexMatch = /^https:\/\/www\.sabatech\.dev\/(en\/)?blog\/(\d+)?\/?$/.exec(item.url);
+        if (indexMatch) {
+          const page = indexMatch[2] ? `${indexMatch[2]}/` : '';
           item.links = [
-            { url: `${site}/blog/`, lang: 'es' },
-            { url: `${site}/en/blog/`, lang: 'en' },
-            { url: `${site}/blog/`, lang: 'x-default' },
+            { url: `${site}/blog/${page}`, lang: 'es' },
+            { url: `${site}/en/blog/${page}`, lang: 'en' },
+            { url: `${site}/blog/${page}`, lang: 'x-default' },
           ];
           return item;
         }
@@ -46,7 +48,7 @@ export default defineConfig({
         item.links = [
           ...(hasEs ? [{ url: esUrl, lang: 'es' }] : []),
           ...(hasEn ? [{ url: enUrl, lang: 'en' }] : []),
-          { url: esUrl, lang: 'x-default' },
+          { url: hasEs ? esUrl : enUrl, lang: 'x-default' },
         ];
         const file = prefix ? enFile : esFile;
         if (!existsSync(file)) return item;

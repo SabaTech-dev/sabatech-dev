@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -64,14 +64,14 @@ Rust 1.95 cuts incremental build times by 30%.
 *Daily Tech Radar by SabaTech — [sabatech.dev](https://sabatech.dev)*
 `;
 
-function runDryRun(radarDir: string, date = DATE) {
+function runDryRun(radarDir: string, date = DATE, repoDir = ROOT) {
   return spawnSync('bash', [SCRIPT, date], {
     encoding: 'utf8',
     env: {
       ...process.env,
       PUBLISH_DRY_RUN: '1',
       PUBLISH_RADAR_DIR: radarDir,
-      PUBLISH_REPO_DIR: ROOT,
+      PUBLISH_REPO_DIR: repoDir,
     },
   });
 }
@@ -130,6 +130,46 @@ test('PUBLISH_DRY_RUN publishes the Spanish edition and reports English pending 
     assert.ok(paths[0].endsWith(`src/content/blog/${SLUG}.md`));
     const vEs = spawnSync(process.execPath, [VALIDATOR, '--new', paths[0]], { encoding: 'utf8' });
     assert.equal(vEs.status, 0, `ES validation failed: ${vEs.stdout}${vEs.stderr}`);
+  });
+});
+
+test('PUBLISH_DRY_RUN backfills only the English post when the Spanish one already exists', () => {
+  withReports((radarDir) => {
+    const enReport = join(radarDir, `${DATE}.en.md`);
+    writeFileSync(enReport, EN_REPORT);
+    const repoDir = mkdtempSync(join(TMP_ROOT, 'publish-backfill-'));
+    try {
+      const esPost = join(repoDir, 'src', 'content', 'blog', `${SLUG}.md`);
+      const enPost = join(repoDir, 'src', 'content', 'blog', 'en', `${SLUG}.md`);
+      mkdirSync(join(repoDir, 'src', 'content', 'blog'), { recursive: true });
+      symlinkSync(join(ROOT, 'scripts'), join(repoDir, 'scripts'));
+      writeFileSync(esPost, '---\ntitle: "Radar Tecnológico: Rust 1.95 acelera los builds"\n---\n');
+
+      const r = runDryRun(radarDir, DATE, repoDir);
+      assert.equal(r.status, 0, `dry run failed:\n${r.stdout}\n${r.stderr}`);
+      assert.match(r.stdout, /BACKFILL_EN:/, `expected backfill notice:\n${r.stdout}`);
+      const paths = [...r.stdout.matchAll(/POST_WRITTEN:\s*(\S+)/g)].map((m) => m[1]);
+      assert.equal(paths.length, 1, `expected only the EN backfill post:\n${r.stdout}`);
+      assert.ok(paths[0].endsWith(`src/content/blog/en/${SLUG}.md`));
+      const vEn = spawnSync(process.execPath, [VALIDATOR, '--new', '--lang', 'en', paths[0]], { encoding: 'utf8' });
+      assert.equal(vEn.status, 0, `EN validation failed: ${vEn.stdout}${vEn.stderr}`);
+
+      mkdirSync(join(repoDir, 'src', 'content', 'blog', 'en'), { recursive: true });
+      writeFileSync(enPost, '---\ntitle: "Tech Radar: Rust 1.95 speeds up builds"\nlang: "en"\n---\n');
+      const both = runDryRun(radarDir, DATE, repoDir);
+      assert.equal(both.status, 0);
+      assert.match(both.stdout, /SKIP:/);
+      assert.equal([...both.stdout.matchAll(/POST_WRITTEN:/g)].length, 0);
+
+      rmSync(enPost);
+      rmSync(enReport);
+      const noEnReport = runDryRun(radarDir, DATE, repoDir);
+      assert.equal(noEnReport.status, 0);
+      assert.match(noEnReport.stdout, /SKIP:/);
+      assert.equal([...noEnReport.stdout.matchAll(/POST_WRITTEN:/g)].length, 0);
+    } finally {
+      rmSync(repoDir, { recursive: true, force: true });
+    }
   });
 });
 
