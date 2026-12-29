@@ -1,8 +1,19 @@
 import { test, expect } from '@playwright/test';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
+const PAGE_SIZE = 12;
 const POST_LINK = 'a[href^="/blog/"]:not([href="/blog/rss.xml"])';
-// Exclude pagination URLs (/blog/2, /blog/3, /blog/4) from post-card links.
-const POST_CARD = `${POST_LINK}:not([href="/blog/2"]):not([href="/blog/3"]):not([href="/blog/4"])`;
+// Post-card hrefs: blog links except pagination URLs (/blog/2, /blog/3, ...).
+const cardHrefs = (page: import('@playwright/test').Page) =>
+  page.locator(POST_LINK).evaluateAll((els) =>
+    els.map((el) => el.getAttribute('href')).filter((h) => h && !/^\/blog\/\d+\/?$/.test(h)));
+// The archive grows daily: derive the page count from the source posts instead of pinning it.
+const publishedPosts = readdirSync(join(process.cwd(), 'src/content/blog'))
+  .filter((f) => f.endsWith('.md'))
+  .filter((f) => !/^draft:\s*true\s*$/m.test(readFileSync(join(process.cwd(), 'src/content/blog', f), 'utf8'))).length;
+const pages = Math.max(1, Math.ceil(publishedPosts / PAGE_SIZE));
+const lastPageCount = publishedPosts - PAGE_SIZE * (pages - 1);
 
 test('blog index paginates 12 posts per page with accessible navigation', async ({ page }) => {
   const errors: string[] = [];
@@ -12,22 +23,28 @@ test('blog index paginates 12 posts per page with accessible navigation', async 
   await page.goto('/blog');
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('h2.blog-month__title').first()).toBeVisible();
-  const firstPageLinks = await page.locator(POST_CARD).evaluateAll((els) => els.map((el) => el.getAttribute('href')));
-  expect(firstPageLinks.length).toBe(12);
-  expect(new Set(firstPageLinks).size).toBe(12);
+  const firstPageLinks = await cardHrefs(page);
+  expect(firstPageLinks.length).toBe(Math.min(PAGE_SIZE, publishedPosts));
+  expect(new Set(firstPageLinks).size).toBe(firstPageLinks.length);
+
+  if (pages < 2) {
+    await expect(page.getByRole('link', { name: /Página siguiente/i })).toHaveCount(0);
+    expect(errors).toEqual([]);
+    return;
+  }
 
   const next = page.getByRole('link', { name: /Página siguiente/i });
   await expect(next).toHaveAttribute('href', '/blog/2');
   await next.click();
   await expect(page).toHaveURL(/\/blog\/2\/?$/);
-  expect(await page.locator(POST_CARD).count()).toBe(12);
+  expect((await cardHrefs(page)).length).toBe(PAGE_SIZE);
 
-  const secondPageLinks = await page.locator(POST_CARD).evaluateAll((els) => els.map((el) => el.getAttribute('href')));
+  const secondPageLinks = await cardHrefs(page);
   expect(secondPageLinks.some((href) => firstPageLinks.includes(href))).toBe(false);
   await expect(page.getByRole('link', { name: /Página anterior/i })).toHaveAttribute('href', '/blog');
 
-  await page.goto('/blog/4');
-  expect(await page.locator(POST_CARD).count()).toBe(11);
+  await page.goto(`/blog/${pages}`);
+  expect((await cardHrefs(page)).length).toBe(lastPageCount);
   await expect(page.getByRole('link', { name: /Página siguiente/i })).toHaveCount(0);
   expect(errors).toEqual([]);
 });
