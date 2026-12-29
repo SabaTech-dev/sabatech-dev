@@ -122,7 +122,11 @@ Configuración vigente, DNS, variables de entorno y ruta heredada de autoalojami
 
 ## 📄 Licencia
 
-© 2026 SabaTech. Todos los derechos reservados.
+Este repositorio se publica bajo la [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) (texto completo en `LICENSE`).
+
+Se permite el uso personal, educativo, de investigación y sin ánimo de lucro, incluida la modificación y distribución no comerciales con la advertencia de licencia y copyright. Cualquier uso con propósito comercial requiere una licencia comercial aparte; escríbenos a `jmsabaris@sabatech.dev`. Las marcas, logotipos y el nombre SabaTech no se conceden bajo esta licencia.
+
+© 2026 SabaTech.
 
 ---
 
