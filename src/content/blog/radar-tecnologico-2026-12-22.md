@@ -1,14 +1,9 @@
 ---
-title: "Radar Tecnológico — 22 de diciembre de 2026"
-description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 22 de diciembre de 2026."
+title: "Radar Tecnológico: Anthropic exige retención de datos por defecto"
+description: "Opus 5.6 activa retención obligatoria, Mistral Discovery lleva la IA fronteriza a la ciencia abierta, Gemini Helium aprieta costes y Ruby 4.1 marca récord de eficiencia. Radar del 22 de diciembre de 2026."
 pubDate: "2026-12-22"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
----
----
-title: "Radar Tecnológico: Anthropic exige retención de datos por defecto"
-description: "Opus 5.6 activa retención obligatoria, Mistral Discovery lleva la IA fronteriza a la ciencia abierta, Gemini Helium aprieta costes y Ruby 4.1 marca récord de eficiencia. Radar del 22 de diciembre de 2026."
-pubDate: 2026-12-22
 ---
 
 Anthropic se ha pasado el lunes entero en la portada técnica por los motivos que ningún CTO quiere: retención de datos obligatoria, salvaguardas que frenan auditorías legítimas y una tesis de mercado que apunta a presión reguladora. Al otro lado, Mistral abre la IA fronteriza a la ciencia y Google responde con pura eficiencia.
