@@ -62,7 +62,7 @@ const EN_INTERNAL_METADATA_PATTERNS = [
   { re: /Execution\s*:/i, label: 'line "Execution:"' },
   { re: /Cut-off time\s*:/i, label: 'line "Cut-off time:"' },
   {
-    re: /\bcron\s+(?:\d{1,2}:\d{2}|\bjob\b|\bschedule\b|\bat\b|\bdaily\b|\bruns?\b)|\b(?:via|by|through)\s+cron\b/i,
+    re: /\bcron\s+\d{1,2}:\d{2}\b|\b\d{1,2}:\d{2}\s+cron\b|\b(?:via|by|through)\s+cron\b|\bcron\s+job\s+(?:at|every|on|that)\b|\bcron\s+(?:schedule|daily|trigger)\b/i,
     label: 'cron (internal capture)',
   },
   { re: /Internal note\b/i, label: 'Internal note' },
