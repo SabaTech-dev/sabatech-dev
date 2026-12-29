@@ -2,54 +2,19 @@
 
 ## Componentes Base
 
-### Hero
-**Path:** `src/components/Hero.astro`
+### Logo
+**Path:** `src/components/Logo.astro`
+Forma canónica de usar el logotipo «L1 Escudo-circuito» en el sitio (geometría sincronizada con `scripts/brand/generate-brand.mjs`).
+
 **Props:**
-- `badge?: string` — Badge opcional
-- `headline: string` — Título principal (obligatorio)
-- `subheadline?: string` — Subtítulo opcional
-- `ctaText: string` — Texto del botón principal (obligatorio)
-- `ctaHref: string` — Enlace del botón principal (obligatorio)
-- `secondaryCtaText?: string` — Texto del botón secundario
-- `secondaryCtaHref?: string` — Enlace del botón secundario
-- `variant?: "default" | "gradient" | "dark"` — Variante visual
+- `variant?: "icon-only" | "horizontal" | "stacked"` — Variante (por defecto, `"horizontal"`)
+- `class?: string` — Clases adicionales
+- `href?: string` — Si se indica, envuelve el logotipo en un enlace con `aria-label`
 
 **Usage:**
 ```astro
-<Hero
-  badge="AI Security"
-  headline="SabaTech"
-  subheadline="Consultoría QA & Security para Agentes IA"
-  ctaText="Contactar"
-  ctaHref="/contact"
-  variant="gradient"
-/>
-```
-
-### PricingCard
-**Path:** `src/components/PricingCard.astro`
-**Props:**
-- `title: string` — Título del plan
-- `price: string` — Precio (ej: "€5,000")
-- `period?: string` — Período (ej: "/mes", "/one-time")
-- `description: string` — Descripción del plan
-- `features: string[]` — Lista de features
-- `ctaText: string` — Texto del botón
-- `ctaHref: string` — Enlace del botón
-- `variant?: "default" | "featured" | "secondary"` — Variante visual
-
-**Usage:**
-```astro
-<PricingCard
-  title="Quick Assessment"
-  price="€5,000"
-  period="/one-time"
-  description="Auditoría rápida de seguridad para agentes IA"
-  features={["OWASP ASI", "EU AI Act", "2-3 semanas"]}
-  ctaText="Empezar"
-  ctaHref="/contact"
-  variant="default"
-/>
+<Logo variant="horizontal" href="/" />
+<Logo variant="icon-only" />
 ```
 
 ### ContactForm
@@ -195,7 +160,7 @@ Prohibido escribir hex de la identidad antigua (o cualquier hex de marca) a mano
 </Button>
 
 <!-- ❌ BAD -->
-<a href="/contact" class="px-5 py-2.5 bg-primary-red text-white">
+<a href="/contact" class="px-5 py-2.5 bg-primary text-midnight">
   Contactar
 </a>
 ```
