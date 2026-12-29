@@ -590,6 +590,10 @@ test('English internal metadata marker cron only flags capture-time contexts', (
   const legitResult = validatePost(VALID_EN.replace('Rust 1.95 cuts incremental build times by 30%.', legit),
     { mode: 'new', lang: 'en' }) as Result;
   assert.equal(errorsFor(legitResult, 'internal-metadata').length, 0, JSON.stringify(legitResult.errors));
+  const prose = 'it is enough for the updater, cron job or system tool to be signed by an upstream you trust.';
+  const proseResult = validatePost(VALID_EN.replace('Rust 1.95 cuts incremental build times by 30%.', prose),
+    { mode: 'new', lang: 'en' }) as Result;
+  assert.equal(errorsFor(proseResult, 'internal-metadata').length, 0, 'cron job in technical prose is not capture metadata');
 
   for (const line of [
     'Captured by the 20:15 cron job.',
