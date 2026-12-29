@@ -6,13 +6,18 @@ const SITE = "https://www.sabatech.dev";
 const pages = [
   ["QA Framework", "/qa-framework", "The first QA framework built for AI-assisted development: automated E2E testing, quality gates and agentic test generation."],
   ["Security Audit", "/security", "Auditorías de seguridad IA para aplicaciones agénticas: OWASP Agentic Apps 2026, EU AI Act, NIST AI RMF, pentesting y vulnerability assessment."],
-  ["Orquestación", "/orquestacion", "Sistema operativo para agentes de IA: orquestación multi-agente, memoria persistente y pipelines de seguridad."],
+  ["Orquestación", "/saba-agent-os", "Sistema operativo para agentes de IA: orquestación multi-agente, memoria persistente y pipelines de seguridad."],
   ["Saba LLM Auto-Train", "/saba-llm-auto-train", "Entrenamiento y fine-tuning automatizado de LLMs."],
   ["Saba Agent OS", "/saba-agent-os", "Sistema operativo para agentes de IA."],
   ["Asistente Conversacional", "/asistente-conversacional", "Asistente conversacional de voz 100% offline: pipeline en tiempo real ASR → LLM → TTS."],
   ["Pricing", "/pricing", "Planes y precios de SabaTech."],
   ["About", "/about", "Sobre SabaTech."],
   ["Team", "/team", "El equipo de SabaTech."],
+  ["Contacto", "/contact", "Formulario de contacto con SabaTech."],
+  ["José Sabarís", "/jose", "Perfil y experiencia de José Manuel Sabarís García."],
+  ["Privacidad", "/privacy", "Política de privacidad."],
+  ["Términos", "/terms", "Términos y condiciones."],
+  ["Cookies", "/cookies", "Política de cookies."],
 ];
 
 export async function GET({ site }: APIContext) {
@@ -23,6 +28,7 @@ export async function GET({ site }: APIContext) {
     "# SabaTech",
     "",
     "> SabaTech desarrolla herramientas self-hosted para equipos que llevan LLMs a producción: QA-FRAMEWORK (el primer framework de QA para desarrollo asistido por IA), auditoría de seguridad agéntica (OWASP Agentic Apps 2026, EU AI Act, NIST AI RMF) y orquestación multi-agente. Contenido técnico en español e inglés.",
+    "> Última actualización: 2026-12-29.",
     "",
     ...pages.map(([name, path, desc]) => `- [${name}](${SITE}${path}): ${desc}`),
     "",
@@ -32,7 +38,7 @@ export async function GET({ site }: APIContext) {
     "",
     "## Contacto",
     "",
-    "- [RSS del blog](${SITE}/rss.xml): feed completo para suscripción.",
+    `- [RSS del blog](${SITE}/blog/rss.xml): feed completo para suscripción.`,
     "- Contenido generado y verificado por el equipo SabaTech (humano + agentes de IA).",
     "",
   ];

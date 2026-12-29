@@ -2,18 +2,19 @@
 title: "Radar Tecnológico: OpenCode v2.6.0 mata Electron"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 17 de diciembre de 2026."
 pubDate: "2026-12-17"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 
 ## TL;DR
 
-1. **OpenCode v2.6.0 mata Electron** — desktop nativo en Rust ("Rune"): hasta 100× más rápido, 40 MB RAM, instaladores 40% menores. La noticia dev-tools #1 de HN (559 pts).
-2. **Mistral 5 "NemoChonks" (Nano + Flash)** — open-weight con NVIDIA: Nano 95B/7B activos en 1 GPU Hopper, Flash 422B/24B activos al nivel del open frontier (DeepSeek/GLM/Qwen).
-3. **CVE-2026-145930 "Dirty Wrap"** — privesc kernel Linux (kTLS) en TODOS los kernels v4.20 (2018) → v7.4-rc6; fixes en stable desde el 14-dic. Acción inmediata para parques de servers.
-4. **Safari 27.3** — **Temporal** llega a JavaScript (la mayor adición al lenguaje en años), CSS `@function`/`if()`/`corner-shape`, `popover="hint"`.
-5. **Go 1.28 RC** — builds ~20% más rápidos, APIs SIMD en stdlib, `sync.Counter`, `vetfiles`/`cgobindings` experimentales.
-6. **Anthropic Claude Conjectures** — catálogo abierto de cientos de descubrimientos biológicos generados por enjambres de agentes + $100M en grants: el discovery agéntico se productiza.
+- **OpenCode v2.6.0 mata Electron** — [Rune en Rust](https://opencode.ai/changelog/v2.6.0): hasta 100× más rápido, 40 MB RAM, instaladores 40% menores; 559 pts en HN.
+- **Mistral 5 NemoChonks** — [anuncio oficial](https://mistral.ai/news/mistral-5/): Nano 95B/7B activos en 1 GPU Hopper y Flash 422B/24B activos al nivel del open frontier.
+- **CVE-2026-145930 «Dirty Wrap»** — [aviso oss-sec](https://seclists.org/oss-sec/2026/q4/1214): privesc kTLS en kernels v4.20 (2018) a v7.4-rc6; parches estables desde el 14-dic.
+- **Safari 27.3** — [WebKit](https://webkit.org/blog/18661/webkit-features-for-safari-27-3/): Temporal en JavaScript, CSS `@function`/`if()`/`corner-shape` y `popover="hint"`.
+- **Go 1.28 RC** — [notas de versión](https://go.dev/doc/go1.28): builds ~20% más rápidos, APIs SIMD en stdlib, `sync.Counter` y experimentos `vetfiles`/`cgobindings`.
+- **Anthropic Claude Conjectures** — [catálogo abierto](https://www.anthropic.com/conjectures): cientos de conjeturas biológicas de agentes y $100M en grants para verificarlas.
 
 ---
 
@@ -58,15 +59,19 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 - Updates delta binarios verificados; browser embebido sandboxizado con H.264/HEVC.
 - **Breaking:** Web UI exige JSPI (Chrome/Edge 137+, Firefox 153+, Safari 27+); re-pairing de sesiones web; plugins GUI migrados; Linux glibc 2.31+ y CPUs con SSE4.2+POPCNT.
 - **Nota v2.6.1** ya publicada (fixes de upgrade Web UI).
+> **Por qué importa:** reducir el arranque y la memoria del escritorio elimina una barrera de adopción en equipos que trabajan con sesiones largas y múltiples subagentes.
 - **Fuente:** [OpenCode](https://opencode.ai/changelog/v2.6.0)
 
 ### Go 1.28 Release Candidate
 - **Builds ~20% más rápidos** (early export, generics más baratos); objetos ~20% menores; build cache con trim por tamaño y detección de disco casi lleno.
 - **Lenguaje:** omisión del tipo en composite literals cuando se infiere (`var p *Point = {1, 2}`); `string(int)` restringido a byte/rune (vet check promovido a lenguaje).
-- **stdlib:** paquetes **`simd`** (portable, multi-compilación runtime-adaptive) + `simd/archsimd`; **`sync.Counter`** sharded para counters concurrentes; perfil **`procmem`** (cierra el gap heap-profile vs RSS); `net/http.Transport` reescrito (pool unificado H1/H2, límites consistentes, coalescing de dials); límites de parseo de forms/query (`Server.QueryLimits` etc.); **UPKI revocation checking automático** en TLS; **ML-DSA-44** requerido en sum.golang.org (PQC) + optimizaciones ML-KEM/ML-DSA/SHA-3.
+- **stdlib simd:** paquetes **`simd`** (portable, multi-compilación runtime-adaptive) + `simd/archsimd`; **`sync.Counter`** sharded para counters concurrentes; perfil **`procmem`** (cierra el gap heap-profile vs RSS).
+- **stdlib red y parsing:** `net/http.Transport` reescrito (pool unificado H1/H2, límites consistentes, coalescing de dials); límites de parseo de forms/query (`Server.QueryLimits` etc.).
+- **stdlib cripto:** **UPKI revocation checking automático** en TLS; **ML-DSA-44** requerido en sum.golang.org (PQC) + optimizaciones ML-KEM/ML-DSA/SHA-3.
 - **GOEXPERIMENT:** `vetfiles` (el autor de un paquete publica analizadores que `go test` corre en su paquete y sus importadores — guardrails de API sin toolchain central), `cgobindings` (**cgo sin toolchain C**), `simd`.
 - **Wasm:** nuevo puerto 32-bit `wasip1/wasm32`; stack switching experimental (binarios ~7% menores).
 - Release esperada: **febrero 2027**.
+> **Por qué importa:** el paquete `simd` portable y los guardrails de API en `go test` acercan el rendimiento de bajo nivel y la disciplina de revisión al flujo estándar del lenguaje.
 - **Fuente:** [Go](https://go.dev/doc/go1.28)
 
 ### Otros dev-tools (Lobsters/HN)
@@ -80,11 +85,13 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 - **JavaScript: Temporal shippeado** — PlainDate/PlainTime/Instant/ZonedDateTime/Duration inmutables; meses 1-12; DST correcto (add days ≠ add hours); integración Intl y calendarios no-gregorianos. Empieza la migración real fuera de luxon/date-fns/dayjs.
   - También: helpers de Iterator (`includes`, `join`, `chunks`, `windows`, `zip`), Explicit Resource Management (`using`), `import defer`, `import ... with { type: "text" }`.
-- **CSS:** `@function` (funciones custom con `result`), `if()` condicional inline (`media()`/`supports()`/`style()`), `attr()` tipado en cualquier propiedad, **`random-item()`** (primero del mundo; scoping element-scoped), **`corner-shape`** (squircle/bevel/scoop/notch/superellipse, animables), `wrap-inside` y `white-space-trim` (primeros del mundo), `justify-self: center` en bloques, `::marker` con `content`, `inherit()`, `calc-mix()`, `hyphenate-limit-lines` unprefixed.
+- **CSS funcional y condicional:** `@function` (funciones custom con `result`), `if()` condicional inline (`media()`/`supports()`/`style()`), `attr()` tipado en cualquier propiedad, **`random-item()`** (primero del mundo; scoping element-scoped).
+- **CSS de forma y texto:** **`corner-shape`** (squircle/bevel/scoop/notch/superellipse, animables), `wrap-inside` y `white-space-trim` (primeros del mundo), `justify-self: center` en bloques, `::marker` con `content`, `inherit()`, `calc-mix()`, `hyphenate-limit-lines` unprefixed.
 - **HTML:** `popover="hint"` (tooltips que no cierran popovers auto), `<dialog closedby="any">`, `interactive-widget` en viewport meta (teclado móvil), `headingoffset`/`headingreset`.
 - **Red:** streaming request bodies en `fetch()` (subir comprimiendo al vuelo con `CompressionStream`).
 - **WASM:** relaxed SIMD + **Memory64**. **WebGPU:** subgroups. **WebCodecs ImageDecoder**. WebRTC fallback software AV1.
 - Producto: Vertical Tabs, Adaptive Dark Mode, Siri AI sobre páginas (问答 sobre contenido no scrolleado). 87 features + 435 fixes (>1500 fixes en 2026).
+> **Por qué importa:** Temporal y las nuevas primitivas de CSS reducen la dependencia de bibliotecas externas para fechas, dibujo condicional y componentes de interfaz.
 - **Fuente:** [WebKit](https://webkit.org/blog/18661/webkit-features-for-safari-27-3/)
 
 ---
@@ -103,6 +110,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
   ```
   Blacklist simple NO basta; restringir usernamespaces no basta donde `tls` autocarga.
 - Exploit determinista en ≥v6.5; writeup: agus.red/DirtyWrap · repo: github.com/agusnicco/DirtyWrap.
+> **Por qué importa:** el módulo `tls` se autocarga en despliegues habituales y permite escapar de contenedores, por lo que la suspensión del módulo es una mitigación de emergencia mientras se aplican los parches estables.
 - Fuente primaria (oss-sec): [oss-sec](https://seclists.org/oss-sec/2026/q4/1214)
 
 ### PHP CVE-2026-128988 — shell escaping bypass con charsets legacy
@@ -170,3 +178,12 @@ Jornada dominada por preguntas de advice básico (condicionales, punteros, styli
 6. [GitHub](https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp) — advisory PHP
 7. [Anthropic](https://www.anthropic.com/conjectures) — Claude Conjectures
 8. [Edwin Gao](https://edwingao.com/posts/shrinking-half-life-of-an-inference-advantage) — ensayo inferencia
+
+## Qué vigilar mañana
+
+- La velocidad de adopción de Rune en escritorios de desarrollo y si la migración de plugins GUI arrastra fricción real en entornos existentes.
+- El despliegue de los parches estables de «Dirty Wrap» en distribuciones con backports y la eficacia de la suspensión temporal del módulo `tls`.
+- La llegada de Temporal a más navegadores y la consolidación de los experimentos `vetfiles` y `cgobindings` en Go 1.28.
+
+---
+*Radar Tecnológico diario de SabaTech — [sabatech.dev](https://sabatech.dev) · [Contacto](https://sabatech.dev/contact)*

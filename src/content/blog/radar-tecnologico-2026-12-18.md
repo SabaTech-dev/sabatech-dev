@@ -2,6 +2,7 @@
 title: "Radar Tecnológico: Mistral 5 (NemoChonks)"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 18 de diciembre de 2026."
 pubDate: "2026-12-18"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
@@ -113,7 +114,7 @@ Mientras, en infraestructura y seguridad:
 
 ## Qué vigilar mañana
 
-La oleada de previews del día pide verificación: los benchmarks de cifras de Mistral 5 y Gemini Helium convendrá leerlos con la misma lupa que recomienda la auditoría de Hamel, especialmente los evaluaciones internos sin traces públicos. Rattle, con su preview sin mantenimiento, merece seguimiento por su tesis más que por su uso inmediato: si la verificación formal se vuelve el estándar de QA para código generado por agentes, las herramientas del ecosistema (CI, review, supply chain) cambiarán de contrato. Y en infraestructura, el alcance real del incidente de Contabo es la variable abierta: qué clientes, qué ventanas y qué remediación.
+La oleada de previews del día pide verificación: los benchmarks de cifras de Mistral 5 y Gemini Helium convendrá leerlos con la misma lupa que recomienda la auditoría de Hamel, especialmente las evaluaciones internas sin trazas públicas. Rattle, con su preview sin mantenimiento, merece seguimiento por su tesis más que por su uso inmediato: si la verificación formal se vuelve el estándar de QA para código generado por agentes, las herramientas del ecosistema (CI, review, supply chain) cambiarán de contrato. Y en infraestructura, el alcance real del incidente de Contabo es la variable abierta: qué clientes, qué ventanas y qué remediación.
 
 ---
 *Radar Tecnológico diario de SabaTech — [sabatech.dev](https://sabatech.dev) · [Contacto](https://sabatech.dev/contact)*

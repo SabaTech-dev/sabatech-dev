@@ -1,4 +1,6 @@
 ---
+import type { GetStaticPathsOptions, Page } from "astro";
+import type { CollectionEntry } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import Section from "../../components/Section.astro";
 import Container from "../../components/Container.astro";
@@ -8,17 +10,21 @@ import Button from "../../components/Button.astro";
 import { getCollection } from "astro:content";
 import { serializeJsonLd } from "../../lib/jsonld";
 
-const posts = (await getCollection("blog", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  const posts = (await getCollection("blog", ({ data }) => !data.draft))
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  return paginate(posts, { pageSize: 12 });
+}
 
-// all editions, grouped by month (most recent first)
+const { page } = Astro.props as { page: Page<CollectionEntry<"blog">> };
+
 interface MonthGroup {
   key: string;
   label: string;
-  posts: typeof posts;
+  posts: typeof page.data;
 }
 const monthGroups: MonthGroup[] = [];
-for (const post of posts) {
+for (const post of page.data) {
   const d = post.data.pubDate;
   const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
   let group = monthGroups.find((g) => g.key === key);
@@ -36,13 +42,6 @@ const blogGraphJsonLd = {
   url: "https://www.sabatech.dev/blog",
   inLanguage: "es",
   publisher: { "@type": "Organization", name: "SabaTech", url: "https://www.sabatech.dev" },
-  blogPost: posts.map((p) => ({
-    "@type": "BlogPosting",
-    headline: p.data.title,
-    description: p.data.description,
-    datePublished: p.data.pubDate.toISOString(),
-    url: `https://www.sabatech.dev/blog/${p.id}`,
-  })),
 };
 
 function formatDate(date: Date) {
@@ -63,6 +62,8 @@ function formatDate(date: Date) {
       "blog.subscribe": "Subscribe to receive updates on AI security and QA automation.",
       "blog.getNotified": "Get Notified",
       "blog.rss": "Or subscribe to the RSS feed",
+      "blog.prev": "Previous page",
+      "blog.next": "Next page",
     },
     es: {
       "blog.title": "Blog",
@@ -71,6 +72,8 @@ function formatDate(date: Date) {
       "blog.subscribe": "Suscríbete para recibir novedades sobre seguridad IA y automatización QA.",
       "blog.getNotified": "Recibir Avisos",
       "blog.rss": "O suscríbete al feed RSS",
+      "blog.prev": "Página anterior",
+      "blog.next": "Página siguiente",
     },
   })} />
   <Section variant="dark" padding="lg">
@@ -122,6 +125,22 @@ function formatDate(date: Date) {
             <p class="text-slate-400 mb-4" data-i18n="blog.empty">No posts yet. Check back soon!</p>
           </div>
         )}
+
+        <nav class="flex items-center justify-between gap-4 mt-10" aria-label="Paginación del blog">
+          {page.url.prev ? (
+            <a href={page.url.prev} rel="prev" class="text-teal-brand hover:text-teal-hover transition-colors flex items-center gap-2">
+              <span aria-hidden="true">←</span>
+              <span data-i18n="blog.prev">Página anterior</span>
+            </a>
+          ) : <span></span>}
+          <span class="text-slate-400 text-sm" aria-current="page">Página {page.currentPage} de {page.lastPage}</span>
+          {page.url.next ? (
+            <a href={page.url.next} rel="next" class="text-teal-brand hover:text-teal-hover transition-colors flex items-center gap-2">
+              <span data-i18n="blog.next">Página siguiente</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          ) : <span></span>}
+        </nav>
 
         <div class="text-center mt-12 bg-slate-800/50 rounded-xl p-8 border border-slate-700">
           <p class="text-slate-400 mb-4" data-i18n="blog.subscribe">Subscribe to receive updates on AI security and QA automation.</p>

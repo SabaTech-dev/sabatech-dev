@@ -4,8 +4,8 @@ import type { APIContext } from 'astro';
 
 export async function GET(context: APIContext) {
   const posts = (await getCollection("blog", ({ data }) => !data.draft))
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-    .slice(0, 20);
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  const lastBuildDate = posts[0]?.data.pubDate ?? new Date();
 
   return rss({
     title: 'SabaTech Blog',
@@ -19,6 +19,6 @@ export async function GET(context: APIContext) {
       author: post.data.author,
       categories: post.data.tags,
     })),
-    customData: `<language>en-us</language>`,
+    customData: `<language>es</language>\n<lastBuildDate>${lastBuildDate.toUTCString()}</lastBuildDate>`,
   });
 }
