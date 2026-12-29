@@ -14,7 +14,7 @@ const REMOVED = [
 	["pnpm-workspace.yaml"],
 ].map((parts) => parts.join("/"));
 
-const TEXT_EXT = /\.(ts|astro|mjs|js|sh|json|css|html|md|yml|yaml)$/;
+const CODE_EXT = /\.(ts|astro|mjs|js|json|css|html|yml|yaml|sh)$/;
 const DEAD_REF = new RegExp(
 	[
 		["src", "i18n", ""].join("/"),
@@ -29,12 +29,37 @@ const SELF = ["tests", "unit", "no-dead-code-references.test.ts"].join("/");
 const OG_PRODUCER = ["scripts", "brand", "generate-brand.mjs"].join("/");
 const OG_NAME = ["og-image", "jpg"].join(".");
 
-function textFiles(dir: string): string[] {
+function codeFiles(dir: string): string[] {
 	return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
 		const path = join(dir, entry.name);
-		if (entry.isDirectory()) return textFiles(path);
-		return TEXT_EXT.test(entry.name) && path !== SELF ? [path] : [];
+		if (entry.isDirectory()) return codeFiles(path);
+		return CODE_EXT.test(entry.name) && path !== SELF ? [path] : [];
 	});
+}
+
+function scannedFiles(): string[] {
+	const roots = ["src", "scripts", "tests", ".github"];
+	const configs = ["astro.config.mjs", "package.json", "tsconfig.json"];
+	for (const path of [...roots, ...configs]) {
+		assert.ok(existsSync(path), `expected scan root ${path} missing`);
+	}
+	return [...roots.flatMap(codeFiles), ...configs];
+}
+
+function stripComments(source: string): string {
+	let inHtmlComment = false;
+	return source.split(/\r?\n/).filter((line) => {
+		const trimmed = line.trim();
+		if (inHtmlComment) {
+			if (trimmed.includes("-->")) inHtmlComment = false;
+			return false;
+		}
+		if (trimmed.startsWith("<!--")) {
+			if (!trimmed.includes("-->")) inHtmlComment = true;
+			return false;
+		}
+		return !/^(?:\/\/|\*|\/\*|#)/.test(trimmed);
+	}).join("\n");
 }
 
 test("removed dead files are gone", () => {
@@ -44,12 +69,11 @@ test("removed dead files are gone", () => {
 });
 
 test("no live code references the removed modules, components or image", () => {
-	const files = ["src", "scripts", "tests"].flatMap(textFiles);
 	const hits: string[] = [];
-	for (const file of files) {
+	for (const file of scannedFiles()) {
 		const source = readFileSync(file, "utf8");
 		const content = file === OG_PRODUCER ? source.replaceAll(OG_NAME, "") : source;
-		if (DEAD_REF.test(content)) hits.push(file);
+		if (DEAD_REF.test(stripComments(content))) hits.push(file);
 	}
 	assert.deepEqual(hits, [], `stale references in: ${hits.join(", ")}`);
 });

@@ -15,15 +15,7 @@ YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
 # Check 1: Node.js version
-echo "📦 Check 1: Node.js version"
-NODE_VERSION=$(node --version)
-echo "Node version: $NODE_VERSION"
-if node -e 'process.exit(process.versions.node.localeCompare("22.12.0", "en", { numeric: true }) < 0 ? 1 : 0)'; then
-    echo -e "${GREEN}✓ Node version compatible (>= 22.12.0)${NC}"
-else
-    echo -e "${RED}✗ Node version incompatible (required: >= 22.12.0)${NC}"
-    exit 1
-fi
+"$(dirname "$0")/ci/node-version-gate.sh"
 echo ""
 
 # Check 2: Dependencies installed
