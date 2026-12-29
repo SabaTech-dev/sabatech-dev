@@ -1,0 +1,42 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Container from "../components/Container.astro";
+import Button from "../components/Button.astro";
+---
+
+<Layout
+  title="Page Not Found — SabaTech"
+  description="The page you requested does not exist. Return to the SabaTech homepage or browse our technical radar blog."
+>
+  <script id="i18n-page-translations" type="application/json" set:html={JSON.stringify({
+    en: {
+      "404.badge": "Error 404",
+      "404.title": "Page not found",
+      "404.desc": "The page you are looking for does not exist or has moved. You can go back to the homepage or explore the latest articles on our blog.",
+      "404.home": "Back to home",
+      "404.blog": "Read the blog",
+    },
+    es: {
+      "404.badge": "Error 404",
+      "404.title": "Página no encontrada",
+      "404.desc": "La página que busca no existe o se ha movido. Puede volver al inicio o consultar los últimos artículos de nuestro blog.",
+      "404.home": "Volver al inicio",
+      "404.blog": "Leer el blog",
+    },
+  })} />
+  <section class="py-24 md:py-32">
+    <Container>
+      <div class="max-w-2xl mx-auto text-center">
+        <p class="text-sm font-mono text-teal-brand mb-4" data-i18n="404.badge">Error 404</p>
+        <h1 class="text-4xl md:text-6xl font-extrabold text-slate-50 mb-6" data-i18n="404.title">Page not found</h1>
+        <p class="text-lg text-slate-400 mb-10 leading-relaxed" data-i18n="404.desc">
+          The page you are looking for does not exist or has moved. You can go back to the homepage or explore the latest articles on our blog.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <Button variant="primary" size="lg" href="/" data-i18n="404.home">Back to home</Button>
+          <Button variant="outline" size="lg" href="/blog" data-i18n="404.blog">Read the blog</Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+</Layout>

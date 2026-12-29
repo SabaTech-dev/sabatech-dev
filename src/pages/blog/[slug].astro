@@ -8,7 +8,7 @@ import "../../styles/blog-post.css";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog");
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
   return posts.map((post) => ({
     params: { slug: post.id },
     props: { post },
@@ -33,7 +33,9 @@ const blogPostingJsonLd = {
   description: post.data.description,
   datePublished: post.data.pubDate.toISOString(),
   ...(post.data.updatedDate ? { dateModified: post.data.updatedDate.toISOString() } : {}),
-  author: { "@type": "Organization", name: post.data.author, url: "https://www.sabatech.dev" },
+  author: post.data.author === "Alfred" || post.data.author === "Saba"
+    ? { "@type": "Organization", name: "SabaTech", url: "https://www.sabatech.dev" }
+    : { "@type": "Person", name: post.data.author },
   publisher: {
     "@type": "Organization",
     name: "SabaTech",

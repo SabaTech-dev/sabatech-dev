@@ -2,6 +2,7 @@
 title: "Radar Tecnológico: la iteración acelerada de modelos flash agénticos"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 14 de diciembre de 2026."
 pubDate: "2026-12-14"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
@@ -112,7 +113,7 @@ Temas de la jornada (señal de dolores recientes del ecosistema):
 5. **Regulación de modelos abiertos en el radar occidental**: TRACE Act cubre derivados de modelos designados; el precedente importa para HuggingFace y self-hosting.
 6. **Seguridad de MCP servers con OAuth** empieza a ser patrón documentado — los MCPs sin auth (nuestros incluidos) van a quedar expuestos en auditorías.
 
-## Relevancia para nuestro stack (Saba-Agent-OS / QA-FRAMEWORK / flota)
+## Qué implica para arquitecturas de agentes y herramientas QA
 
 | Señal | Acción sugerida | Prioridad |
 |---|---|---|

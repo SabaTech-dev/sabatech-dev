@@ -11,6 +11,7 @@ import {
   internalLinksFromHtml,
   resolveDistPath,
   robotsSitemapUrl,
+  runChecks,
   xmlLocs,
 } from '../../scripts/ci/check-dist.mjs';
 
@@ -175,5 +176,44 @@ describe('createStaticServer', () => {
   it('blocks path traversal outside the fixture root', async () => {
     const res = await fetch(`${baseUrl}/..%2F..%2Fetc%2Fpasswd`);
     assert.ok(res.status === 404 || res.status === 400);
+  });
+
+  it('serves dist/404.html with status 404 for an unknown route', async () => {
+    const with404 = await mkdtemp(path.join(tmpdir(), 'check-dist-404-'));
+    try {
+      await writeFile(path.join(with404, '404.html'), '<h1>Page not found</h1><a href="/">Home</a>');
+      const server404 = createStaticServer(with404);
+      await new Promise<void>((resolve) => server404.listen(0, '127.0.0.1', resolve));
+      const address = server404.address();
+      assert.ok(address && typeof address === 'object');
+      try {
+        const res = await fetch(`http://127.0.0.1:${address.port}/does-not-exist`);
+        assert.equal(res.status, 404);
+        assert.match(await res.text(), /<h1>Page not found<\/h1>/);
+      } finally {
+        await new Promise<void>((resolve) => server404.close(() => resolve()));
+      }
+    } finally {
+      await rm(with404, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('runChecks 404 gate', () => {
+  it('requires 404.html in dist', async () => {
+    const fixture = await mkdtemp(path.join(tmpdir(), 'check-dist-gate-'));
+    try {
+      await writeFile(path.join(fixture, 'index.html'), '<h1>home</h1>');
+      await writeFile(path.join(fixture, 'sitemap-index.xml'), '<sitemapindex></sitemapindex>');
+      await writeFile(path.join(fixture, 'robots.txt'), 'User-agent: *\nSitemap: https://www.sabatech.dev/sitemap-index.xml\n');
+      await writeFile(path.join(fixture, '_headers'), '');
+      const failures = await runChecks(fixture);
+      assert.ok(
+        failures.some((f) => f.includes('404.html')),
+        `expected a 404.html gate failure, got: ${failures.join('; ')}`,
+      );
+    } finally {
+      await rm(fixture, { recursive: true, force: true });
+    }
   });
 });

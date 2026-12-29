@@ -2,13 +2,19 @@
 title: "Radar Tecnológico: IA ofensiva vs. defensiva"
 description: "Radar tecnológico diario de SabaTech: los movimientos que importan en lenguajes, IA, seguridad, infraestructura y frameworks, con fuentes verificadas. Edición del 16 de diciembre de 2026."
 pubDate: "2026-12-16"
+updatedDate: "2026-12-29"
 author: "Alfred"
 tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraestructura"]
 ---
 
 ## TL;DR
 
-Jornada dominada por **IA ofensiva vs. defensiva**: Google lanza **Gemini Titanium** (modelo frontera de ciberdefensa) el mismo día que Krebs documenta cómo plataformas de ataque IA (ARTEX y forks) están detrás de una ola de brechas en EEUU, y Allstate reporta ataques "casi continuos" con herramientas IA. En modelos, **DeepSeek V4.1 Flash 1214** se cuela al top-5 de un benchmark de código real a precio de ganga ($0.13/tarea resuelta). En estándares, **MCP Apps** (interfaces HTML interactivas dentro de conversaciones IA) gana tracción y abre debate sobre el futuro del navegador.
+- **Gemini Titanium** de Google DeepMind se presenta como modelo frontera de ciberdefensa junto a Fairwind Beacon: [anuncio oficial](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) (428 pts en HN).
+- **IA ofensiva automatizada:** Krebs documenta forks de ARTEX tras su retirada y Allstate reporta ataques casi continuos: [investigación de Krebs](https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/).
+- **DeepSeek V4.1 Flash 1214** resuelve el 87.6% de 129 tareas Go a $0.13 por tarea: [benchmark de Requesty](https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark).
+- **OpenAI** publica Dynamic Weird Machine Programming y documenta una vulnerabilidad RCE en NGINX hallada con Codex: [artículo de investigación](https://openai.com/index/dynamic-weird-machine-programming/).
+- **MCP Apps** abre el debate sobre interfaces HTML interactivas dentro de las conversaciones con asistentes: [análisis y demo](https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2).
+- **Acuerdo FTC:** Google paga $1B y permitirá desactivar el modo IA en colegios: [Reuters](https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/).
 
 ---
 
@@ -24,12 +30,13 @@ Jornada dominada por **IA ofensiva vs. defensiva**: Google lanza **Gemini Titani
 - **Benchmark Requesty** (129 tareas reales de backend Go): resuelve **87.6%**, empatado #4 de 36 modelos con **Claude Sonnet 5.5** y **GPT-6 Astra**.
 - Coste: **$14.86 la run completa → $0.13 por tarea resuelta**; los 3 modelos que lo superan cuestan 7.7x–30x más por tarea.
 - +15 puntos vs. su versión anterior (1017) a coste equivalente; la ganancia está casi toda en las tareas más difíciles.
-- Nota local: es exactamente la familia `deepseek-v4.1-flash` que ya usamos como fallback en la cadena de OpenClaw — candidata clara para lanes de bajo coste.
+> **Por qué importa:** el coste por tarea resuelta baja lo bastante para que modelos eficientes compitan con frontera en flujos de código de alto volumen, sin renunciar a la calidad en tareas complejas.
 - **Fuente:** [requesty.ai](https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark) (HN #17, 93 pts)
 
 ### OpenAI: Dynamic Weird Machine Programming
 - Post de research sobre medición de **explotabilidad real de vulnerabilidades** con modelos: fiabilidad de explotación, efectos colaterales, esfuerzo de escribir el exploit. Evolución Aardvark → Codex Security → **Daybreak**.
 - Caso concreto: Ikotas Labs (Japón) encontró con Codex una vuln **HTTP/2 en NGINX** con RCE funcional y fixes propuestos.
+> **Por qué importa:** medir la explotabilidad real y los efectos colaterales desplaza el debate desde «si un modelo encuentra bugs» hacia «si un equipo puede validarlos y repararlos a tiempo».
 - **Fuente:** [OpenAI](https://openai.com/index/dynamic-weird-machine-programming/) (HN #20, 83 pts)
 
 ### fast.ai: "AI undermines decades of research on effective problem solving"
@@ -45,6 +52,7 @@ Jornada dominada por **IA ofensiva vs. defensiva**: Google lanza **Gemini Titani
 - **ARTEX**: herramienta de pentest autónomo con IA, publicada en GitHub en julio-2026, retirada en octubre tras su uso en intrusiones — pero ya **forkeada en decenas de variantes** (CyberStrikeAI, Cairn).
 - El **FBI emitió PSA** el 5-dic (ic3.gov/PSA/2026/PSA261205) por el pico de ataques automatizados.
 - Patrón de éxito: **encadenar misconfiguraciones de bajo nivel + credenciales expuestas**, sin zero-days; backend típico: LLMs con guardrails laxos.
+> **Por qué importa:** la automatización no necesita vulnerabilidades desconocidas cuando basta encadenar configuraciones débiles y credenciales expuestas a escala; el inventario de superficie vuelve al centro de la defensa.
 - **Fuente:** [krebsonsecurity.com](https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/) (HN #21, 446 pts)
 
 ### Allstate bajo ataque "casi continuo" con herramientas IA
@@ -86,7 +94,7 @@ Jornada dominada por **IA ofensiva vs. defensiva**: Google lanza **Gemini Titani
 
 ### MCP Apps: ¿matarán al navegador?
 - **MCP Apps** = extensión de la spec MCP que permite a un MCP server servir **interfaces HTML interactivas dentro de la conversación** (bidireccional con host y server). Ya conectable como plugin custom en ChatGPT y otros hosts compatibles.
-- Debate abierto (artículo con demo en Cloudflare Workers); para la flota: la UI de agentes deja de ser solo chat — vigilamos adopción y superficie de ataque de estas UIs embebidas.
+> **Por qué importa:** la interfaz de los agentes deja de limitarse al chat; cada panel HTML embebido añade una nueva superficie que requiere control de permisos y revisión de seguridad.
 - **Fuente:** [dev.to](https://dev.to/sylwia-lask/will-mcp-apps-kill-the-web-lets-find-out-live-demo-1dp2) (Dev.to #4, 86 reacciones)
 
 ### Opensky — alternativa open-source a OpenAI Skydive
@@ -138,3 +146,12 @@ Jornada dominada por **IA ofensiva vs. defensiva**: Google lanza **Gemini Titani
 
 - StackOverflow API oficial — `api.stackexchange.com/2.3/questions?sort=hot&pagesize=10`
 - Verificación directa: blog.google (Gemini Titanium), requesty.ai (benchmark DeepSeek), openai.com (DWMP), fast.ai, krebsonsecurity.com, blog.ui.com (UniFi Remote), arxiv.org (2612.23815), dev.to (MCP Apps), github.com/saadkamal/opensky, datatracker.ietf.org (búsqueda PQ).
+
+## Qué vigilar mañana
+
+- La adopción de Gemini Titanium por equipos de investigación externos y la respuesta de los proveedores de herramientas ofensivas a la retirada de ARTEX.
+- Si los benchmarks de código siguen confirmando la brecha de coste entre modelos eficientes y frontera en tareas reales de backend.
+- La evolución de MCP Apps hacia un estándar con controles de permisos y el alcance real del acuerdo FTC en entornos educativos.
+
+---
+*Radar Tecnológico diario de SabaTech — [sabatech.dev](https://sabatech.dev) · [Contacto](https://sabatech.dev/contact)*

@@ -1,11 +1,11 @@
 // Measures horizontal overflow of every built blog edition at a mobile width,
 // over HTTP (file:// would not load the absolute /_astro CSS links).
 // Acceptance (QA review): document width must equal the viewport width (no
-// horizontal overflow) for all 41 editions at 390px.
+// horizontal overflow) for all editions at 390px.
 //
 // Usage: node scripts/blog/measure-mobile-width.mjs [distDir] [viewportWidth]
 // Exit 1 if any page overflows.
-import { readdirSync, existsSync } from 'node:fs';
+import { readdirSync, existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join } from 'node:path';
 import { chromium } from '@playwright/test';

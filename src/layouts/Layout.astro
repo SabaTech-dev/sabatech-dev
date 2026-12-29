@@ -11,8 +11,9 @@ interface Props {
   ogType?: string;
   canonicalUrl?: string;
   jsonLd?: object;
+  noindex?: boolean;
   /** Server-rendered language used when the visitor has no stored preference.
-   * The site defaults to "en"; the blog (content written in Spanish) passes "es". */
+   * The site defaults to "en"; Spanish-written pages pass "es". */
   defaultLang?: string;
 }
 
@@ -23,6 +24,7 @@ const {
   ogType = "website",
   canonicalUrl,
   jsonLd,
+  noindex = false,
   defaultLang = "en",
 } = Astro.props;
 
@@ -31,21 +33,35 @@ const canonical = canonicalUrl || new URL(Astro.url.pathname, siteUrl).href;
 const ogImageUrl = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}`;
 
 // Site-wide structured data (Organization + WebSite); merged with page-level jsonLd.
+const orgId = `${siteUrl}/#organization`;
 const siteJsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": orgId,
     name: "SabaTech",
     url: siteUrl,
-    logo: `${siteUrl}/og-image.png`,
+    logo: `${siteUrl}/favicon.svg`,
+    description:
+      "Agentic QA Automation & Security for the AI Era. AI-powered security audits, automated QA testing, and multi-agent orchestration.",
+    sameAs: [
+      "https://github.com/SabaTech-dev",
+      "https://www.linkedin.com/in/josemanuelsabarisgarcia",
+    ],
+    contactPoint: {
+      "@type": "ContactPoint",
+      email: "jmsabaris@sabatech.dev",
+      contactType: "customer service",
+    },
   },
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
     name: "SabaTech",
     url: siteUrl,
     inLanguage: ["es", "en"],
-    publisher: { "@type": "Organization", name: "SabaTech", url: siteUrl },
+    publisher: { "@id": orgId },
   },
 ];
 const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
@@ -61,6 +77,7 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
     <meta name="theme-color" content="#0a1220" />
     <meta name="color-scheme" content="dark" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="author" content="SabaTech" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="application/rss+xml" title="SabaTech Blog" href="/blog/rss.xml" />
@@ -95,12 +112,12 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
   </head>
   <body class="bg-midnight text-slate-50 antialiased">
     <!-- Skip to content link for keyboard navigation / screen readers -->
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-teal-brand focus:text-midnight focus:font-semibold focus:rounded-lg">
+    <a href="#main-content" data-i18n="a11y.skipToContent" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-teal-brand focus:text-midnight focus:font-semibold focus:rounded-lg">
       Skip to main content
     </a>
     <header id="main-header" class="border-b border-slate-800 bg-midnight/95 backdrop-blur-sm sticky top-0 z-50">
       <Container>
-        <nav class="flex items-center justify-between h-16 md:h-20" aria-label="Main navigation">
+        <nav class="flex items-center justify-between h-16 md:h-20" aria-label="Main navigation" data-i18n-aria-label="a11y.mainNav">
           <!-- Logo: horizontal on desktop, icon-only on mobile -->
           <div class="md:hidden">
             <Logo variant="icon-only" href="/" />
@@ -129,6 +146,7 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
                 type="button"
                 class="px-2 py-1.5 text-xs font-bold text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg transition-colors border border-slate-700"
                 aria-label="Switch language: EN | ES"
+                data-i18n-aria-label="a11y.switchLanguageAria"
               >
                 EN | ES
               </button>
@@ -145,13 +163,18 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
               type="button"
               class="p-2 text-xs font-bold text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg border border-slate-700"
               aria-label="Switch language: EN | ES"
+              data-i18n-aria-label="a11y.switchLanguageAria"
             >
               EN | ES
             </button>
             <button
               id="mobile-menu-button"
+              type="button"
               class="p-2 text-slate-400 hover:text-slate-50 hover:bg-slate-800 rounded-lg"
               aria-label="Menu"
+              aria-expanded="false"
+              aria-controls="mobile-menu"
+              data-i18n-aria-label="a11y.menu"
             >
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -199,7 +222,7 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
                 Agentic QA Automation & Security for the AI Era. AI-powered security audits, automated testing, and multi-agent orchestration — protected by our AI agents.
               </p>
               <!-- visually-hidden heading for footer accessibility structure -->
-              <h2 class="sr-only">Footer navigation</h2>
+              <h2 class="sr-only" data-i18n="a11y.footerNav">Footer navigation</h2>
               <div class="flex gap-4">
                 <a href="https://github.com/SabaTech-dev" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-teal-brand transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-brand focus-visible:ring-offset-2 focus-visible:ring-offset-midnight rounded" aria-label="SabaTech on GitHub (opens in new tab)">
                   <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
@@ -255,13 +278,15 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
       const mobileMenu = document.getElementById("mobile-menu");
 
       mobileMenuButton?.addEventListener("click", () => {
-        mobileMenu?.classList.toggle("hidden");
+        const expanded = mobileMenu?.classList.toggle("hidden") === false;
+        mobileMenuButton.setAttribute("aria-expanded", String(expanded));
       });
 
       // Close mobile menu when a nav link is clicked
       document.querySelectorAll(".mobile-nav-link").forEach((link) => {
         link.addEventListener("click", () => {
           mobileMenu?.classList.add("hidden");
+          mobileMenuButton?.setAttribute("aria-expanded", "false");
         });
       });
     </script>
@@ -272,6 +297,12 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
 
       const translations: Record<"en" | "es", Record<string, string>> = {
         en: {
+          "a11y.skipToContent": "Skip to main content",
+          "a11y.mainNav": "Main navigation",
+          "a11y.footerNav": "Footer navigation",
+          "a11y.menu": "Menu",
+          "a11y.switchLanguageAria": "Switch language: EN | ES",
+          "a11y.switchLanguage": "Switch language",
           "nav.home": "Home",
           "nav.qa-framework": "QA Framework",
           "nav.security": "Security",
@@ -327,8 +358,17 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
           "common.form.success": "Message sent successfully!",
           "common.form.error": "Something went wrong. Please try again.",
           "common.form.networkError": "Network error. Please check your connection and try again.",
+          "common.form.nameError": "Please enter your name (2 to 100 characters).",
+          "common.form.emailError": "Please enter a valid email address.",
+          "common.form.messageError": "Please enter a message (10 to 2000 characters).",
         },
         es: {
+          "a11y.skipToContent": "Saltar al contenido principal",
+          "a11y.mainNav": "Navegación principal",
+          "a11y.footerNav": "Navegación del pie de página",
+          "a11y.menu": "Menú",
+          "a11y.switchLanguageAria": "Cambiar idioma: EN | ES",
+          "a11y.switchLanguage": "Cambiar idioma",
           "nav.home": "Inicio",
           "nav.qa-framework": "Framework QA",
           "nav.security": "Seguridad",
@@ -340,50 +380,53 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
           "nav.team": "Equipo",
           "nav.jose": "Jose",
           "nav.blog": "Blog",
-          "nav.startAudit": "Auditor\u00eda Gratuita",
-          "footer.desc": "Automatizaci\u00f3n QA Agen\u00e9tica y Seguridad para la Era de la IA. Auditor\u00edas de seguridad con IA, testing automatizado y orquestaci\u00f3n multiagente — protegidos por nuestros agentes de IA.",
+          "nav.startAudit": "Auditoría gratuita",
+          "footer.desc": "Automatización QA agéntica y seguridad para la era de la IA. Auditorías de seguridad con IA, testing automatizado y orquestación multiagente — protegidos por nuestros agentes de IA.",
           "footer.services": "Servicios",
           "footer.services.qa": "Framework QA",
-          "footer.services.security": "Auditor\u00eda de Seguridad",
+          "footer.services.security": "Auditoría de seguridad",
           "footer.services.asistente": "Voz IA",
-          "footer.services.orchestration": "Orquestaci\u00f3n IA",
+          "footer.services.orchestration": "Orquestación IA",
           "footer.services.llm-autotrain": "LLM Auto-Train",
           "footer.services.pricing": "Precios",
           "footer.company": "Empresa",
-          "footer.company.about": "Sobre Nosotros",
+          "footer.company.about": "Sobre nosotros",
           "footer.company.team": "Equipo",
           "footer.company.blog": "Blog",
           "footer.company.contact": "Contacto",
-          "footer.copyright": "\u00a9 2026 SabaTech. Todos los derechos reservados.",
+          "footer.copyright": "© 2026 SabaTech. Todos los derechos reservados.",
           "footer.privacy": "Privacidad",
-          "footer.terms": "T\u00e9rminos",
+          "footer.terms": "Términos",
           "footer.cookies": "Cookies",
-          "common.bestValue": "Mejor Valor",
-          "common.mostPopular": "M\u00e1s Popular",
-          "common.externalAgent": "Agente Externo",
-          "common.contactSales": "Contactar Ventas",
-          "common.talkSales": "Hablar con Ventas",
-          "common.bookAssessment": "Reservar Evaluaci\u00f3n",
+          "common.bestValue": "Mejor valor",
+          "common.mostPopular": "Más popular",
+          "common.externalAgent": "Agente externo",
+          "common.contactSales": "Contactar ventas",
+          "common.talkSales": "Hablar con ventas",
+          "common.bookAssessment": "Reservar evaluación",
           "common.getStarted": "Empezar",
-          "common.oneTime": "/pago \u00fanico",
+          "common.oneTime": "/pago único",
           "common.devMonth": "/dev/mes",
-          "common.devYear": "/dev/a\u00f1o",
-          "common.audit": "/auditor\u00eda",
+          "common.devYear": "/dev/año",
+          "common.audit": "/auditoría",
           "common.month": "/mes",
           "common.by": "Por",
-          "common.backBlog": "Volver al Blog",
+          "common.backBlog": "Volver al blog",
           "common.shareX": "Compartir en X",
           "common.shareLinkedIn": "Compartir en LinkedIn",
           "common.sending": "Enviando...",
           "common.form.name": "Nombre",
           "common.form.namePlaceholder": "Tu nombre",
-          "common.form.email": "Correo electr\u00f3nico",
+          "common.form.email": "Correo electrónico",
           "common.form.message": "Mensaje",
-          "common.form.messagePlaceholder": "\u00bfC\u00f3mo podemos ayudarte?",
-          "common.form.send": "Enviar Mensaje",
-          "common.form.success": "\u00a1Mensaje enviado correctamente!",
-          "common.form.error": "Algo sali\u00f3 mal. Int\u00e9ntalo de nuevo.",
-          "common.form.networkError": "Error de red. Comprueba tu conexi\u00f3n e int\u00e9ntalo de nuevo.",
+          "common.form.messagePlaceholder": "¿Cómo podemos ayudarte?",
+          "common.form.send": "Enviar mensaje",
+          "common.form.success": "¡Mensaje enviado correctamente!",
+          "common.form.error": "Algo salió mal. Inténtalo de nuevo.",
+          "common.form.networkError": "Error de red. Comprueba tu conexión e inténtalo de nuevo.",
+          "common.form.nameError": "Indica tu nombre (entre 2 y 100 caracteres).",
+          "common.form.emailError": "Indica una dirección de correo electrónico válida.",
+          "common.form.messageError": "Escribe un mensaje (entre 10 y 2000 caracteres).",
         },
       };
 
@@ -429,22 +472,27 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
             el.textContent = dict[key];
           }
         });
-        // Also support data-i18n-placeholder for form inputs
         document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
           const key = el.getAttribute("data-i18n-placeholder");
           if (key && dict[key]) {
             (el as HTMLInputElement).placeholder = dict[key];
           }
         });
-        // Update the html lang attribute
+        document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-aria-label");
+          if (key && dict[key]) {
+            el.setAttribute("aria-label", dict[key]);
+          }
+        });
         document.documentElement.lang = lang;
       }
 
       function updateToggleButton(lang: string): void {
+        const dict = translations[lang as "en" | "es"] || translations.en;
         const btn = document.getElementById("lang-toggle");
         const btnMobile = document.getElementById("lang-toggle-mobile");
         const label = lang === "en" ? "EN | ES" : "ES | EN";
-        const ariaLabel = `Switch language: ${label}`;
+        const ariaLabel = `${dict["a11y.switchLanguage"]}: ${label}`;
         if (btn) {
           btn.textContent = label;
           btn.setAttribute("aria-label", ariaLabel);
@@ -461,17 +509,11 @@ const jsonLdGraph = jsonLd ? [jsonLd, ...siteJsonLd] : siteJsonLd;
         setLang(next);
       }
 
-      // Initialize on page load
+      // Always apply the effective language: a stored preference must win in
+      // both directions, including "en" on Spanish-rendered pages and "es" on
+      // English-rendered pages.
       const currentLang = getCurrentLang();
-      if (currentLang !== "en") {
-        applyTranslations(currentLang);
-      }
-      // Keep <html lang> in sync with the effective language even when the
-      // stored preference matches the (English) rendered strings, e.g. a
-      // visitor reading the Spanish-rendered blog with a stored "en".
-      if (document.documentElement.lang !== currentLang) {
-        document.documentElement.lang = currentLang;
-      }
+      applyTranslations(currentLang);
       updateToggleButton(currentLang);
 
       // Bind toggle buttons

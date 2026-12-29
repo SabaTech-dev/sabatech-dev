@@ -139,11 +139,45 @@ function jsonResponse(
 	});
 }
 
-// Returns an error message when invalid, null when the payload is acceptable.
-export function validateContactPayload(data: ContactPayload): string | null {
-	if (data == null || typeof data !== 'object') {
-		return 'Todos los campos son requeridos';
-	}
+type ContactLang = 'en' | 'es';
+
+const MESSAGES: Record<ContactLang, Record<string, string>> = {
+	es: {
+		required: 'Todos los campos son requeridos',
+		nameLength: 'El nombre debe tener entre 2 y 100 caracteres',
+		messageLength: 'El mensaje debe tener entre 10 y 2000 caracteres',
+		email: 'El formato del email no es válido',
+		invalidJson: 'Body JSON inválido',
+		notConfigured:
+			'El servicio de correo no está configurado todavía. Envíe su mensaje directamente a jmsabaris@sabatech.dev.',
+		rateLimited:
+			'Demasiadas solicitudes de contacto desde esta dirección. Inténtelo más tarde o escriba directamente a jmsabaris@sabatech.dev.',
+		success: 'Mensaje recibido correctamente. Nos pondremos en contacto pronto.',
+		internal: 'Error interno del servidor',
+	},
+	en: {
+		required: 'All fields are required',
+		nameLength: 'Name must be between 2 and 100 characters',
+		messageLength: 'Message must be between 10 and 2000 characters',
+		email: 'Please enter a valid email address',
+		invalidJson: 'Invalid JSON body',
+		notConfigured:
+			'Email service is not configured yet. Please send your message directly to jmsabaris@sabatech.dev.',
+		rateLimited:
+			'Too many contact requests from this address. Please try again later or email jmsabaris@sabatech.dev directly.',
+		success: 'Message received. We will get back to you shortly.',
+		internal: 'Internal server error',
+	},
+};
+
+function pageLang(request: Request, data?: unknown): ContactLang {
+	const bodyLang = (data as { lang?: unknown } | null)?.lang;
+	if (bodyLang === 'en' || bodyLang === 'es') return bodyLang;
+	return /^en\b/i.test(request.headers.get('accept-language') ?? '') ? 'en' : 'es';
+}
+
+function validationErrorKey(data: ContactPayload): string | null {
+	if (data == null || typeof data !== 'object') return 'required';
 	// JSON bodies can carry arrays or other non-strings; reject them here so
 	// they never reach the string-only handling below.
 	if (
@@ -151,21 +185,19 @@ export function validateContactPayload(data: ContactPayload): string | null {
 		typeof data.email !== 'string' ||
 		typeof data.message !== 'string'
 	) {
-		return 'Todos los campos son requeridos';
+		return 'required';
 	}
-	if (!data.name || !data.email || !data.message) {
-		return 'Todos los campos son requeridos';
-	}
-	if (data.name.length < 2 || data.name.length > 100) {
-		return 'El nombre debe tener entre 2 y 100 caracteres';
-	}
-	if (data.message.length < 10 || data.message.length > 2000) {
-		return 'El mensaje debe tener entre 10 y 2000 caracteres';
-	}
-	if (!isValidEmail(data.email)) {
-		return 'El formato del email no es válido';
-	}
+	if (!data.name || !data.email || !data.message) return 'required';
+	if (data.name.length < 2 || data.name.length > 100) return 'nameLength';
+	if (data.message.length < 10 || data.message.length > 2000) return 'messageLength';
+	if (!isValidEmail(data.email)) return 'email';
 	return null;
+}
+
+// Returns an error message when invalid, null when the payload is acceptable.
+export function validateContactPayload(data: ContactPayload): string | null {
+	const key = validationErrorKey(data);
+	return key ? MESSAGES.es[key] : null;
 }
 
 function buildEmailText(name: string, email: string, message: string): string {
@@ -213,35 +245,31 @@ export async function handleContactPost(
 		try {
 			data = await request.json();
 		} catch {
+			const lang = pageLang(request);
 			return jsonResponse(
-				{ error: 'Body JSON inválido' },
+				{ error: MESSAGES[lang].invalidJson },
 				400,
 				request,
 			);
 		}
+
+		const lang = pageLang(request, data);
+		const copy = MESSAGES[lang];
 
 		// Reject non-object JSON bodies (e.g. `null`) before the honeypot
 		// check, which would otherwise throw reading .website of null.
 		if (data == null || typeof data !== 'object') {
-			return jsonResponse(
-				{ error: 'Todos los campos son requeridos' },
-				400,
-				request,
-			);
+			return jsonResponse({ error: copy.required }, 400, request);
 		}
 
 		// Honeypot: bots autofill hidden fields, humans never see them.
 		if (data.website) {
-			return jsonResponse(
-				{ error: 'Todos los campos son requeridos' },
-				400,
-				request,
-			);
+			return jsonResponse({ error: copy.required }, 400, request);
 		}
 
-		const validationError = validateContactPayload(data);
+		const validationError = validationErrorKey(data);
 		if (validationError) {
-			return jsonResponse({ error: validationError }, 400, request);
+			return jsonResponse({ error: copy[validationError] }, 400, request);
 		}
 
 		// Plain-text email: values are only trimmed, never HTML-escaped —
@@ -253,11 +281,7 @@ export async function handleContactPost(
 		if (!env.RESEND_API_KEY) {
 			// Do NOT simulate success: the owner's messages must not be lost.
 			return jsonResponse(
-				{
-					error:
-						'Email service is not configured yet. Please send your message directly to jmsabaris@sabatech.dev.',
-					code: 'email_not_configured',
-				},
+				{ error: copy.notConfigured, code: 'email_not_configured' },
 				503,
 				request,
 			);
@@ -272,31 +296,17 @@ export async function handleContactPost(
 				((globalThis as Record<string, unknown>).caches as RateLimitStore | undefined);
 			const activeStore = resolveStore(store);
 			if (activeStore && !(await checkAndRecordSend(ip, activeStore))) {
-				return jsonResponse(
-					{
-						error:
-							'Too many contact requests from this address. Please try again later or email jmsabaris@sabatech.dev directly.',
-					},
-					429,
-					request,
-				);
+				return jsonResponse({ error: copy.rateLimited }, 429, request);
 			}
 		}
 
 		await sendViaResend(name, email, message, env, fetchImpl);
 
-		return jsonResponse(
-			{
-				success: true,
-				message: 'Mensaje recibido correctamente. Nos pondremos en contacto pronto.',
-			},
-			200,
-			request,
-		);
+		return jsonResponse({ success: true, message: copy.success }, 200, request);
 	} catch (error) {
 		console.error('Error procesando formulario de contacto:', error);
 		return jsonResponse(
-			{ error: 'Error interno del servidor' },
+			{ error: MESSAGES[pageLang(request)].internal },
 			502,
 			request,
 		);
