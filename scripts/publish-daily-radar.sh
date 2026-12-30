@@ -23,6 +23,15 @@ RADAR_DIR="${PUBLISH_RADAR_DIR:-/home/joker/.openclaw/workspace/reports/cron/tec
 DATE="${1:-$(date +%F)}"
 DRY_RUN="${PUBLISH_DRY_RUN:-0}"
 
+# Guard (incidente 30-dic-2026): una ejecución de prueba con un informe de fixture llegó
+# al paso de PR y publicó una edición falsa. Fuera del modo seco sólo se publica desde el
+# directorio real de informes; los tests usan PUBLISH_RADAR_DIR temporal y deben ir en seco.
+DEFAULT_RADAR_DIR="/home/joker/.openclaw/workspace/reports/cron/tech-radar"
+if [ "$DRY_RUN" != "1" ] && [ "${PUBLISH_RADAR_DIR:-}" != "" ] && [ "$PUBLISH_RADAR_DIR" != "$DEFAULT_RADAR_DIR" ]; then
+  echo "ERROR: se niega a publicar desde un directorio de informes alternativo ($PUBLISH_RADAR_DIR); usa PUBLISH_DRY_RUN=1" >&2
+  exit 2
+fi
+
 # Resolver reporte: fecha pedida o la más reciente disponible (hasta 3 días atrás)
 SRC=""
 for i in 0 1 2; do

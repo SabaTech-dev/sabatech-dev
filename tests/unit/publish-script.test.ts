@@ -204,3 +204,19 @@ test('PUBLISH_DRY_RUN keeps exit code 1 when there is no Spanish report', () => 
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('the publisher refuses to publish outside dry run from an alternative report directory', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'publish-radar-guard-'));
+  try {
+    writeFileSync(join(dir, `${DATE}.md`), ES_REPORT);
+    const r = spawnSync('bash', [SCRIPT, DATE], {
+      encoding: 'utf8',
+      env: { ...process.env, PUBLISH_RADAR_DIR: dir, PUBLISH_REPO_DIR: ROOT },
+    });
+    assert.equal(r.status, 2, `expected exit 2, got ${r.status}:\n${r.stdout}\n${r.stderr}`);
+    assert.match(r.stderr, /se niega a publicar desde un directorio de informes alternativo/);
+    assert.doesNotMatch(r.stdout, /POST_WRITTEN|PR_URL/, 'nothing may be published');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
