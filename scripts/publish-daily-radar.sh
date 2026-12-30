@@ -27,7 +27,8 @@ DRY_RUN="${PUBLISH_DRY_RUN:-0}"
 # Guard (incidente 30-dic-2026): una ejecución de prueba con un informe de fixture llegó
 # al paso de PR y publicó una edición falsa. Fuera del modo seco sólo se publica desde el
 # directorio real de informes; los tests usan PUBLISH_RADAR_DIR temporal y deben ir en seco.
-canon_dir() { [ -d "$1" ] && (cd "$1" && pwd -P) || printf '%s' "$1"; }
+# realpath -m canonicaliza también rutas inexistentes (la CI no tiene el directorio real).
+canon_dir() { realpath -m -- "$1" 2>/dev/null || printf '%s' "$1"; }
 if [ "$DRY_RUN" != "1" ] && [ "${PUBLISH_RADAR_DIR:-}" != "" ] && [ "$(canon_dir "$PUBLISH_RADAR_DIR")" != "$(canon_dir "$DEFAULT_RADAR_DIR")" ]; then
   echo "ERROR: se niega a publicar desde un directorio de informes alternativo ($PUBLISH_RADAR_DIR); usa PUBLISH_DRY_RUN=1" >&2
   exit 2

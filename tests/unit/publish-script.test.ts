@@ -232,3 +232,12 @@ test('the publisher still proceeds from the real report directory (canonical com
   assert.match(r.stdout + r.stderr, /NO_REPORT/);
   assert.doesNotMatch(r.stdout + r.stderr, /se niega a publicar/);
 });
+
+test('the publisher refuses a non-existent alternative report directory outside dry run', () => {
+  const r = spawnSync('bash', [SCRIPT, DATE], {
+    encoding: 'utf8',
+    env: { ...process.env, PUBLISH_DRY_RUN: '0', PUBLISH_RADAR_DIR: join(tmpdir(), 'does-not-exist', 'radar/'), PUBLISH_REPO_DIR: ROOT },
+  });
+  assert.equal(r.status, 2, `expected exit 2, got ${r.status}:\n${r.stdout}\n${r.stderr}`);
+  assert.match(r.stderr, /se niega a publicar/);
+});
