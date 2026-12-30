@@ -211,7 +211,7 @@ test('the publisher refuses to publish outside dry run from an alternative repor
     writeFileSync(join(dir, `${DATE}.md`), ES_REPORT);
     const r = spawnSync('bash', [SCRIPT, DATE], {
       encoding: 'utf8',
-      env: { ...process.env, PUBLISH_RADAR_DIR: dir, PUBLISH_REPO_DIR: ROOT },
+      env: { ...process.env, PUBLISH_DRY_RUN: '0', PUBLISH_RADAR_DIR: dir, PUBLISH_REPO_DIR: ROOT },
     });
     assert.equal(r.status, 2, `expected exit 2, got ${r.status}:\n${r.stdout}\n${r.stderr}`);
     assert.match(r.stderr, /se niega a publicar desde un directorio de informes alternativo/);
@@ -219,4 +219,16 @@ test('the publisher refuses to publish outside dry run from an alternative repor
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('the publisher still proceeds from the real report directory (canonical comparison)', () => {
+  // No report exists for a far-future date: the guard must let the run reach the report
+  // resolution and exit 1 there, never exit 2.
+  const r = spawnSync('bash', [SCRIPT, '2031-01-01'], {
+    encoding: 'utf8',
+    env: { ...process.env, PUBLISH_DRY_RUN: '0', PUBLISH_RADAR_DIR: '/home/joker/.openclaw/workspace/reports/cron/tech-radar/' },
+  });
+  assert.equal(r.status, 1, `expected exit 1 (no report), got ${r.status}:\n${r.stdout}\n${r.stderr}`);
+  assert.match(r.stdout + r.stderr, /NO_REPORT/);
+  assert.doesNotMatch(r.stdout + r.stderr, /se niega a publicar/);
 });

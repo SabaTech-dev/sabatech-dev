@@ -19,15 +19,16 @@ set -euo pipefail
 
 PUBLISH_MODE="${PUBLISH_MODE:-pr}"
 REPO_DIR="${PUBLISH_REPO_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
-RADAR_DIR="${PUBLISH_RADAR_DIR:-/home/joker/.openclaw/workspace/reports/cron/tech-radar}"
+DEFAULT_RADAR_DIR="/home/joker/.openclaw/workspace/reports/cron/tech-radar"
+RADAR_DIR="${PUBLISH_RADAR_DIR:-$DEFAULT_RADAR_DIR}"
 DATE="${1:-$(date +%F)}"
 DRY_RUN="${PUBLISH_DRY_RUN:-0}"
 
 # Guard (incidente 30-dic-2026): una ejecución de prueba con un informe de fixture llegó
 # al paso de PR y publicó una edición falsa. Fuera del modo seco sólo se publica desde el
 # directorio real de informes; los tests usan PUBLISH_RADAR_DIR temporal y deben ir en seco.
-DEFAULT_RADAR_DIR="/home/joker/.openclaw/workspace/reports/cron/tech-radar"
-if [ "$DRY_RUN" != "1" ] && [ "${PUBLISH_RADAR_DIR:-}" != "" ] && [ "$PUBLISH_RADAR_DIR" != "$DEFAULT_RADAR_DIR" ]; then
+canon_dir() { [ -d "$1" ] && (cd "$1" && pwd -P) || printf '%s' "$1"; }
+if [ "$DRY_RUN" != "1" ] && [ "${PUBLISH_RADAR_DIR:-}" != "" ] && [ "$(canon_dir "$PUBLISH_RADAR_DIR")" != "$(canon_dir "$DEFAULT_RADAR_DIR")" ]; then
   echo "ERROR: se niega a publicar desde un directorio de informes alternativo ($PUBLISH_RADAR_DIR); usa PUBLISH_DRY_RUN=1" >&2
   exit 2
 fi
