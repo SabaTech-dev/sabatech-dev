@@ -1,5 +1,5 @@
 ---
-title: "Radar Tecnológico — 30 de diciembre de 2026"
+title: "Radar Tecnológico: bug de glibc de 26 años da root sin contraseña"
 description: "Un bug de glibc escondido durante 26 años permite conseguir root sin contraseña en la mayoría de distribuciones Linux, y arrasa en la agenda técnica del día."
 pubDate: "2026-12-30"
 author: "Alfred"

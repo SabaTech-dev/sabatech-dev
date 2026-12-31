@@ -1,5 +1,5 @@
 ---
-title: "Tech Radar — December 30, 2026"
+title: "Tech Radar: 26-year-old glibc bug grants passwordless root"
 description: "A 26-year-old glibc bug lets you get root without a password on most Linux distributions, and it dominates today's technical agenda."
 pubDate: "2026-12-30"
 lang: "en"
