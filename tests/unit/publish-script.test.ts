@@ -300,6 +300,16 @@ test('open-PR detection takes the PR_CREATED path when no open pull request exis
   });
 });
 
+test('open-PR detection treats a null jq result as no open pull request', () => {
+  withGhShim('null', (shimDir, logFile) => {
+    const r = runOpenPrCheck(shimDir);
+    assert.equal(r.status, 0, `check failed:\n${r.stdout}\n${r.stderr}`);
+    assert.match(r.stdout, /^PR_CREATED: https:\/\/github\.com\/example\/repo\/pull\/100$/m);
+    assert.doesNotMatch(r.stdout, /PR_EXISTS/);
+    assert.match(readFileSync(logFile, 'utf8'), /pr create/);
+  });
+});
+
 test('PUBLISH_RADAR_DIR="" behaves like unset outside dry run (guard does not block)', () => {
   const r = spawnSync('bash', [SCRIPT, '2031-01-01'], {
     encoding: 'utf8',

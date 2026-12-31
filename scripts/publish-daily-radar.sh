@@ -28,11 +28,11 @@ DRY_RUN="${PUBLISH_DRY_RUN:-0}"
 # or closed PRs and silently blocked publishing when an old fixture PR existed.
 resolve_pr() {
   local branch="$1" url
-  if ! url="$(gh pr list --head "$branch" --state open --json url -q '.[0].url')"; then
+  if ! url="$(gh pr list --head "$branch" --state open --json url -q '.[0].url // empty')"; then
     echo "ERROR: no se pudo consultar los pull requests abiertos para $branch" >&2
     return 4
   fi
-  if [ -n "$url" ]; then
+  if [ -n "$url" ] && [ "$url" != "null" ]; then
     echo "PR_EXISTS: $url"
     return 0
   fi
