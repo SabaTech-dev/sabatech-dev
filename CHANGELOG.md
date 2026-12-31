@@ -14,9 +14,17 @@ y este proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/spec/
 - **Publicación diaria bilingüe**: `scripts/publish-daily-radar.sh` genera y valida los posts ES y EN en el mismo pull request, marca `English edition pending.` si falta el informe `.en.md` y permite completar la traducción después; 53 ediciones inglesas del histórico traducidas.
 - **Titulares y descripciones específicos**: ninguna edición conserva un título genérico con fecha (en español ni en inglés), con descripciones propias por edición y guard unitario de títulos duplicados o de plantilla.
 - **Escenario bilingüe en CI**: `node scripts/ci/bilingual-scenario.mjs` en el job `integration`, más cobertura unitaria y e2e de alternancias, feeds, sitemap y conmutador.
+- **Vigilante del radar**: guion `radar-watchdog.sh` y cron diario a las 23:00 que avisa si un PR `radar/*` lleva más de 24 horas abierto o si la última edición publicada no alcanza al último informe del radar.
+- **Manifest y Dependabot**: `public/site.webmanifest` enlazado desde `Layout.astro` y `.github/dependabot.yml` para npm y GitHub Actions (agrupado minor/patch, sin majors, cooldown de 7 días).
 
 ### Changed
 - `scripts/publish-daily-radar.sh` deriva la `description` del frontmatter de la primera frase del párrafo de entrada del informe (≤ 160 caracteres) en lugar de reutilizar una descripción de plantilla.
+- Dependencias parche/minor actualizadas: Astro 7.5.5, Vite 8.4.6, Tailwind CSS 4.3.5, `@astrojs/mdx` 7.0.8, `@astrojs/rss` 4.0.20 y `@astrojs/sitemap` 3.7.8; `packageManager` fijado a npm 11.21.3.
+- Contenido de negocio: `/saba-agent-os` cambia «99.9% Uptime» por el dato verificable «1.500+ tareas completadas» (se mantiene «200+ Tasks/Month»); CTAs unificadas («Solicitar auditoría gratuita» / «Request a free audit», «Más sobre…» / «More about…»); fuera superlativos no demostrables y emojis en encabezados.
+
+### Fixed
+- El publicador deja de bloquearse cuando ya existe un PR fusionado o cerrado en la rama `radar/<fecha>`: sólo cuenta un PR abierto (`gh pr list --state open`) y un resultado `null` equivale a ningún PR; un push rechazado falla con código 4 e indica la rama que hay que borrar.
+- Validador inglés: el marcador `cron` cubre «cron at 20:15», «cron runs» y variantes; el escenario bilingüe de CI muestra la salida capturada cuando falla un comando dist; el sitemap omite `x-default` si no existe ninguna versión; el e2e ignora borradores al emparejar traducciones; tests de la guarda del publicador (directorio vacío, relativo, enlace) y de la ruta no seca con un `gh` falso.
 
 ## [0.1.0] - 2026-12-29
 
