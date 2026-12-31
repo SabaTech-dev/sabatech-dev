@@ -277,3 +277,46 @@ distTest('Layout language toggle carries counterpart URLs for navigation', () =>
   assert.match(layout, /data-counterpart-url/);
   assert.match(layout, /window\.location\.assign\(counterpartUrl\)/);
 });
+
+distTest('dist/llms.txt has an English section with only /en/blog routes and an English RSS link', () => {
+  const text = html('llms.txt');
+  const start = text.indexOf('## Blog (English)');
+  assert.ok(start >= 0, 'English blog section must exist');
+  const end = text.indexOf('## Contacto', start);
+  assert.ok(end > start, 'English blog section must be bounded');
+  const routes = [...text.slice(start, end).matchAll(/\]\((https:\/\/www\.sabatech\.dev[^)]+)\)/g)]
+    .map((m) => m[1]);
+  assert.ok(routes.length > 0, 'English section must list English posts');
+  assert.ok(routes.every((url) => url.startsWith(`${SITE}/en/blog/`)),
+    `English section must list only /en/blog routes, got: ${routes.join(', ')}`);
+  assert.match(text, /\[English blog RSS\]\(https:\/\/www\.sabatech\.dev\/en\/blog\/rss\.xml\)/);
+});
+
+test('sitemap serializer emits no alternates when neither language file exists', async () => {
+  const { sitemapSerialize } = await import('../../astro.config.mjs');
+  const item = { url: `${SITE}/blog/sitemap-no-backed-files-2026-12-31/` } as any;
+  const result = sitemapSerialize(item);
+  assert.deepEqual(result.links, []);
+  assert.equal(result.lastmod, undefined);
+});
+
+test('bilingual scenario prints captured stdout/stderr before throwing on dist-gated failure', async () => {
+  const { runDistTests } = await import('../../scripts/ci/bilingual-scenario.mjs');
+  const out: string[] = [];
+  const err: string[] = [];
+  const origOut = process.stdout.write;
+  const origErr = process.stderr.write;
+  process.stdout.write = ((chunk: any) => { out.push(String(chunk)); return true; }) as typeof origOut;
+  process.stderr.write = ((chunk: any) => { err.push(String(chunk)); return true; }) as typeof origErr;
+  try {
+    assert.throws(() => runDistTests(ROOT, [
+      '-e',
+      'console.log("ASSERTION_DETAIL_STDOUT"); console.error("ASSERTION_DETAIL_STDERR"); process.exit(1)',
+    ]));
+  } finally {
+    process.stdout.write = origOut;
+    process.stderr.write = origErr;
+  }
+  assert.match(out.join(''), /ASSERTION_DETAIL_STDOUT/);
+  assert.match(err.join(''), /ASSERTION_DETAIL_STDERR/);
+});

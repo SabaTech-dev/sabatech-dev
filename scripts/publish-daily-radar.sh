@@ -13,8 +13,8 @@
 # Uso: publish-daily-radar.sh [YYYY-MM-DD]
 # PUBLISH_REPO_DIR / PUBLISH_RADAR_DIR — sobrescriben los directorios por defecto
 #                    (solo para pruebas en seco).
-# Exit codes: 0 publicado/ya existía · 1 sin reporte · 2 error de git ·
-#             3 post inválido (validación) · 5 rebase en conflicto
+# Exit codes: 0 publicado/ya existía · 1 sin reporte · 2 error de git/guard ·
+#             3 post inválido (validación) · 4 error de push/PR · 5 rebase en conflicto
 set -euo pipefail
 
 PUBLISH_MODE="${PUBLISH_MODE:-pr}"
@@ -23,6 +23,35 @@ DEFAULT_RADAR_DIR="/home/joker/.openclaw/workspace/reports/cron/tech-radar"
 RADAR_DIR="${PUBLISH_RADAR_DIR:-$DEFAULT_RADAR_DIR}"
 DATE="${1:-$(date +%F)}"
 DRY_RUN="${PUBLISH_DRY_RUN:-0}"
+
+# Only an OPEN pull request counts as existing: `gh pr view` also matches merged
+# or closed PRs and silently blocked publishing when an old fixture PR existed.
+resolve_pr() {
+  local branch="$1" url
+  if ! url="$(gh pr list --head "$branch" --state open --json url -q '.[0].url // empty')"; then
+    echo "ERROR: no se pudo consultar los pull requests abiertos para $branch" >&2
+    return 4
+  fi
+  if [ -n "$url" ] && [ "$url" != "null" ]; then
+    echo "PR_EXISTS: $url"
+    return 0
+  fi
+  if ! url="$(gh pr create --base main --head "$branch" \
+      --title "blog: radar tecnológico $DATE" --body "$PR_BODY")"; then
+    echo "ERROR: no se pudo abrir el pull request para $branch" >&2
+    return 4
+  fi
+  echo "PR_CREATED: $url"
+}
+
+# Hidden mode for hermetic tests with a fake `gh` on PATH (never touches the real repo).
+if [ "${1:-}" = "--check-open-pr" ]; then
+  [ -n "${2:-}" ] || { echo "Uso: --check-open-pr <branch>" >&2; exit 2; }
+  DATE="${3:-1970-01-01}"
+  PR_BODY="PR resolution check"
+  resolve_pr "$2"
+  exit $?
+fi
 
 # Guard (incidente 30-dic-2026): una ejecución de prueba con un informe de fixture llegó
 # al paso de PR y publicó una edición falsa. Fuera del modo seco sólo se publica desde el
@@ -172,7 +201,7 @@ else
   POST_EN_TMP="$(mktemp)"
   cleanup() {
     rm -f "$POST_TMP" "$POST_EN_TMP"
-    if [ -n "$WT" ] && git -C "$REPO_DIR" worktree list 2>/dev/null | grep -q "$WT"; then
+    if [ -n "$WT" ] && grep -q "$WT" < <(git -C "$REPO_DIR" worktree list 2>/dev/null); then
       git -C "$REPO_DIR" worktree remove --force "$WT" >/dev/null 2>&1 || true
     fi
   }
@@ -269,18 +298,16 @@ if [ "$PUBLISH_MODE" = "pr" ]; then
       commit -m "blog: radar tecnológico $DATE" >/dev/null; then
     echo "ERROR: no se pudo hacer el commit del post en $BRANCH"; exit 4
   fi
-  if ! git -C "$WT" push -u origin "$BRANCH"; then
-    echo "ERROR: no se pudo subir la rama $BRANCH"; exit 4
+  if ! PUSH_OUT="$(git -C "$WT" push -u origin "$BRANCH" 2>&1)"; then
+    printf '%s\n' "$PUSH_OUT"
+    echo "ERROR: no se pudo subir la rama $BRANCH" >&2
+    if grep -Eiq 'rejected|non-fast-forward|fetch first' <<<"$PUSH_OUT"; then
+      echo "ERROR: la rama remota $BRANCH existe con otra historia; bórrala (git push origin --delete $BRANCH) y relanza; no se hace force-push" >&2
+    fi
+    exit 4
   fi
-  # audit L7: comprobar antes si el PR existe; cualquier otro fallo de gh sale no-cero
-  if gh pr view "$BRANCH" --json url >/dev/null 2>&1; then
-    echo "PR_EXISTS: $(gh pr view "$BRANCH" --json url -q .url)"
-  else
-    PR_URL="$(gh pr create --base main --head "$BRANCH" \
-      --title "blog: radar tecnológico $DATE" \
-      --body "$PR_BODY")"
-    echo "PR_CREATED: $PR_URL"
-  fi
+  # audit L7: comprobar antes si hay un PR ABIERTO; cualquier otro fallo de gh sale no-cero
+  resolve_pr "$BRANCH" || exit $?
   # The branch is born from origin/main with validated posts, so ask for the
   # merge now: GitHub completes it once the required checks on `main` are green.
   if gh pr merge "$BRANCH" --auto --merge >/dev/null 2>&1; then
