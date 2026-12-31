@@ -200,7 +200,7 @@ distTest("/terms names OWASP Top 10 for Agentic Applications 2026", () => {
 
 test("Layout Spanish headings use sentence case", () => {
   const es = layoutScript();
-  assert.ok(es.includes('"nav.startAudit": "Auditoría gratuita"'));
+  assert.ok(es.includes('"nav.startAudit": "Solicitar auditoría gratuita"'));
   assert.ok(es.includes('"footer.desc": "Automatización QA agéntica y seguridad para la era de la IA.'));
   assert.ok(es.includes('"footer.company.about": "Sobre nosotros"'));
   assert.ok(es.includes('"common.bestValue": "Mejor valor"'));
