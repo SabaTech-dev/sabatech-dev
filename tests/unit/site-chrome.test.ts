@@ -248,16 +248,20 @@ test("repository is licensed under PolyForm Noncommercial 1.0.0 and the footer s
   assert.ok(!/rights reserved|derechos reservados/i.test(layout), "no all-rights-reserved notice left");
 });
 
-test("site web manifest is linked and valid; dependabot config exists (patch and minor only)", () => {
+test("site web manifest is valid and linked in the layout; dependabot config exists (patch and minor only)", () => {
   const manifest = JSON.parse(readFileSync(join(process.cwd(), "public", "site.webmanifest"), "utf8"));
   assert.equal(manifest.short_name, "SabaTech");
   assert.ok(Array.isArray(manifest.icons) && manifest.icons.length >= 1);
   const layout = readFileSync(join(process.cwd(), "src", "layouts", "Layout.astro"), "utf8");
   assert.ok(layout.includes('<link rel="manifest" href="/site.webmanifest" />'));
-  const home = htmlFor("/");
-  assert.match(home, /<link rel="manifest" href="\/site.webmanifest"/);
   const dependabot = readFileSync(join(process.cwd(), ".github", "dependabot.yml"), "utf8");
   assert.match(dependabot, /package-ecosystem: npm/);
   assert.match(dependabot, /package-ecosystem: github-actions/);
   assert.match(dependabot, /version-update:semver-major/);
+  assert.match(dependabot, /cooldown:\s*\n\s*default-days: 7/);
+});
+
+distTest("built home page links the web manifest", () => {
+  const home = htmlFor("/");
+  assert.match(home, /<link rel="manifest" href="\/site.webmanifest"/);
 });
