@@ -8,10 +8,11 @@ const POST_LINK = 'a[href^="/blog/"]:not([href="/blog/rss.xml"])';
 const cardHrefs = (page: import('@playwright/test').Page) =>
   page.locator(POST_LINK).evaluateAll((els) =>
     els.map((el) => el.getAttribute('href')).filter((h) => h && !/^\/blog\/\d+\/?$/.test(h)));
+const isDraft = (path: string) => /^draft:\s*true\s*$/m.test(readFileSync(path, 'utf8'));
 // The archive grows daily: derive the page count from the source posts instead of pinning it.
 const publishedPosts = readdirSync(join(process.cwd(), 'src/content/blog'))
   .filter((f) => f.endsWith('.md'))
-  .filter((f) => !/^draft:\s*true\s*$/m.test(readFileSync(join(process.cwd(), 'src/content/blog', f), 'utf8'))).length;
+  .filter((f) => !isDraft(join(process.cwd(), 'src/content/blog', f))).length;
 const pages = Math.max(1, Math.ceil(publishedPosts / PAGE_SIZE));
 const lastPageCount = publishedPosts - PAGE_SIZE * (pages - 1);
 
@@ -70,8 +71,14 @@ test('language toggle navigates to the English counterpart and back', async ({ p
 test('language toggle navigates between translated post editions', async ({ page, baseURL }) => {
   const enDir = join(process.cwd(), 'src/content/blog/en');
   const withEn = existsSync(enDir)
-    ? readdirSync(enDir).filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, ''))
-        .find((slug) => existsSync(join(process.cwd(), 'src/content/blog', `${slug}.md`)))
+    ? readdirSync(enDir)
+        .filter((f) => f.endsWith('.md'))
+        .filter((f) => !isDraft(join(enDir, f)))
+        .map((f) => f.replace(/\.md$/, ''))
+        .find((slug) => {
+          const esFile = join(process.cwd(), 'src/content/blog', `${slug}.md`);
+          return existsSync(esFile) && !isDraft(esFile);
+        })
     : undefined;
   test.skip(!withEn, 'no translated post counterpart exists yet');
 

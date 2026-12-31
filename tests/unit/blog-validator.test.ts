@@ -600,6 +600,10 @@ test('English internal metadata marker cron only flags capture-time contexts', (
     'Data gathered via cron.',
     'The cron job at 20:15 collected the feeds.',
     'cron 20:15',
+    'cron at 20:15 collected the feeds.',
+    'The cron runs at 20:15 UTC.',
+    'Feeds cron run at 20:15 UTC.',
+    'The 20:15 cron job collected the feeds.',
   ]) {
     const r = validatePost(VALID_EN.replace('Rust 1.95 cuts incremental build times by 30%.', line),
       { mode: 'new', lang: 'en' }) as Result;

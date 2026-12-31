@@ -1,14 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const SCRIPT = join(ROOT, 'scripts', 'publish-daily-radar.sh');
 const VALIDATOR = join(ROOT, 'scripts', 'blog', 'validate-post.mjs');
-const TMP_ROOT = existsSync('/tmp/opencode') ? '/tmp/opencode' : tmpdir();
+const TMP_ROOT = tmpdir();
 const DATE = '2027-01-15';
 const SLUG = `radar-tecnologico-${DATE}`;
 
@@ -240,4 +240,90 @@ test('the publisher refuses a non-existent alternative report directory outside 
   });
   assert.equal(r.status, 2, `expected exit 2, got ${r.status}:\n${r.stdout}\n${r.stderr}`);
   assert.match(r.stderr, /se niega a publicar/);
+});
+
+function withGhShim(
+  prListOutput: string,
+  fn: (shimDir: string, logFile: string) => void,
+) {
+  const dir = mkdtempSync(join(tmpdir(), 'publish-gh-shim-'));
+  const logFile = join(dir, 'gh.log');
+  try {
+    writeFileSync(join(dir, 'gh'), `#!/usr/bin/env bash
+printf '%s\\n' "$*" >> "${logFile}"
+if [ "$1" = "pr" ] && [ "$2" = "list" ]; then
+  printf '%s' "${prListOutput}"
+  exit 0
+fi
+if [ "$1" = "pr" ] && [ "$2" = "create" ]; then
+  printf '%s\\n' "https://github.com/example/repo/pull/100"
+  exit 0
+fi
+echo "unexpected gh call: $*" >&2
+exit 1
+`);
+    chmodSync(join(dir, 'gh'), 0o755);
+    fn(dir, logFile);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+function runOpenPrCheck(shimDir: string, branch = 'radar/2027-01-15') {
+  return spawnSync('bash', [SCRIPT, '--check-open-pr', branch], {
+    encoding: 'utf8',
+    env: { ...process.env, PATH: `${shimDir}:${process.env.PATH}` },
+  });
+}
+
+test('open-PR detection reports PR_EXISTS for an open pull request on the branch', () => {
+  withGhShim('https://github.com/example/repo/pull/45\n', (shimDir, logFile) => {
+    const r = runOpenPrCheck(shimDir);
+    assert.equal(r.status, 0, `check failed:\n${r.stdout}\n${r.stderr}`);
+    assert.match(r.stdout, /^PR_EXISTS: https:\/\/github\.com\/example\/repo\/pull\/45$/m);
+    assert.doesNotMatch(r.stdout, /PR_CREATED/);
+    const calls = readFileSync(logFile, 'utf8');
+    assert.match(calls, /pr list --head radar\/2027-01-15 --state open --json url/);
+    assert.doesNotMatch(calls, /pr create/);
+  });
+});
+
+test('open-PR detection takes the PR_CREATED path when no open pull request exists', () => {
+  withGhShim('', (shimDir, logFile) => {
+    const r = runOpenPrCheck(shimDir);
+    assert.equal(r.status, 0, `check failed:\n${r.stdout}\n${r.stderr}`);
+    assert.match(r.stdout, /^PR_CREATED: https:\/\/github\.com\/example\/repo\/pull\/100$/m);
+    assert.doesNotMatch(r.stdout, /PR_EXISTS/);
+    const calls = readFileSync(logFile, 'utf8');
+    assert.match(calls, /pr list --head radar\/2027-01-15 --state open --json url/);
+    assert.match(calls, /pr create/);
+  });
+});
+
+test('PUBLISH_RADAR_DIR="" behaves like unset outside dry run (guard does not block)', () => {
+  const r = spawnSync('bash', [SCRIPT, '2031-01-01'], {
+    encoding: 'utf8',
+    env: { ...process.env, PUBLISH_DRY_RUN: '0', PUBLISH_RADAR_DIR: '' },
+  });
+  assert.equal(r.status, 1, `expected exit 1 (no report), got ${r.status}:\n${r.stdout}\n${r.stderr}`);
+  assert.match(r.stdout + r.stderr, /NO_REPORT/);
+  assert.doesNotMatch(r.stdout + r.stderr, /se niega a publicar/);
+});
+
+test('the publisher refuses a relative alternative report directory outside dry run', () => {
+  const r = spawnSync('bash', [SCRIPT, DATE], {
+    encoding: 'utf8',
+    cwd: tmpdir(),
+    env: { ...process.env, PUBLISH_DRY_RUN: '0', PUBLISH_RADAR_DIR: 'relative/radar/reports', PUBLISH_REPO_DIR: ROOT },
+  });
+  assert.equal(r.status, 2, `expected exit 2, got ${r.status}:\n${r.stdout}\n${r.stderr}`);
+  assert.match(r.stderr, /se niega a publicar desde un directorio de informes alternativo/);
+});
+
+test('PUBLISH_DRY_RUN=1 allows any report directory', () => {
+  withReports((dir) => {
+    const r = runDryRun(dir);
+    assert.equal(r.status, 0, `dry run failed:\n${r.stdout}\n${r.stderr}`);
+    assert.match(r.stdout, /POST_WRITTEN:/);
+  });
 });
