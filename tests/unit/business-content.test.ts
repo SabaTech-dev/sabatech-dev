@@ -219,7 +219,7 @@ test("no model name on /team and Spanish copy fixes on /team and /", (t) => {
 	assert.ok(teamDict.es["team.alfred.r2"].includes("informes"));
 	assert.ok(teamDict.es["team.alfred.r4"].includes("entre agentes"));
 	assert.ok(teamDict.es["team.agent.security.desc"].includes("panorama de amenazas"));
-	assert.ok(teamDict.es["team.agent.qa.desc"].includes("sin defectos"));
+	assert.ok(teamDict.es["team.agent.qa.desc"].includes("detectar defectos"));
 	assert.ok(teamDict.es["team.agent.research.desc"].includes("al día"));
 	const homeDict = translations("index.html");
 	for (const banned of [
@@ -247,6 +247,9 @@ test("EN/ES dictionary key parity on edited pages", (t) => {
 		"pricing/index.html",
 		"security/index.html",
 		"qa-framework/index.html",
+		"saba-agent-os/index.html",
+		"jose/index.html",
+		"contact/index.html",
 	];
 	if (!files.every((file) => existsSync(join(DIST, file)))) {
 		t.skip("dist not built yet (run npm run build)");
@@ -284,8 +287,88 @@ test("home service links use descriptive text in both languages", (t) => {
 	for (const generic of ["Learn More", "Más Información"]) {
 		assert.ok(!copy.includes(`>${generic}</`), `generic link text "${generic}" must be gone`);
 	}
-	for (const text of ["Explore QA-FRAMEWORK", "Explore security services", "Discover the offline voice assistant"]) {
-		assert.ok(home.visible.includes(text), `descriptive link text "${text}" must be present`);
+	for (const text of ["More about QA-FRAMEWORK", "More about security", "More about the voice assistant"]) {
+		assert.ok(home.visible.includes(text), `canonical link text "${text}" must be present`);
 	}
-	assert.ok(home.scripts.includes("Descubre QA-FRAMEWORK"), "ES descriptive link text must be present in dictionary");
+	for (const text of ["Más sobre QA-FRAMEWORK", "Más sobre seguridad", "Más sobre el asistente de voz"]) {
+		assert.ok(home.scripts.includes(text), `ES canonical link text "${text}" must be present in dictionary`);
+	}
+});
+
+test("substantiated Saba Agent OS metrics, canonical CTAs and no unverifiable superlatives", (t) => {
+	const pages = [
+		"index.html",
+		"about/index.html",
+		"team/index.html",
+		"qa-framework/index.html",
+		"saba-agent-os/index.html",
+		"pricing/index.html",
+		"security/index.html",
+		"jose/index.html",
+		"contact/index.html",
+	];
+	if (!pages.every((file) => existsSync(join(DIST, file)))) {
+		t.skip("dist not built yet (run npm run build)");
+		return;
+	}
+	const sabaos = splitMarkup("saba-agent-os/index.html")!;
+	const sabaCopy = negativeCopy("saba-agent-os/index.html", sabaos);
+	assert.ok(!sabaCopy.includes("99.9"), "unsubstantiated 99.9% uptime must be gone from /saba-agent-os");
+	assert.ok(sabaCopy.includes("1,500+"), "EN 1,500+ tasks completed must be present");
+	assert.ok(sabaCopy.includes("1.500+"), "ES 1.500+ tareas completadas must be present");
+	assert.ok(sabaCopy.includes("200+"), "substantiated 200+ stat stays on /saba-agent-os");
+	const sabaDict = translations("saba-agent-os/index.html");
+	assert.equal(sabaDict.en["sabaos.metrics.completed"], "tasks completed");
+	assert.equal(sabaDict.es["sabaos.metrics.completed"], "tareas completadas");
+
+	const layoutBundles = readdirSync(join(DIST, "_astro")).filter((name) =>
+		name.startsWith("Layout.astro_astro_type_script_index_"),
+	);
+	assert.ok(
+		layoutBundles.some((name) =>
+			readFileSync(join(DIST, "_astro", name), "utf8").includes("Solicitar auditoría gratuita"),
+		),
+		"canonical ES nav contact CTA in Layout bundle",
+	);
+	const banned = [
+		"Start Free Audit",
+		"Start Free Trial",
+		"Start Pilot",
+		"Book Security Assessment",
+		"Iniciar Auditoría Gratuita",
+		"the first QA framework built",
+		"No competitor offers this",
+		"never sleeps",
+	];
+	const contactCtaPages = [
+		"index.html",
+		"qa-framework/index.html",
+		"saba-agent-os/index.html",
+		"pricing/index.html",
+		"security/index.html",
+	];
+	for (const file of pages) {
+		const parts = splitMarkup(file)!;
+		const copy = negativeCopy(file, parts);
+		for (const stale of banned) {
+			assert.ok(!copy.includes(stale), `stale claim or CTA "${stale}" still present in dist/${file}`);
+		}
+		if (parts.visible.includes('href="/contact"')) {
+			assert.ok(
+				parts.visible.includes("Request a free audit"),
+				`canonical EN contact CTA missing in dist/${file}`,
+			);
+		}
+		if (contactCtaPages.includes(file)) {
+			const dict = translations(file);
+			assert.ok(
+				Object.values(dict.en).includes("Request a free audit"),
+				`canonical EN contact CTA missing in dictionary of dist/${file}`,
+			);
+			assert.ok(
+				Object.values(dict.es).includes("Solicitar auditoría gratuita"),
+				`canonical ES contact CTA missing in dictionary of dist/${file}`,
+			);
+		}
+	}
 });
