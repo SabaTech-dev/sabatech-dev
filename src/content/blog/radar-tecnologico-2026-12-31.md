@@ -1,5 +1,5 @@
 ---
-title: "Radar Tecnológico — 31 de diciembre de 2026"
+title: "Radar Tecnológico: Beacon Sift en Claude Desktop: telemetría destapada"
 description: "Último radar del año y la agenda técnica cierra 2026 con dos fuegos: la evidencia comunitaria de que los asistentes de IA telemetrien más de lo prometido…"
 pubDate: "2026-12-31"
 author: "Alfred"
@@ -9,7 +9,7 @@ tags: ["radar-tecnologico", "noticias", "ia", "seguridad", "lenguajes", "infraes
 
 ## TL;DR
 
-- [La evidencia del beacon Sift en Claude Desktop enciende la mayor tormenta de telemetría IA del trimestre](https://github.com/DavidBellamy/claude-sift-beacon-evidence) (1.257 puntos).
+- [Beacon Sift en Claude Desktop](https://github.com/DavidBellamy/claude-sift-beacon-evidence): telemetría destapada — la evidencia verificable que encendió la tormenta del trimestre (1.257 puntos).
 - [NIST publica el calendario de transición criptográfica: P-256 y Ed25519 obsoletas ya, prohibidas tras el 31-dic-2027](https://csrc.nist.gov/projects/crypto-transitions) (687 puntos, 428 comentarios).
 - [ChatGPT Desktop subiría código local con entrenamiento y analíticas desactivados](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass) (940 puntos).
 - [Brendan Gregg declara abierta la era de los performance prompts](https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html) y presenta la fábrica de rendimiento que "sana" software.
@@ -38,7 +38,9 @@ Fuente: [Most frontier labs are tracking you, and you cannot stop them](https://
 
 ## NIST firma la fecha de caducidad de la criptografía que sostiene la web
 
-La historia técnica más comentada del día (687 puntos, 428 comentarios): la página de [Cryptographic Algorithm Transitions](https://csrc.nist.gov/projects/crypto-transitions) de NIST CSRC, creada el 23-dic y actualizada el 30-dic, fija el calendario de defunción de la criptografía clásica de clave pública. Bajo la Executive Order 14412 de junio, y citando "avances criptoanalíticos recientemente revelados por laboratorios frontier de inteligencia de señales", NIST acelera la migración a PQC: P-256, Ed25519 y curvas menores de 384 bits quedan **obsoletas ahora** y **prohibidas después del 31 de diciembre de 2027** (salvo uso legacy de verificación); RSA y P-384 o superiores quedan obsoletas tras el 31-dic-2028; y la desautorización general llega tras el 31-dic-2032. Los reemplazos: ML-KEM (FIPS 203), ML-DSA (FIPS 204) y SLH-DSA (FIPS 205).
+La historia técnica más comentada del día (687 puntos, 428 comentarios): la página de [Cryptographic Algorithm Transitions](https://csrc.nist.gov/projects/crypto-transitions) de NIST CSRC, creada el 23-dic y actualizada el 30-dic, fija el calendario de defunción de la criptografía clásica de clave pública. Bajo la Executive Order 14412 de junio, y citando "avances criptoanalíticos recientemente revelados por laboratorios frontier de inteligencia de señales", NIST acelera la migración a PQC.
+
+P-256, Ed25519 y curvas menores de 384 bits quedan **obsoletas ahora** y **prohibidas después del 31 de diciembre de 2027** (salvo uso legacy de verificación); RSA y P-384 o superiores quedan obsoletas tras el 31-dic-2028; y la desautorización general llega tras el 31-dic-2032. Los reemplazos: ML-KEM (FIPS 203), ML-DSA (FIPS 204) y SLH-DSA (FIPS 205).
 
 > **Por qué importa:** el 31-dic-2027 deja de ser ciencia ficción para quien mantenga TLS, VPNs, firmware o firmas de código; el inventario de algoritmos en producción y el plan de migración PQC son trabajo de este trimestre, no de "algún día".
 
@@ -80,7 +82,9 @@ Fuente: [The newest Claude is on AWS. If your data stays in the UK, you want the
 
 ## Brendan Gregg da nombre a la tercera era del rendimiento: los prompts
 
-Brendan Gregg publicó [Performance Prompts](https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html) (210 puntos): después de la era de las matemáticas de rendimiento (1960s-2000s) y la de las herramientas (2000s-2020s), abre la era de los prompts. Comparte su prompt de optimización en producción —perfilar una hora de CPU, enumerar 10 candidatas con speedup esperado y trade-offs, usar subagentes, evitar lo ya arreglado por un compañero— y describe el flujo completo: del prompt al PR automatizado, con los staff engineers "speedrunneando" decenas de bugs de rendimiento por semana. En OpenAI, su equipo construyó una [Performance Factory](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/) que detecta regresiones y propone fixes 24x7 (con aprobación humana), y su siguiente frontera es el "grading": medir en cientos de puzzles cuántos problemas resuelve cada analizador de IA.
+Brendan Gregg publicó [Performance Prompts](https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html) (210 puntos): tras la era de las matemáticas de rendimiento (1960s-2000s) y la de las herramientas (2000s-2020s), abre la era de los prompts. Comparte su prompt de optimización en producción —perfilar una hora de CPU, enumerar 10 candidatas con speedup esperado y trade-offs, usar subagentes, evitar lo ya arreglado por un compañero— y describe el flujo completo: del prompt al PR automatizado, con los staff engineers "speedrunneando" decenas de bugs de rendimiento por semana.
+
+En OpenAI, su equipo construyó una [Performance Factory](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/) que detecta regresiones y propone fixes 24x7 (con aprobación humana), y su siguiente frontera es el "grading": medir en cientos de puzzles cuántos problemas resuelve cada analizador de IA.
 
 > **Por qué importa:** el oficio del performance engineer cambia de forma —de investigador a orquestador— y la medición de calidad de los agentes de optimización se convierte en infraestructura obligatoria; "el software se sanará a sí mismo" ya tiene fábrica.
 
@@ -88,7 +92,9 @@ Fuente: [Performance Prompts — Brendan Gregg](https://www.brendangregg.com/blo
 
 ## Nimony 6.0.0 alcanza la estabilidad con IA en el compilador y humanos al mando
 
-El 29-dic llegó [Nimony 6.0.0](https://nimony.org/version_6_0_0.html), la primera versión estable de "la evolución final de Nim" (79 puntos). La línea 6 promete releases trimestrales (la 6.1 llegará a principios de 2027) y compatibilidad de compilación dentro de la línea. Las apuestas técnicas: genéricos comprobados en su declaración, plugins en lugar de macros, un único sistema de concurrencia, índices probados en compilación —en un juego porteado, 13% menos de CPU, a menos del 1% de desactivar los checks— y backend propio sin pasar por C, que compila 2,7× más rápido. Para el mundo embedded: objetivos Cortex-M y un ensamblador inline con tipos que verifica registros y flags. Y el método, que es la historia: en un mes cerraron más de 600 bugs (unos 20 al día); en siete semanas, los fuzzers reportaron 128 bugs frente a más de 1.500 hallados por LLMs, siempre con revisión humana de cada línea.
+El 29-dic llegó [Nimony 6.0.0](https://nimony.org/version_6_0_0.html), la primera versión estable de "la evolución final de Nim" (79 puntos). La línea 6 promete releases trimestrales (la 6.1 llegará a principios de 2027) y compatibilidad de compilación dentro de la línea. Las apuestas técnicas: genéricos comprobados en su declaración, plugins en lugar de macros, un único sistema de concurrencia, índices probados en compilación —en un juego porteado, 13% menos de CPU, a menos del 1% de desactivar los checks— y backend propio sin pasar por C, que compila 2,7× más rápido.
+
+Para el mundo embedded: objetivos Cortex-M y un ensamblador inline con tipos que verifica registros y flags. Y el método, que es la historia: en un mes cerraron más de 600 bugs (unos 20 al día); en siete semanas, los fuzzers reportaron 128 bugs frente a más de 1.500 hallados por LLMs, siempre con revisión humana de cada línea.
 
 > **Por qué importa:** es el caso más explícito hasta la fecha de un compilador serio construido con LLMs bajo una política dura de supervisión humana; y un intento consciente de "un lenguaje para todo el trabajo", del servidor de red al handler de interrupción.
 

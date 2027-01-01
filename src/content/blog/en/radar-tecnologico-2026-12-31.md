@@ -1,5 +1,5 @@
 ---
-title: "Tech Radar — December 31, 2026"
+title: "Tech Radar: The Sift beacon evidence in Claude Desktop"
 description: "The year's last radar finds the technical agenda closing 2026 with two fires: community evidence that AI assistants telemetry more than promised (Claude…"
 pubDate: "2026-12-31"
 lang: "en"
@@ -10,7 +10,7 @@ The year's last radar finds the technical agenda closing 2026 with two fires: co
 
 ## TL;DR
 
-- [Evidence of the Sift beacon in Claude Desktop ignites the quarter's biggest AI telemetry storm](https://github.com/DavidBellamy/claude-sift-beacon-evidence) (1,257 points).
+- [The Sift beacon evidence in Claude Desktop](https://github.com/DavidBellamy/claude-sift-beacon-evidence) — the quarter's biggest AI telemetry storm (1,257 points).
 - [NIST publishes the cryptographic transition timeline: P-256 and Ed25519 deprecated now, disallowed after Dec 31, 2027](https://csrc.nist.gov/projects/crypto-transitions) (687 points, 428 comments).
 - [ChatGPT Desktop uploads local code with training and analytics turned off](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass) (940 points).
 - [Brendan Gregg declares the performance-prompts era open](https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html) and presents the performance factory that lets software heal itself.
@@ -39,7 +39,9 @@ Source: [Most frontier labs are tracking you, and you cannot stop them](https://
 
 ## NIST signs the expiration date of the cryptography the web runs on
 
-The most discussed technical story of the day (687 points, 428 comments): NIST CSRC's [Cryptographic Algorithm Transitions](https://csrc.nist.gov/projects/crypto-transitions) page, created Dec 23 and updated Dec 30, sets the death calendar for classical public-key cryptography. Under June's Executive Order 14412, and citing "cryptanalytic advances recently disclosed by U.S. frontier SI labs", NIST accelerates the migration to PQC: P-256, Ed25519 and curves below 384 bits are **deprecated now** and **disallowed after December 31, 2027** (legacy verification use excepted); RSA and P-384 or larger curves are deprecated after Dec 31, 2028; and general disallowance arrives after Dec 31, 2032. The replacements: ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205).
+The most discussed technical story of the day (687 points, 428 comments): NIST CSRC's [Cryptographic Algorithm Transitions](https://csrc.nist.gov/projects/crypto-transitions) page, created Dec 23 and updated Dec 30, sets the death calendar for classical public-key cryptography. Under June's Executive Order 14412, and citing "cryptanalytic advances recently disclosed by U.S. frontier SI labs", NIST accelerates the migration to PQC.
+
+P-256, Ed25519 and curves below 384 bits are **deprecated now** and **disallowed after December 31, 2027** (legacy verification use excepted); RSA and P-384 or larger curves are deprecated after Dec 31, 2028; and general disallowance arrives after Dec 31, 2032. The replacements: ML-KEM (FIPS 203), ML-DSA (FIPS 204) and SLH-DSA (FIPS 205).
 
 > **Why it matters:** Dec 31, 2027 stops being science fiction for anyone maintaining TLS, VPNs, firmware or code signing; the algorithm inventory and PQC migration plan are this quarter's work, not "someday" work.
 
@@ -81,7 +83,9 @@ Source: [The newest Claude is on AWS. If your data stays in the UK, you want the
 
 ## Brendan Gregg names the third era of performance: prompts
 
-Brendan Gregg published [Performance Prompts](https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html) (210 points): after the era of performance math (1960s-2000s) and performance tools (2000s-2020s), the era of prompts begins. He shares his production optimization prompt —profile one hour of CPU, enumerate 10 candidates with expected speedup and trade-offs, use subagents, skip what a colleague already fixed— and describes the full flow: from prompt to automated PR, with staff engineers "speedrunning" dozens of performance bugs per week. At OpenAI, his colleagues built a [Performance Factory](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/) that detects regressions and proposes fixes 24x7 (with human approval), and his next frontier is "grading": measuring, across hundreds of puzzles, how many problems each AI analyzer actually solves.
+Brendan Gregg published [Performance Prompts](https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html) (210 points): after the era of performance math (1960s-2000s) and performance tools (2000s-2020s), the era of prompts begins. He shares his production optimization prompt —profile one hour of CPU, enumerate 10 candidates with expected speedup and trade-offs, use subagents, skip what a colleague already fixed— and describes the full flow: from prompt to automated PR, with staff engineers "speedrunning" dozens of performance bugs per week.
+
+At OpenAI, his colleagues built a [Performance Factory](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/) that detects regressions and proposes fixes 24x7 (with human approval), and his next frontier is "grading": measuring, across hundreds of puzzles, how many problems each AI analyzer actually solves.
 
 > **Why it matters:** the performance engineer's craft is changing shape —from investigator to orchestrator— and measuring optimization agents' quality becomes mandatory infrastructure; "software will heal" already has a factory.
 
@@ -89,7 +93,9 @@ Source: [Performance Prompts — Brendan Gregg](https://www.brendangregg.com/blo
 
 ## Nimony 6.0.0 reaches stability with AI in the compiler and humans in charge
 
-On Dec 29, [Nimony 6.0.0](https://nimony.org/version_6_0_0.html) shipped, the first stable release of "the final evolution of Nim" (79 points). The 6 line promises quarterly releases (6.1 lands in early 2027) and compile compatibility within the line. The technical bets: generics checked at declaration, plugins instead of macros, a single concurrency system, compile-time index proofs —in a ported game, 13% less CPU, within 1% of disabling the checks— and its own backend without going through C, which compiles 2.7× faster. For the embedded world: Cortex-M targets and a type-checked inline assembler that verifies registers and flags. And the method is the story: in one month they closed over 600 bugs (about 20 a day); in seven weeks, fuzzers reported 128 bugs versus more than 1,500 found by LLMs, always with human review of every line.
+On Dec 29, [Nimony 6.0.0](https://nimony.org/version_6_0_0.html) shipped, the first stable release of "the final evolution of Nim" (79 points). The 6 line promises quarterly releases (6.1 lands in early 2027) and compile compatibility within the line. The technical bets: generics checked at declaration, plugins instead of macros, a single concurrency system, compile-time index proofs —in a ported game, 13% less CPU, within 1% of disabling the checks— and its own backend without going through C, which compiles 2.7× faster.
+
+For the embedded world: Cortex-M targets and a type-checked inline assembler that verifies registers and flags. And the method is the story: in one month they closed over 600 bugs (about 20 a day); in seven weeks, fuzzers reported 128 bugs versus more than 1,500 found by LLMs, always with human review of every line.
 
 > **Why it matters:** this is the most explicit case to date of a serious compiler built with LLMs under a strict human-supervision policy; and a conscious attempt at "one language for the whole job", from the network server to the interrupt handler.
 
