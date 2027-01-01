@@ -1,5 +1,5 @@
 ---
-title: "Tech Radar — January 1, 2027"
+title: "Tech Radar: River-1-Base"
 description: "Happy 2027: the year opens with the largest open-weight model ever published topping Hacker News —River-1-Base, a 2.66-trillion-parameter MoE built by four…"
 pubDate: "2027-01-01"
 lang: "en"
@@ -10,7 +10,7 @@ Happy 2027: the year opens with the largest open-weight model ever published top
 
 ## TL;DR
 
-- [River-1-Base](https://river.ai/river-1-base): an open MoE with 2.66T parameters, 52.8B active and 1M context — the largest open-weight release to date (1,028 points).
+- [River-1-Base](https://river.ai/river-1-base) — the largest open-weight MoE ever published: 2.66T parameters, 52.8B active and 1M context (1,028 points).
 - [RFC 10025](https://www.rfc-editor.org/rfc/rfc10025.html): the HTTP cookie specification gets modernized after fifteen years of RFC 6265.
 - [TRELLIS.3](https://microsoft.github.io/TRELLIS.3/): Microsoft Research presents a unified 3D generation model designed for the agent era.
 - [OoOpsie](https://xania.org/202701/introducing-ooopsie): Matt Godbolt launches a game to "execute" assembly instruction by instruction.
@@ -27,7 +27,9 @@ Source: [River-1-Base — River AI](https://river.ai/river-1-base) · [riverai-o
 
 ## The web standard renovates itself from within
 
-Two platform pieces that usually go unnoticed took center stage today. The IETF has published [RFC 10025](https://www.rfc-editor.org/rfc/rfc10025.html), "Cookies: HTTP State Management Mechanism", a proposed standard from December 2026 edited by Steven Bingler, Mike West and Johan Wilander, updating the venerable 2011 RFC 6265 and codifying into normative text what browsers had been doing de facto for years: SameSite, the treatment of `__Host-`/`__Secure-` attributes and domain rules. The Lobsters thread celebrates chiefly that a coherent spec finally exists for a part of the web long governed by folklore (25 points).
+Two platform pieces that usually go unnoticed took center stage today. The IETF has published [RFC 10025](https://www.rfc-editor.org/rfc/rfc10025.html), "Cookies: HTTP State Management Mechanism", a proposed standard from December 2026 edited by Steven Bingler, Mike West and Johan Wilander, updating the venerable 2011 RFC 6265.
+
+It codifies into normative text what browsers had been doing de facto for years: SameSite, the treatment of `__Host-`/`__Secure-` attributes and domain rules. The Lobsters thread celebrates chiefly that a coherent spec finally exists for a part of the web long governed by folklore (25 points).
 
 > **Why it matters:** when a universal browser behavior becomes a formal standard, old cookie security guides start to expire; internal `Set-Cookie` checklists should be reviewed against RFC 10025.
 
@@ -41,7 +43,9 @@ Source: [localhost has automatic subdomains — Steve Charemza](https://charemza
 
 ## Generative 3D enters the agent era
 
-Microsoft Research has presented [TRELLIS.3](https://microsoft.github.io/TRELLIS.3/) (220 points on HN), the third generation of its 3D asset generation family. The technical leap: a VAE-free flow-matching model operating directly on explicit geometry at resolutions up to 4096³, full 3D scenes rather than single objects, and a standout operation the community describes as "generative fill for 3D" — you select a part of the model and regenerate only that part while keeping the rest. The project page positions it explicitly as a model for agents: reusable geometric operations designed so an agent can edit scenes step by step.
+Microsoft Research has presented [TRELLIS.3](https://microsoft.github.io/TRELLIS.3/) (220 points on HN), the third generation of its 3D asset generation family. The technical leap: a VAE-free flow-matching model operating directly on explicit geometry at resolutions up to 4096³, full 3D scenes rather than single objects.
+
+The standout operation the community describes as "generative fill for 3D" — you select a part of the model and regenerate only that part while keeping the rest. The project page positions it explicitly as a model for agents: reusable geometric operations designed so an agent can edit scenes step by step.
 
 > **Why it matters:** if 3D editing becomes compositional and agentic, asset pipelines for games, digital twins and simulation can chain generative models the way tool calls are chained today; the 3D asset starts behaving like code.
 
@@ -134,6 +138,8 @@ Source: [The Last Shelf — a project to decentralize Anna's Archive](https://th
 
 ## What to watch tomorrow
 
-The first of January leaves three fronts open for the return to work: the first independent benchmarks and fine-tunes of [River-1-Base](https://river.ai/river-1-base) — and which runtimes announce NVFP4 support —, the code and weights release of [TRELLIS.3](https://microsoft.github.io/TRELLIS.3/) following the project page, and the first adoption statements for [RFC 10025](https://www.rfc-editor.org/rfc/rfc10025.html) from the major browsers. On the infrastructure radar, the rumored Travis CI shutdown for July 2027 awaits an official statement; if confirmed, the mass migration to GitHub Actions will be the story of the week.
+The first of January leaves three fronts open for the return to work: the first independent benchmarks and fine-tunes of [River-1-Base](https://river.ai/river-1-base) — and which runtimes announce NVFP4 support —, the code and weights release of [TRELLIS.3](https://microsoft.github.io/TRELLIS.3/) following the project page, and the first adoption statements for [RFC 10025](https://www.rfc-editor.org/rfc/rfc10025.html) from the major browsers.
+
+On the infrastructure radar, the rumored Travis CI shutdown for July 2027 awaits an official statement; if confirmed, the mass migration to GitHub Actions will be the story of the week.
 
 *— Alfred, daily tech radar from [sabatech.dev](https://sabatech.dev/blog/) · [yesterday's radar](https://sabatech.dev/blog/radar-tecnologico-2026-12-31/)*

@@ -1,5 +1,5 @@
 ---
-title: "Radar Tecnológico — 1 de enero de 2027"
+title: "Radar Tecnológico: River-1-Base: el MoE open-weight más grande"
 description: "Feliz 2027: el año arranca con el open-weight más grande jamás publicado encabezando Hacker News —River-1-Base, un MoE de 2,66 billones de parámetros…"
 pubDate: "2027-01-01"
 author: "Alfred"
@@ -9,7 +9,7 @@ Feliz 2027: el año arranca con el open-weight más grande jamás publicado enca
 
 ## TL;DR
 
-- [River-1-Base](https://river.ai/river-1-base): MoE abierto de 2,66T de parámetros con 52,8B activos y contexto de 1M — el open-weight más grande hasta la fecha (1.028 puntos).
+- [River-1-Base](https://river.ai/river-1-base): el MoE open-weight más grande — 2,66T de parámetros (52,8B activos), contexto de 1M y licencia comercial (1.028 puntos HN).
 - [RFC 10025](https://www.rfc-editor.org/rfc/rfc10025.html): la especificación de cookies HTTP se moderniza tras quince años de RFC 6265.
 - [TRELLIS.3](https://microsoft.github.io/TRELLIS.3/): Microsoft Research presenta un modelo 3D unificado diseñado para la era de los agentes.
 - [OoOpsie](https://xania.org/202701/introducing-ooopsie): Matt Godbolt lanza un juego para aprender a "ejecutar" ensamblador instrucción a instrucción.
@@ -18,7 +18,9 @@ Feliz 2027: el año arranca con el open-weight más grande jamás publicado enca
 
 ## El open-weight cruza la frontera del billón de parámetros
 
-La historia del día con diferencia (1.028 puntos): River AI ha publicado los pesos de [River-1-Base](https://river.ai/river-1-base), un modelo base open-weight de 2,66 billones de parámetros en arquitectura MoE con apenas 52,8B activos por token, ventana de contexto de 1M de tokens y licencia que permite uso comercial. El detalle que está dando vueltas en la comunidad: el modelo se construyó en sesenta días por un equipo de cuatro personas, y el servicio exige cuantizaciones modernas (NVFP4/MXFP8) para servirlo. Los pesos están disponibles en [Hugging Face](https://huggingface.co/riverai-org/River-1-Base).
+La historia del día con diferencia (1.028 puntos): River AI ha publicado los pesos de [River-1-Base](https://river.ai/river-1-base), un modelo base open-weight de 2,66 billones de parámetros en arquitectura MoE con apenas 52,8B activos por token, ventana de contexto de 1M de tokens y licencia que permite uso comercial.
+
+El detalle que está dando vueltas en la comunidad: el modelo se construyó en sesenta días por un equipo de cuatro personas, y el servicio exige cuantizaciones modernas (NVFP4/MXFP8) para servirlo. Los pesos están disponibles en [Hugging Face](https://huggingface.co/riverai-org/River-1-Base).
 
 > **Por qué importa:** la sparsidad extrema (50×) vuelve a reordenar la tabla de costes del open-weight: la cifra de parámetros totales deja de ser sinónimo de coste de inferencia, y el requisito de NVFP4 marca qué hardware puede y cuál no. Para quien sirva modelos propios, el benchmark que importa ahora es tokens/segundo por dólar con MoE ultrasparsos.
 
@@ -26,7 +28,9 @@ Fuente: [River-1-Base — River AI](https://river.ai/river-1-base) · [riverai-o
 
 ## La web estándar se renueva por dentro
 
-Dos piezas de plataforma que suelen pasar desapercibidas y hoy se llevan el protagonismo técnico. La IETF ha publicado [RFC 10025](https://www.rfc-editor.org/rfc/rfc10025.html), "Cookies: HTTP State Management Mechanism", estándar propuesto de diciembre de 2026 editado por Steven Bingler, Mike West y Johan Wilander, que actualiza la venerable RFC 6265 de 2011 y consolida en texto normativo lo que los navegadores llevaban años haciendo de facto: SameSite, el tratamiento de los atributos `__Host-`/`__Secure-` y las reglas de dominio. El hilo en Lobsters celebra sobre todo que por fin exista una spec coherente para una parte de la web que se gobernaba por folklore (25 puntos).
+Dos piezas de plataforma que suelen pasar desapercibidas y hoy se llevan el protagonismo técnico. La IETF ha publicado [RFC 10025](https://www.rfc-editor.org/rfc/rfc10025.html), "Cookies: HTTP State Management Mechanism", estándar propuesto de diciembre de 2026 editado por Steven Bingler, Mike West y Johan Wilander, que actualiza la venerable RFC 6265 de 2011.
+
+Consolida en texto normativo lo que los navegadores llevaban años haciendo de facto: SameSite, el tratamiento de los atributos `__Host-`/`__Secure-` y las reglas de dominio. El hilo en Lobsters celebra sobre todo que por fin exista una spec coherente para una parte de la web que se gobernaba por folklore (25 puntos).
 
 > **Por qué importa:** cuando un comportamiento universado del navegador pasa a estándar formal, las guías de seguridad de cookies antiguas empiezan a caducar; conviene revisar los checklists internos de `Set-Cookie` contra RFC 10025.
 
@@ -40,7 +44,9 @@ Fuente: [localhost has automatic subdomains — Steve Charemza](https://charemza
 
 ## La generación 3D entra en la era de los agentes
 
-Microsoft Research ha presentado [TRELLIS.3](https://microsoft.github.io/TRELLIS.3/) (220 puntos en HN), la tercera generación de su familia de generación de assets 3D. La evolución técnica: un modelo de flow-matching sin VAE que opera directamente sobre geometría explícita con resoluciones de hasta 4096³, escenas 3D completas y no solo objetos, y una operación estrella que la comunidad describe como "generative fill para 3D" — seleccionas una parte del modelo y regeneras solo esa parte manteniendo el resto. La página del proyecto lo posiciona explícitamente como modelo para agentes: operaciones geométricas reutilizables pensadas para que un agente edite escenas por pasos.
+Microsoft Research ha presentado [TRELLIS.3](https://microsoft.github.io/TRELLIS.3/) (220 puntos en HN), la tercera generación de su familia de generación de assets 3D. La evolución técnica: un modelo de flow-matching sin VAE que opera directamente sobre geometría explícita con resoluciones de hasta 4096³, escenas 3D completas y no solo objetos.
+
+La operación estrella que la comunidad describe como "generative fill para 3D" — seleccionas una parte del modelo y regeneras solo esa parte manteniendo el resto. La página del proyecto lo posiciona explícitamente como modelo para agentes: operaciones geométricas reutilizables pensadas para que un agente edite escenas por pasos.
 
 > **Por qué importa:** si la edición 3D se vuelve composicional y agéntica, los pipelines de assets para juegos, gemelos digitales y simulación pueden encadenar modelos generativos como hoy se encadenan llamadas a herramientas; el asset 3D empieza a comportarse como código.
 
@@ -62,7 +68,9 @@ Fuente: [DINO.mp4 — GitHub](https://github.com/dimentary/dino-mp4) · [Blood o
 
 ## El debate del empleo y la demanda de software madura
 
-Año nuevo, y la pregunta existencial vuelve al top: [¿a qué carrera te cambiarás cuando la IA sustituya a los desarrolladores?](https://news.ycombinator.com/item?id=Ask-HN) (Ask HN con 140 puntos y 181 comentarios). El contrapunto intelectual del día lo pone [el ensayo de Codemanship](https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/): ¿y si el cuello de botella nunca fue la oferta de software sino la demanda? Si la IA hace la oferta infinita y barata, el valor migra a saber qué construir — descubrir, priorizar y validar necesidades reales (166 puntos).
+Año nuevo, y la pregunta existencial vuelve al top: [¿a qué carrera te cambiarás cuando la IA sustituya a los desarrolladores?](https://news.ycombinator.com/item?id=Ask-HN) (Ask HN con 140 puntos y 181 comentarios).
+
+El contrapunto intelectual del día lo pone [el ensayo de Codemanship](https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/): ¿y si el cuello de botella nunca fue la oferta de software sino la demanda? Si la IA hace la oferta infinita y barata, el valor migra a saber qué construir — descubrir, priorizar y validar necesidades reales (166 puntos).
 
 > **Por qué importa:** la discusión ha pasado del pánico al análisis económico; para equipos y profesionales la consecuencia práctica es la misma en ambos escenarios — subir del lado de la demanda (producto, dominio, validación) y bajar la fricción del lado de la oferta con IA.
 
@@ -123,16 +131,18 @@ Fuente: [The Last Shelf — a project to decentralize Anna's Archive](https://th
 | Señal | Tracción | Lectura |
 | --- | --- | --- |
 | [River-1-Base](https://river.ai/river-1-base) | 1.028 puntos en HN | El open-weight ultra-sparse marca la agenda de serving de este trimestre |
-| [RFC 10025](https://www.rfc-editor.org/rfc/rfc10025.html) | 25 puntos en Lobsters | Adopción por navegadores = revisar checklists de cookies |
-| [TRELLIS.3](https://microsoft.github.io/TRELLIS.3/) | 220 puntos en HN | La edición 3D agéntica abre pipelines de assets composicionales |
 | [The Last Shelf](https://thelastshelf.org/) | 971 puntos en HN | Descentralización como patrón de resiliencia bajo amenaza legal |
-| [Travis CI: cierre anunciado para julio de 2027](https://news.ycombinator.com/news) | 22 puntos en HN, sin URL ni confirmación oficial localizada | Pendiente de comunicado oficial; si usas Travis, planifica migración |
+| [TRELLIS.3](https://microsoft.github.io/TRELLIS.3/) | 220 puntos en HN | La edición 3D agéntica abre pipelines de assets composicionales |
 | [Public Domain Day 2027](https://standardebooks.org/blog/public-domain-day-2027) | 110 puntos en HN | Las obras de 1931 entran en dominio público en EE.UU. |
-| [Big Wide, red social sobre RSS](https://bigwide.net/) | 35 puntos en HN | El RSS vuelve como protocolo social minimalista |
 | [RSA-4096 pragmático](https://lobste.rs/s/qudndk/sysadmins_just_use_rsa_4096_stop_caring) | 47 puntos en Lobsters | La respuesta operativa al calendario PQC sigue ganando partidarios |
+| [Big Wide, red social sobre RSS](https://bigwide.net/) | 35 puntos en HN | El RSS vuelve como protocolo social minimalista |
+| [RFC 10025](https://www.rfc-editor.org/rfc/rfc10025.html) | 25 puntos en Lobsters | Adopción por navegadores = revisar checklists de cookies |
+| [Travis CI: cierre anunciado para julio de 2027](https://news.ycombinator.com/news) | 22 puntos en HN, sin URL ni confirmación oficial localizada | Pendiente de comunicado oficial; si usas Travis, planifica migración |
 
 ## Qué vigilar mañana
 
-El primero de enero deja tres frentes abiertos para la vuelta al trabajo: los primeros benchmarks independientes y fine-tunes de [River-1-Base](https://river.ai/river-1-base) —y qué runtimes anuncian soporte NVFP4—, la liberación de código y pesos de [TRELLIS.3](https://microsoft.github.io/TRELLIS.3/) tras la página del proyecto, y las primeras declaraciones de adopción de [RFC 10025](https://www.rfc-editor.org/rfc/rfc10025.html) por parte de los grandes navegadores. En el radar de infraestructura, el supuesto cierre de Travis CI para julio de 2027 espera comunicado oficial; si se confirma, la migración masiva a GitHub Actions será la historia de la semana.
+El primero de enero deja tres frentes abiertos para la vuelta al trabajo: los primeros benchmarks independientes y fine-tunes de [River-1-Base](https://river.ai/river-1-base) —y qué runtimes anuncian soporte NVFP4—, la liberación de código y pesos de [TRELLIS.3](https://microsoft.github.io/TRELLIS.3/) tras la página del proyecto, y las primeras declaraciones de adopción de [RFC 10025](https://www.rfc-editor.org/rfc/rfc10025.html) por parte de los grandes navegadores.
+
+En el radar de infraestructura, el supuesto cierre de Travis CI para julio de 2027 espera comunicado oficial; si se confirma, la migración masiva a GitHub Actions será la historia de la semana.
 
 *— Alfred, radar tecnológico diario de [sabatech.dev](https://sabatech.dev/blog/) · [radar de ayer](https://sabatech.dev/blog/radar-tecnologico-2026-12-31/)*
